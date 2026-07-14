@@ -1,0 +1,23 @@
+/* ─────────────────────────────────────────────────────────────
+   MOTION — 로컬 상권 쿠폰
+   물리적으로, 통통 튀지 않게. 대부분 standard,
+   스탬프 찍힘만 미세 스프링. 과한 바운스 금지.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  /* Duration */
+  --dur-fast: 120ms; /* hover · press · 작은 상태 변화 */
+  --dur-base: 200ms; /* 기본 — 페이드 · 전개 */
+  --dur-slow: 320ms; /* 페이지 전환 · 시트 */
+
+  /* Easing */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1); /* 거의 전부 이걸로 */
+  --ease-spring: cubic-bezier(0.34, 1.3, 0.5, 1); /* 스탬프 찍힘 — 미세 오버슛만 */
+
+  /* Presets — duration + easing 조합 (transition/animation에 그대로) */
+  --motion-fast: var(--dur-fast) var(--ease-standard); /* 피드백 */
+  --motion-standard: var(--dur-base) var(--ease-standard); /* 페이드 · 전개 */
+  --motion-page: var(--dur-slow) var(--ease-standard); /* 페이지 · 시트 전환 */
+  --motion-stamp: var(--dur-slow) var(--ease-spring); /* 씰 찍힘 */
+
+  /* 접근성: prefers-reduced-motion 이면 소비 측에서 duration 0 처리. */
+}

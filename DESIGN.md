@@ -1,54 +1,70 @@
 # toYuseong-Web Design System
 
-This document is the UI contract for the admin web app. The current scope is a lean hackathon-ready
-internal dashboard shell, not a merchant-facing marketing surface.
+This repo implements only the government-staff-facing web admin. Consumer and merchant mobile app
+screens from `로컬 상권 쿠폰 디자인 시스템/` are reference material for the sibling app, not this
+project.
 
 ## 1. Product surface
 
-- Audience: Yuseong-gu district office staff.
-- Tone: clear, restrained, operational.
-- Priority: fast scanning, obvious status, and low visual noise.
+- Audience: 유성구청 staff.
+- Surface: desktop-first admin console for local commerce coupon operations.
+- Core screens to implement here:
+  - Admin Console
+  - Admin Merchant Review
+  - Admin Settlement
+  - Admin Pass Manage
 
-## 2. Color tokens
+## 2. Design metaphor
 
-- `brand-primary`: `#006c5b` for primary admin actions and active navigation.
-- `brand-primary-strong`: `#004d40` for hover and pressed states.
-- `surface-page`: `#f6f8f7` for the app background.
-- `surface-card`: `#ffffff` for cards and panels.
-- `text-primary`: `#17211d` for headings and primary content.
-- `text-muted`: `#66736e` for secondary copy.
-- `border-subtle`: `#dce5e1` for card borders and separators.
-- `status-ready-bg`: `#e7f6ee` and `status-ready-text`: `#146c43` for setup-ready states.
+The source design system uses a physical ticket metaphor: coupons and passes should feel like
+paper tickets with restrained borders, cool neutral surfaces, mono numbers, and condensed chrome
+labels. The admin web keeps the same tokens but applies them as a quiet operational console.
 
-## 3. Typography
+## 3. Color tokens
 
-- Font stack: system UI for Korean and English readability.
-- Page title: 30px, 700 weight, tight tracking.
-- Section title: 18px, 700 weight.
-- Body: 16px regular.
-- Supporting text: 14px regular.
+Use CSS variables from `src/styles/tokens/colors.css`.
 
-## 4. Spacing and radius
+- Background: `--bg`
+- Surface/card: `--surface`
+- Sunken controls: `--surface-sunken`
+- Border: `--border`
+- Main text: `--ink`
+- Muted text: `--ink-muted`
+- Primary action/navigation: `--primary`
+- Important settlement amount accent: `--accent`
+- Time/waiting status: `--warning`
+- Success/completed status: `--success`
+- Error/reject status: `--error`
 
-- Base spacing unit: 4px.
-- Page padding: 24px mobile, 32px desktop.
-- Card padding: 24px.
-- Card radius: 20px.
-- Button radius: 12px.
+## 4. Typography
 
-## 5. Components
+Use CSS variables from `src/styles/tokens/typography.css`.
 
-- `AppShell`: page-level wrapper with one header, one main landmark, and a restrained status badge.
-- `DashboardPage`: bootstrap confirmation screen that lists installed foundations and next build areas.
-- Primary links/buttons use `brand-primary`, white text, visible focus rings, and no decorative motion.
+- Korean content: `--font-sans` (Pretendard)
+- Admin chrome labels: `--font-cond` with uppercase and letter spacing
+- Numeric values, money, dates, counts: `--font-mono`
+- Korean wrapping: `word-break: keep-all`
 
-## 6. Responsive behavior
+## 5. Spacing, radius, and material
 
-- Single-column layout on mobile.
-- Two-column summary grid from tablet width upward.
-- Use `min-h-dvh` for full viewport shells.
+Use CSS variables from `src/styles/tokens/spacing.css` and `src/styles/tokens/material.css`.
 
-## 7. Accepted debt
+- Desktop shell sidebar: 248px.
+- App frame: light only.
+- Cards and tables: border + cool paper surface.
+- Floating affordances only: `--elevation-float`.
+- Avoid arbitrary shadows and warm backgrounds.
 
-- No production design for real merchant/coupon workflows yet because exact admin feature scope is TBD.
-- The shell intentionally avoids logo/brand asset decisions until the user confirms visual direction.
+## 6. Components
+
+- `AppShell`: admin sidebar + topbar + scrollable main area.
+- `DashboardPage`: initial admin console dashboard using real DOM cards and tables.
+- Later admin pages should reuse the same shell and token classes.
+
+## 7. Implementation guardrails
+
+- Do not implement mobile app screens in this repo.
+- Do not use emoji as icons.
+- Do not use color alone for statuses; include labels.
+- Keep Korean text readable and avoid syllable-level wrapping.
+- Use the provided token files rather than inventing new colors.

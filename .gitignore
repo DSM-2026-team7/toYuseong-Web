@@ -13,6 +13,9 @@ dist-ssr
 *.local
 .omo/
 
+# Local design reference exports
+로컬 상권 쿠폰 디자인 시스템/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
