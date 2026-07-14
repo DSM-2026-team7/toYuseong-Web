@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="../../styles.css">
+<style>
+*{box-sizing:border-box;} html,body{margin:0;}
+a{color:var(--primary);} a:hover{color:var(--primary-hover);}
+</style>
+</helmet>
+<div style="min-height:100vh;background:var(--surface-sunken);padding:40px 32px 56px;font-family:var(--font-sans);">
+  <div style="max-width:760px;margin:0 auto;">
+    <div style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:0.1em;font-size:12px;font-weight:600;color:var(--primary);margin-bottom:10px;">Shared · Navigation</div>
+    <h1 style="font-size:22px;line-height:1.3;letter-spacing:-0.01em;font-weight:700;color:var(--ink);margin:0 0 8px;">내비게이션 · 컨테이너 — 탭바 · 헤더 · 서브탭 · 리스트</h1>
+    <p style="font-size:15px;line-height:1.5;color:var(--ink-muted);margin:0 0 36px;max-width:56ch;text-wrap:pretty;">화면마다 흩어진 앱 크롬의 <strong style="font-weight:600;color:var(--ink);">높이 · 터치 타깃 · 활성 대비 · 정렬 리듬</strong>을 한 벌로 통일한 기준. 색·구성·flow는 기존 화면 그대로, 조판·마감만.</p>
+
+    <!-- ── BOTTOM TAB BAR ──────────────────────────────────── -->
+    <div style="display:flex;flex-direction:column;gap:16px;margin-bottom:44px;">
+      <div style="display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--border);padding-bottom:10px;">
+        <span style="width:9px;height:9px;border-radius:2px;background:var(--primary);flex:none;"></span>
+        <span style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:0.08em;font-size:13px;font-weight:600;color:var(--ink);">Bottom tab bar</span>
+        <span style="font-size:12px;color:var(--ink-faint);">높이 74 · 활성 ink/600 · 가운데 QR 56 부양 · 세이프에어리어</span>
+      </div>
+
+      <div style="display:flex;gap:40px;flex-wrap:wrap;">
+        <!-- consumer -->
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="font-size:13px;font-weight:600;color:var(--ink);">소비자 5탭 <span style="font-weight:400;color:var(--ink-faint);">— 매장·쿠폰함·QR·패스·마이</span></div>
+          <div style="width:360px;border-radius:20px;overflow:hidden;border:1px solid var(--border);">
+            <div style="height:30px;background:var(--bg);"></div>
+            <div style="height:74px;background:var(--surface);border-top:1px solid var(--border);display:flex;align-items:flex-start;padding:9px 6px 0;">
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink-faint);cursor:pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"></path><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"></path><path d="M2 7h20"></path></svg><span style="font-size:11px;line-height:14px;font-weight:500;">매장</span></div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink);cursor:pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2"></path><path d="M13 11v2"></path><path d="M13 17v2"></path></svg><span style="font-size:11px;line-height:14px;font-weight:600;">쿠폰함</span></div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;"><div style="width:56px;height:56px;border-radius:9999px;background:var(--primary);color:var(--primary-fg);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(44,95,84,.35);transform:translateY(-16px);"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><path d="M7 12h10"></path></svg></div><span style="font-size:11px;line-height:14px;font-weight:500;color:var(--ink-faint);margin-top:-10px;">QR</span></div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink-faint);cursor:pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"></rect><line x1="2" x2="22" y1="10" y2="10"></line></svg><span style="font-size:11px;line-height:14px;font-weight:500;">패스</span></div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink-faint);cursor:pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg><span style="font-size:11px;line-height:14px;font-weight:500;">마이</span></div>
+            </div>
+            <div style="height:24px;background:var(--surface);display:flex;align-items:center;justify-content:center;"><span style="width:120px;height:5px;border-radius:9999px;background:var(--ink-faint);opacity:.5;"></span></div>
+          </div>
+          <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);">활성 쿠폰함 · ink/600 · 나머지 ink-faint/500</span>
+        </div>
+
+        <!-- merchant -->
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="font-size:13px;font-weight:600;color:var(--ink);">자영업자 5탭 <span style="font-weight:400;color:var(--ink-faint);">— 홈·쿠폰·QR생성·메뉴·설정</span></div>
+          <div style="width:360px;border-radius:20px;overflow:hidden;border:1px solid var(--border);">
+            <div style="height:30px;background:var(--bg);"></div>
+            <div style="height:74px;background:var(--surface);border-top:1px solid var(--border);display:flex;align-items:flex-start;padding:9px 6px 0;">
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink);cursor:pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span style="font-size:11px;line-height:14px;font-weight:600;">홈</span></div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink-faint);cursor:pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2"></path><path d="M13 11v2"></path><path d="M13 17v2"></path></svg><span style="font-size:11px;line-height:14px;font-weight:500;">쿠폰</span></div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;"><div style="width:56px;height:56px;border-radius:9999px;background:var(--primary);color:var(--primary-fg);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(44,95,84,.35);transform:translateY(-16px);"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><path d="M7 12h10"></path></svg></div><span style="font-size:11px;line-height:14px;font-weight:500;color:var(--ink-faint);margin-top:-10px;">QR생성</span></div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink-faint);cursor:pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" x2="21" y1="6" y2="6"></line><line x1="8" x2="21" y1="12" y2="12"></line><line x1="8" x2="21" y1="18" y2="18"></line><line x1="3" x2="3.01" y1="6" y2="6"></line><line x1="3" x2="3.01" y1="12" y2="12"></line><line x1="3" x2="3.01" y1="18" y2="18"></line></svg><span style="font-size:11px;line-height:14px;font-weight:500;">메뉴</span></div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink-faint);cursor:pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg><span style="font-size:11px;line-height:14px;font-weight:500;">설정</span></div>
+            </div>
+            <div style="height:24px;background:var(--surface);display:flex;align-items:center;justify-content:center;"><span style="width:120px;height:5px;border-radius:9999px;background:var(--ink-faint);opacity:.5;"></span></div>
+          </div>
+          <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);">동일 셸 · 라벨/아이콘만 교체 · FAB 부양 동일</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── HEADER / APP BAR ────────────────────────────────── -->
+    <div style="display:flex;flex-direction:column;gap:16px;margin-bottom:44px;">
+      <div style="display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--border);padding-bottom:10px;">
+        <span style="width:9px;height:9px;border-radius:2px;background:var(--coupon-fixed);flex:none;"></span>
+        <span style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:0.08em;font-size:13px;font-weight:600;color:var(--ink);">Header / app bar</span>
+        <span style="font-size:12px;color:var(--ink-faint);">루트(지역/매장) vs 상세(back) · 터치 타깃 40</span>
+      </div>
+
+      <div style="display:flex;gap:40px;flex-wrap:wrap;">
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="font-size:13px;font-weight:600;color:var(--ink);">루트 · 소비자</div>
+          <div style="width:360px;border-radius:20px 20px 0 0;overflow:hidden;border:1px solid var(--border);border-bottom:none;background:var(--bg);">
+            <div style="padding:14px 18px 14px;display:flex;align-items:center;justify-content:space-between;">
+              <div style="display:flex;align-items:center;gap:5px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                <span style="font-size:15px;font-weight:500;color:var(--ink);">유성구 온천2동</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
+              </div>
+              <div style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
+                <span style="position:absolute;top:2px;right:2px;min-width:16px;height:16px;padding:0 4px;border-radius:9999px;background:var(--accent);color:var(--primary-fg);font-family:var(--font-mono);font-size:10px;font-weight:500;line-height:16px;text-align:center;">6</span>
+              </div>
+            </div>
+          </div>
+          <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);">지역명 15/500 · 벨 40×40 + 뱃지</span>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="font-size:13px;font-weight:600;color:var(--ink);">루트 · 자영업자</div>
+          <div style="width:360px;border-radius:20px 20px 0 0;overflow:hidden;border:1px solid var(--border);border-bottom:none;background:var(--bg);">
+            <div style="padding:12px 18px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border);">
+              <div style="width:36px;height:36px;border-radius:10px;background:var(--surface-sunken);display:flex;align-items:center;justify-content:center;color:var(--ink-muted);flex:none;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"></path><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><path d="M2 7h20"></path></svg></div>
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:16px;font-weight:700;color:var(--ink);">동네커피 유성점</div>
+                <div style="font-size:11px;color:var(--ink-faint);">사장님 · 유성구 온천2동</div>
+              </div>
+              <span style="font-size:12px;font-weight:600;color:var(--success);background:var(--coupon-stamp-bg);border-radius:9999px;padding:4px 11px;flex:none;">승인됨</span>
+            </div>
+          </div>
+          <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);">매장명 16/700 · 상태 뱃지 우측 고정</span>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="font-size:13px;font-weight:600;color:var(--ink);">상세 · Back</div>
+          <div style="width:360px;border-radius:20px 20px 0 0;overflow:hidden;border:1px solid var(--border);border-bottom:none;background:var(--bg);">
+            <div style="height:52px;padding:0 10px 0 6px;display:flex;align-items:center;gap:2px;border-bottom:1px solid var(--border);">
+              <div style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></div>
+              <div style="flex:1;min-width:0;font-size:16px;font-weight:700;color:var(--ink);text-align:center;padding-right:40px;">동네커피 유성점</div>
+            </div>
+          </div>
+          <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);">back 40×40 · 타이틀 16/700 중앙 · 우측 40 여백</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SUB TABS ────────────────────────────────────────── -->
+    <div style="display:flex;flex-direction:column;gap:16px;margin-bottom:44px;">
+      <div style="display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--border);padding-bottom:10px;">
+        <span style="width:9px;height:9px;border-radius:2px;background:var(--coupon-percent);flex:none;"></span>
+        <span style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:0.08em;font-size:13px;font-weight:600;color:var(--ink);">Sub tabs</span>
+        <span style="font-size:12px;color:var(--ink-faint);">상단 2탭 · 활성 인디케이터 2px · 간격 22</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="width:360px;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:var(--bg);">
+          <div style="display:flex;gap:22px;padding:0 18px;border-bottom:1px solid var(--border);">
+            <div style="padding:10px 0;border-bottom:2px solid var(--ink);color:var(--ink);font-size:15px;font-weight:700;cursor:pointer;margin-bottom:-1px;">내 보유 쿠폰</div>
+            <div style="padding:10px 0;color:var(--ink-faint);font-size:15px;font-weight:500;cursor:pointer;">쿠폰 탐색</div>
+          </div>
+          <div style="height:36px;"></div>
+        </div>
+        <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);">활성 ink/700 + 2px 밑줄 · 비활성 ink-faint/500</span>
+      </div>
+    </div>
+
+    <!-- ── LIST ROWS ───────────────────────────────────────── -->
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <div style="display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--border);padding-bottom:10px;">
+        <span style="width:9px;height:9px;border-radius:2px;background:var(--coupon-stamp);flex:none;"></span>
+        <span style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:0.08em;font-size:13px;font-weight:600;color:var(--ink);">List rows</span>
+        <span style="font-size:12px;color:var(--ink-faint);">좌아이콘 + 본문 + 우값 3열 · 날짜 그룹 · 정보행</span>
+      </div>
+
+      <div style="display:flex;gap:40px;flex-wrap:wrap;align-items:flex-start;">
+        <!-- event list w/ date groups -->
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="font-size:13px;font-weight:600;color:var(--ink);">이용내역 <span style="font-weight:400;color:var(--ink-faint);">— 날짜 그룹 + 3열 로우</span></div>
+          <div style="width:360px;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:var(--bg);padding:6px 0 10px;">
+            <div style="padding:12px 18px 6px;font-family:var(--font-mono);font-size:12px;font-weight:500;color:var(--ink-faint);">오늘 · 7월 14일</div>
+            <div style="display:flex;align-items:center;gap:12px;padding:11px 18px;">
+              <div style="width:38px;height:38px;border-radius:10px;background:var(--coupon-stamp-bg);color:var(--coupon-stamp);display:flex;align-items:center;justify-content:center;flex:none;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22h14"></path><path d="M19.27 13.73A2.5 2.5 0 0 0 17.5 13h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1.5c0-.66-.26-1.3-.73-1.77Z"></path><path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 2 1 2 1 3.5V13"></path></svg></div>
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:15px;font-weight:600;color:var(--ink);">스탬프 적립</div>
+                <div style="font-size:12px;color:var(--ink-faint);margin-top:2px;">동네커피 유성점 · <span style="font-family:var(--font-mono);">14:02</span></div>
+              </div>
+              <span style="font-family:var(--font-mono);font-size:15px;font-weight:500;color:var(--success);flex:none;">+1</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:11px 18px;">
+              <div style="width:38px;height:38px;border-radius:10px;background:var(--coupon-percent-bg);color:var(--coupon-percent);display:flex;align-items:center;justify-content:center;flex:none;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" x2="5" y1="5" y2="19"></line><circle cx="6.5" cy="6.5" r="2.5"></circle><circle cx="17.5" cy="17.5" r="2.5"></circle></svg></div>
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:15px;font-weight:600;color:var(--ink);">쿠폰 사용</div>
+                <div style="font-size:12px;color:var(--ink-faint);margin-top:2px;">우리분식 · <span style="font-family:var(--font-mono);">12:30</span></div>
+              </div>
+              <span style="font-family:var(--font-mono);font-size:15px;font-weight:500;color:var(--ink);flex:none;">10% OFF</span>
+            </div>
+            <div style="padding:12px 18px 6px;font-family:var(--font-mono);font-size:12px;font-weight:500;color:var(--ink-faint);">어제 · 7월 13일</div>
+            <div style="display:flex;align-items:center;gap:12px;padding:11px 18px;">
+              <div style="width:38px;height:38px;border-radius:10px;background:var(--coupon-fixed-bg);color:var(--coupon-fixed);display:flex;align-items:center;justify-content:center;flex:none;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2"></path><path d="M13 11v2"></path><path d="M13 17v2"></path></svg></div>
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:15px;font-weight:600;color:var(--ink);">쿠폰 사용</div>
+                <div style="font-size:12px;color:var(--ink-faint);margin-top:2px;">아삭샐러드 · <span style="font-family:var(--font-mono);">19:48</span></div>
+              </div>
+              <span style="font-family:var(--font-mono);font-size:15px;font-weight:500;color:var(--ink);flex:none;">-1,000원</span>
+            </div>
+          </div>
+          <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);">아이콘 38 · gap 12 · 로우 padding 11/18 · 우값 mono</span>
+        </div>
+
+        <!-- info rows with dividers -->
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="font-size:13px;font-weight:600;color:var(--ink);">정보 행 <span style="font-weight:400;color:var(--ink-faint);">— 라벨 · 값 + 구분선</span></div>
+          <div style="width:340px;border-radius:14px;overflow:hidden;border:1px solid var(--border);background:var(--surface);padding:16px;">
+            <div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:8px;">매장 정보</div>
+            <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);"><span style="font-size:14px;color:var(--ink-muted);">매장</span><span style="font-size:14px;color:var(--ink);">동네커피 유성점</span></div>
+            <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);"><span style="font-size:14px;color:var(--ink-muted);">업종</span><span style="font-size:14px;color:var(--ink);">카페 · 디저트</span></div>
+            <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);"><span style="font-size:14px;color:var(--ink-muted);">지역</span><span style="font-size:14px;color:var(--ink);">유성구 온천2동</span></div>
+            <div style="display:flex;justify-content:space-between;padding:8px 0;"><span style="font-size:14px;color:var(--ink-muted);">영업시간</span><span style="font-family:var(--font-mono);font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums;">10:00 – 21:00</span></div>
+          </div>
+          <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);">라벨 ink-muted · 값 ink(숫자 mono) · 행 8/0 + 헤어라인</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

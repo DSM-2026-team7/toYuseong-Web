@@ -1,0 +1,73 @@
+<!-- @dsCard group="Colors" viewport="700x184" subtitle="대부분 쿨, 앰버(TIME)만 의미 있는 웜" name="Coupon types" -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coupon types</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+*{box-sizing:border-box;}
+html,body{margin:0;}
+body{font-family:var(--font-sans);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+a{color:var(--primary);} a:hover{color:var(--primary-hover);}
+.pad{padding:20px;}
+.mono{font-family:var(--font-mono);}
+.cond{font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.08em;}
+.row{display:flex;gap:12px;align-items:stretch;}
+/* color swatch */
+.sw{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:7px;}
+.sw .chip{height:52px;border-radius:8px;border:1px solid var(--border);}
+.sw .role{font-size:12px;line-height:15px;font-weight:500;color:var(--ink);}
+.sw .tok{font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);overflow-wrap:anywhere;}
+.sw .hex{font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);text-transform:uppercase;}
+/* coupon tile */
+.ctile{flex:1 1 0;min-width:0;border-radius:14px;padding:13px;display:flex;flex-direction:column;gap:8px;border:1px solid;}
+.ctile .clab-row{display:flex;align-items:center;gap:7px;}
+.ctile .cdot{width:11px;height:11px;border-radius:3px;flex:none;}
+.ctile .lab{font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.08em;font-size:12px;font-weight:600;}
+.ctile .role{font-size:12px;line-height:15px;color:var(--ink-muted);}
+.ctile .ctok{font-family:var(--font-mono);font-size:9px;line-height:12px;color:var(--ink-faint);overflow-wrap:anywhere;}
+.ctile .chex{font-family:var(--font-mono);font-size:10.5px;color:var(--ink-muted);display:flex;flex-direction:column;gap:2px;margin-top:auto;}
+.ctile .chex .cbg{color:var(--ink-faint);}
+/* type rows */
+.trow{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid var(--border);}
+.trow:last-child{border-bottom:none;}
+.trow .tsample{color:var(--ink);min-width:0;}
+.trow .tright{text-align:right;flex:none;}
+.trow .ttok{font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);}
+.trow .spec{font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);white-space:nowrap;}
+.trow .tuse{font-size:11px;color:var(--ink-faint);margin-top:2px;}
+/* family rows */
+.frow{padding:14px 0;border-bottom:1px solid var(--border);}
+.frow:last-child{border-bottom:none;}
+.frow .fsample{color:var(--ink);margin-bottom:7px;}
+.frow .fmeta{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;}
+.frow .fname{font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);}
+.frow .fuse{font-size:12px;color:var(--ink-faint);}
+/* spacing */
+.sprow{display:flex;align-items:center;gap:14px;margin-bottom:10px;}
+.sprow:last-child{margin-bottom:0;}
+.sprow .sptok{font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);width:78px;flex:none;}
+.sprow .spbar{height:16px;background:var(--ink-muted);border-radius:3px;flex:none;}
+.sprow .sppx{font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);}
+/* radius */
+.rrow{display:flex;gap:22px;flex-wrap:wrap;}
+.rtile{display:flex;flex-direction:column;gap:7px;align-items:center;}
+.rtile .rbox{width:72px;height:72px;background:var(--surface);border:1px solid var(--border);}
+.rtile .rbox.pill{width:96px;height:38px;margin-top:17px;margin-bottom:17px;}
+.rtile .rlabel{font-size:11.5px;color:var(--ink);text-align:center;white-space:nowrap;}
+.rtile .rtok{font-family:var(--font-mono);font-size:10px;color:var(--ink-muted);}
+.rtile .rpx{font-family:var(--font-mono);font-size:10px;color:var(--ink-faint);}
+/* borders */
+.brow{display:flex;gap:20px;}
+.bcol{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:8px;}
+.bcol .bbox{height:66px;background:var(--surface);border-radius:10px;}
+.bcol .blabel{font-size:12px;font-weight:500;color:var(--ink);}
+.bcol .btok{font-family:var(--font-mono);font-size:10px;color:var(--ink-muted);}
+</style>
+</head>
+<body>
+<div class="pad"><div class="row"><div class="ctile" style="background:var(--coupon-stamp-bg);border-color:var(--coupon-stamp);"><div class="clab-row"><span class="cdot" style="background:var(--coupon-stamp);"></span><span class="lab" style="color:var(--coupon-stamp);">STAMP</span></div><div class="role">스탬프 · 틸그린</div><div class="ctok">--coupon-stamp</div><div class="chex"><span>#3F8579</span><span class="cbg">#E3EEEB</span></div></div><div class="ctile" style="background:var(--coupon-percent-bg);border-color:var(--coupon-percent);"><div class="clab-row"><span class="cdot" style="background:var(--coupon-percent);"></span><span class="lab" style="color:var(--coupon-percent);">PERCENT</span></div><div class="role">정률 % · 플럼</div><div class="ctok">--coupon-percent</div><div class="chex"><span>#8A5570</span><span class="cbg">#EFE7EC</span></div></div><div class="ctile" style="background:var(--coupon-fixed-bg);border-color:var(--coupon-fixed);"><div class="clab-row"><span class="cdot" style="background:var(--coupon-fixed);"></span><span class="lab" style="color:var(--coupon-fixed);">FIXED</span></div><div class="role">정액 원 · 더스티블루</div><div class="ctok">--coupon-fixed</div><div class="chex"><span>#4E749C</span><span class="cbg">#E6EDF3</span></div></div><div class="ctile" style="background:var(--coupon-time-bg);border-color:var(--coupon-time);"><div class="clab-row"><span class="cdot" style="background:var(--coupon-time);"></span><span class="lab" style="color:var(--coupon-time);">TIME</span></div><div class="role">시간제한 · 앰버</div><div class="ctok">--coupon-time</div><div class="chex"><span>#B67E2A</span><span class="cbg">#F2E9D6</span></div></div><div class="ctile" style="background:var(--coupon-pass-bg);border-color:var(--coupon-pass);"><div class="clab-row"><span class="cdot" style="background:var(--coupon-pass);"></span><span class="lab" style="color:var(--coupon-pass);">PASS</span></div><div class="role">패스 · 그래파이트</div><div class="ctok">--coupon-pass</div><div class="chex"><span>#33434A</span><span class="cbg">#E5E9EB</span></div></div></div></div>
+</body>
+</html>

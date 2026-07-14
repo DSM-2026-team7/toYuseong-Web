@@ -9,6 +9,8 @@ project.
 - Audience: 유성구청 staff.
 - Surface: desktop-first admin console for local commerce coupon operations.
 - Core screens to implement here:
+  - Admin Login
+  - Admin Password Change
   - Admin Console
   - Admin Merchant Review
   - Admin Settlement
@@ -58,8 +60,23 @@ Use CSS variables from `src/styles/tokens/spacing.css` and `src/styles/tokens/ma
 ## 6. Components
 
 - `AppShell`: admin sidebar + topbar + scrollable main area.
+- `AuthFrame`, `AuthCard`, `AuthBrandHeader`, `AuthField`, `AuthAlert`, `AuthButton`:
+  centered issued-account authentication surfaces from `Admin Login.dc.html`.
 - `DashboardPage`: initial admin console dashboard using real DOM cards and tables.
 - Later admin pages should reuse the same shell and token classes.
+
+## 8. Authentication surface
+
+Source reference: `로컬 상권 쿠폰 디자인 시스템 (1)/components/ticket/Admin Login.dc.html`.
+
+- Login is issued-account only. Do not add signup, social login, or public password reset links.
+- Default card width: 400px. Use the same light paper surface, 16px card radius, token borders, and
+  `--elevation-float`-level shadow treatment from the design file.
+- Login states: default, missing-field inline error, authentication failure banner, loading, account
+  locked warning.
+- First-login password change states: form, validation error, loading, completion state that returns
+  to dashboard.
+- Password rules shown in the UI are intentionally minimal until API/security policy is provided.
 
 ## 7. Implementation guardrails
 

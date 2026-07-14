@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  *{box-sizing:border-box;} html,body{margin:0;} a{color:var(--primary);} a:hover{color:var(--primary-hover);}
+  @keyframes dStampLoop{0%{transform:perspective(340px) translateY(-42px) rotateX(50deg) scale(1.2);opacity:0;}14%{opacity:1;}34%{transform:perspective(340px) translateY(0) rotateX(0deg) scale(1.02);}42%{transform:perspective(340px) translateY(0) scaleX(1.15) scaleY(.82);}52%{transform:perspective(340px) translateY(0) scale(1);}82%{transform:perspective(340px) translateY(0) scale(1);}100%{transform:perspective(340px) translateY(-42px) rotateX(50deg) scale(1.2);opacity:0;}}
+  @keyframes dInkLoop{0%,30%{transform:scale(.6);opacity:0;}34%{opacity:.5;}60%{transform:scale(2.4);opacity:0;}100%{opacity:0;}}
+  @keyframes dIssue{0%{opacity:0;transform:scale(.92) translateY(8px) rotate(-1.5deg);}55%{opacity:1;transform:scale(1.02) translateY(0) rotate(.5deg);}100%{opacity:1;transform:scale(1) rotate(0);}}
+</style>
+</helmet>
+<div style="min-height:100vh;background:var(--bg);padding:40px 32px 56px;font-family:var(--font-sans);">
+  <div style="max-width:520px;margin:0 auto;">
+    <div style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:0.08em;font-size:12px;font-weight:600;color:var(--primary);margin-bottom:10px;">Component · Stamp Progress</div>
+    <h1 style="font-size:22px;line-height:28px;font-weight:700;color:var(--ink);margin:0 0 8px;">스탬프 진행</h1>
+    <p style="font-size:15px;line-height:23px;color:var(--ink-muted);margin:0 0 30px;max-width:52ch;text-wrap:pretty;">N/M 도트. 적립 때마다 마지막 도트가 <strong style="font-weight:600;color:var(--ink);">탁 찍히고</strong>(scale pop + 잉크 번짐), 목표에 도달하면 <strong style="font-weight:600;color:var(--ink);">쿠폰으로 전환</strong>된다. 스프링은 쓰되 통통 튀지 않게 — 도장 찍힘이지 젤리가 아니다.</p>
+
+    <!-- 도트 4 상태 레퍼런스 -->
+    <div style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:0.08em;font-size:11px;font-weight:600;color:var(--ink-faint);border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:16px;">Dot states</div>
+    <div style="display:flex;gap:26px;flex-wrap:wrap;margin-bottom:34px;">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:9px;">
+        <div style="width:38px;height:38px;border-radius:50%;background:transparent;border:2px solid var(--border);"></div>
+        <span style="font-size:12px;color:var(--ink-muted);">empty</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:9px;">
+        <div style="width:38px;height:38px;border-radius:50%;background:var(--coupon-stamp);color:var(--primary-fg);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -1px 2px rgba(35,41,43,.12);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:46%;height:46%;"><path d="M5 22h14"></path><path d="M19.27 13.73A2.5 2.5 0 0 0 17.5 13h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1.5c0-.66-.26-1.3-.73-1.77Z"></path><path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 2 1 2 1 3.5V13"></path></svg>
+        </div>
+        <span style="font-size:12px;color:var(--ink-muted);">filled</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:9px;">
+        <div style="position:relative;width:38px;height:38px;">
+          <div style="position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--coupon-stamp);animation:dInkLoop 2s ease-out infinite;pointer-events:none;"></div>
+          <div style="width:38px;height:38px;border-radius:50%;background:var(--coupon-stamp);color:var(--primary-fg);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -1px 2px rgba(35,41,43,.12);animation:dStampLoop 2s cubic-bezier(.3,.7,.3,1) infinite;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:46%;height:46%;"><path d="M5 22h14"></path><path d="M19.27 13.73A2.5 2.5 0 0 0 17.5 13h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1.5c0-.66-.26-1.3-.73-1.77Z"></path><path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 2 1 2 1 3.5V13"></path></svg>
+          </div>
+        </div>
+        <span style="font-size:12px;color:var(--ink-muted);">just-earned</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:9px;">
+        <div style="display:flex;gap:5px;align-items:center;height:38px;">
+          <span style="width:11px;height:11px;border-radius:50%;background:var(--coupon-stamp);"></span>
+          <span style="width:11px;height:11px;border-radius:50%;background:var(--coupon-stamp);"></span>
+          <span style="width:11px;height:11px;border-radius:50%;background:var(--coupon-stamp);"></span>
+          <span style="margin-left:3px;background:var(--coupon-stamp);color:var(--primary-fg);font-size:11px;font-weight:600;padding:2px 8px;border-radius:9999px;">완성</span>
+        </div>
+        <span style="font-size:12px;color:var(--ink-muted);">complete</span>
+      </div>
+    </div>
+
+    <!-- 인터랙티브 -->
+    <div style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:0.08em;font-size:11px;font-weight:600;color:var(--ink-faint);border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:18px;">Live · 적립해 보기</div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;min-height:220px;display:flex;flex-direction:column;justify-content:center;">
+      <sc-if value="{{ notConverted }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:22px;align-items:flex-start;">
+          <dc-import name="StampProgress" variant="stamp" current="{{ count }}" total="{{ total }}" size="44" label="아메리카노 스탬프" hint-size="320px,96px"></dc-import>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <button style="{{ primaryBtn }}" style-hover="{{ primaryBtnHover }}" disabled="{{ earnDisabled }}" onClick="{{ earn }}">스탬프 적립</button>
+            <button style="{{ ghostBtn }}" style-hover="{{ ghostBtnHover }}" onClick="{{ reset }}">리셋</button>
+          </div>
+          <sc-if value="{{ canConvert }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:10px;padding-top:6px;border-top:1px dashed var(--border);width:100%;">
+              <div style="font-size:14px;color:var(--ink-muted);">5개를 다 모았어요 — 이제 쿠폰으로 발권할 수 있어요.</div>
+              <button style="{{ convertBtn }}" style-hover="{{ primaryBtnHover }}" onClick="{{ convert }}">쿠폰으로 전환</button>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+      <sc-if value="{{ converted }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div style="display:flex;align-items:baseline;gap:8px;">
+            <span style="font-size:18px;font-weight:700;color:var(--ink);">새 쿠폰이 발권됐어요</span>
+          </div>
+          <div style="animation:dIssue .5s cubic-bezier(.2,.8,.2,1) both;">
+            <dc-import name="Ticket" variant="stamp" state="normal" store-name="동네커피 유성점" subtitle="아메리카노 1잔 무료" stamp-current="5" stamp-total="5" value-meta="D-30" hint-size="100%,134px"></dc-import>
+          </div>
+          <button style="{{ ghostBtn }}" style-hover="{{ ghostBtnHover }}" onClick="{{ reset }}">다시 적립하기</button>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { count: 0, converted: false };
+  earn = () => this.setState(s => ({ count: Math.min(5, s.count + 1) }));
+  reset = () => this.setState({ count: 0, converted: false });
+  convert = () => this.setState({ converted: true });
+
+  renderVals() {
+    const { count, converted } = this.state;
+    const total = 5;
+    const isComplete = count >= total;
+    const btnBase = { fontFamily: 'var(--font-sans)', fontSize: '15px', fontWeight: 500, borderRadius: 'var(--radius-btn)', padding: '11px 18px', border: 'none', cursor: 'pointer', transition: 'background .15s, transform .12s, opacity .15s', lineHeight: '20px' };
+    const primaryBtn = { ...btnBase, background: 'var(--primary)', color: 'var(--primary-fg)', opacity: isComplete ? 0.45 : 1, cursor: isComplete ? 'default' : 'pointer' };
+    return {
+      count, total, converted,
+      notConverted: !converted,
+      isComplete,
+      canConvert: isComplete && !converted,
+      earnDisabled: isComplete,
+      earn: this.earn, reset: this.reset, convert: this.convert,
+      primaryBtn,
+      convertBtn: { ...btnBase, background: 'var(--primary)', color: 'var(--primary-fg)', alignSelf: 'flex-start' },
+      primaryBtnHover: { background: 'var(--primary-hover)' },
+      ghostBtn: { ...btnBase, background: 'transparent', color: 'var(--ink-muted)', border: '1px solid var(--border)' },
+      ghostBtnHover: { background: 'var(--surface-sunken)' },
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  *{box-sizing:border-box;}
+  @keyframes spStampDown{0%{transform:perspective(340px) translateY(-42px) rotateX(52deg) rotate(var(--tkrot,0deg)) scale(1.25);opacity:0;}26%{opacity:1;}52%{transform:perspective(340px) translateY(0) rotateX(0deg) rotate(var(--tkrot,0deg)) scale(1.02);}64%{transform:perspective(340px) translateY(0) rotate(var(--tkrot,0deg)) scaleX(1.16) scaleY(.8);}80%{transform:perspective(340px) translateY(0) rotate(var(--tkrot,0deg)) scaleX(.98) scaleY(1.03);}100%{transform:perspective(340px) translateY(0) rotate(var(--tkrot,0deg)) scale(1);}}
+  @keyframes spInk{0%{transform:scale(.6);opacity:0;}12%{opacity:.5;}100%{transform:scale(2.4);opacity:0;}}
+  @keyframes spPulse{0%{transform:scale(1);}42%{transform:scale(1.05);}100%{transform:scale(1);}}
+</style>
+</helmet>
+<div style="{{ containerStyle }}">
+  <div style="{{ dotsRowStyle }}">
+    <sc-for list="{{ dots }}" as="dot" hint-placeholder-count="5">
+      <div style="{{ dot.wrap }}">
+        <sc-if value="{{ dot.filled }}" hint-placeholder-val="{{ false }}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:46%;height:46%;position:relative;z-index:1;">
+            <path d="M5 22h14"></path>
+            <path d="M19.27 13.73A2.5 2.5 0 0 0 17.5 13h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1.5c0-.66-.26-1.3-.73-1.77Z"></path>
+            <path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 2 1 2 1 3.5V13"></path>
+          </svg>
+        </sc-if>
+        <sc-if value="{{ dot.justEarned }}" hint-placeholder-val="{{ false }}">
+          <div style="{{ inkRingStyle }}"></div>
+        </sc-if>
+      </div>
+    </sc-for>
+  </div>
+  <sc-if value="{{ showMeta }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;align-items:center;gap:8px;margin-top:14px;">
+      <span style="{{ metaNumStyle }}">{{ current }}</span>
+      <span style="{{ metaTotStyle }}">/ {{ total }}</span>
+      <span style="{{ metaLabelStyle }}">{{ label }}</span>
+      <sc-if value="{{ isComplete }}" hint-placeholder-val="{{ false }}">
+        <span style="{{ completeChipStyle }}">완성</span>
+      </sc-if>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;$preview&quot;: { &quot;width&quot;: 320, &quot;height&quot;: 110 },
+  &quot;variant&quot;: { &quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;stamp&quot;,&quot;percent&quot;,&quot;fixed&quot;,&quot;time&quot;,&quot;pass&quot;], &quot;default&quot;: &quot;stamp&quot;, &quot;tsType&quot;: &quot;'stamp'|'percent'|'fixed'|'time'|'pass'&quot;, &quot;section&quot;: &quot;Type&quot; },
+  &quot;current&quot;: { &quot;editor&quot;: &quot;int&quot;, &quot;default&quot;: 3, &quot;min&quot;: 0, &quot;max&quot;: 12, &quot;tsType&quot;: &quot;number&quot;, &quot;section&quot;: &quot;Progress&quot; },
+  &quot;total&quot;: { &quot;editor&quot;: &quot;int&quot;, &quot;default&quot;: 5, &quot;min&quot;: 1, &quot;max&quot;: 12, &quot;tsType&quot;: &quot;number&quot;, &quot;section&quot;: &quot;Progress&quot; },
+  &quot;size&quot;: { &quot;editor&quot;: &quot;range&quot;, &quot;default&quot;: 40, &quot;min&quot;: 22, &quot;max&quot;: 64, &quot;unit&quot;: &quot;px&quot;, &quot;tsType&quot;: &quot;number&quot;, &quot;section&quot;: &quot;Layout&quot; },
+  &quot;showMeta&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Layout&quot; },
+  &quot;label&quot;: { &quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;스탬프&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Content&quot; }
+}">
+class Component extends DCLogic {
+  state = { justEarned: null, pulse: false };
+
+  componentDidUpdate(prev) {
+    const cur = this.props.current ?? 0;
+    const pc = prev.current ?? 0;
+    if (cur > pc) {
+      clearTimeout(this._t1);
+      this.setState({ justEarned: cur - 1 });
+      this._t1 = setTimeout(() => this.setState({ justEarned: null }), 860);
+      const total = Math.max(1, this.props.total ?? 5);
+      if (cur >= total) {
+        clearTimeout(this._t2);
+        this.setState({ pulse: true });
+        this._t2 = setTimeout(() => this.setState({ pulse: false }), 580);
+      }
+    }
+  }
+  componentWillUnmount() { clearTimeout(this._t1); clearTimeout(this._t2); }
+
+  renderVals() {
+    const p = this.props || {};
+    const variant = p.variant || 'stamp';
+    const CV = { stamp: '--coupon-stamp', percent: '--coupon-percent', fixed: '--coupon-fixed', time: '--coupon-time', pass: '--coupon-pass' };
+    const accent = `var(${CV[variant] || CV.stamp})`;
+
+    const total = Math.max(1, p.total ?? 5);
+    const current = Math.max(0, Math.min(total, p.current ?? 3));
+    const size = p.size ?? 40;
+    const showMeta = p.showMeta ?? true;
+    const isComplete = current >= total;
+    const je = this.state.justEarned;
+
+    const wrapBase = { position: 'relative', width: size + 'px', height: size + 'px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none' };
+    const dots = Array.from({ length: total }, (_, i) => {
+      const filled = i < current;
+      const justEarned = i === je;
+      let wrap;
+      if (filled) {
+        const rot = (((i * 73 + 29) % 15) - 7);
+        wrap = { ...wrapBase, background: accent, color: 'var(--primary-fg)', boxShadow: 'inset 0 -1px 2px rgba(35,41,43,.12)', '--tkrot': rot + 'deg', transform: 'rotate(var(--tkrot,0deg))' };
+        if (justEarned) wrap.animation = 'spStampDown .6s cubic-bezier(.3,.7,.3,1) both';
+      } else {
+        wrap = { ...wrapBase, background: 'transparent', border: '2px solid var(--border)' };
+      }
+      return { key: i, filled, justEarned, wrap };
+    });
+
+    return {
+      dots, current, total, showMeta, isComplete,
+      label: p.label || '스탬프',
+      containerStyle: { display: 'inline-flex', flexDirection: 'column', fontFamily: 'var(--font-sans)' },
+      dotsRowStyle: { display: 'flex', gap: '12px', alignItems: 'center', transformOrigin: 'left center', animation: this.state.pulse ? 'spPulse .56s ease-out' : 'none' },
+      inkRingStyle: { position: 'absolute', inset: '-2px', borderRadius: '50%', border: `2px solid ${accent}`, animation: 'spInk .5s ease-out .3s both', pointerEvents: 'none', zIndex: 0 },
+      metaNumStyle: { fontFamily: 'var(--font-mono)', fontSize: '16px', fontWeight: 500, color: isComplete ? accent : 'var(--ink)', lineHeight: '20px' },
+      metaTotStyle: { fontFamily: 'var(--font-mono)', fontSize: '14px', color: 'var(--ink-faint)', lineHeight: '20px' },
+      metaLabelStyle: { fontSize: '13px', color: 'var(--ink-muted)', lineHeight: '20px', marginLeft: '2px' },
+      completeChipStyle: { marginLeft: '4px', background: accent, color: 'var(--primary-fg)', fontSize: '11px', fontWeight: 600, lineHeight: '14px', padding: '2px 8px', borderRadius: '9999px' },
+    };
+  }
+}
+</script>
+</body>
+</html>

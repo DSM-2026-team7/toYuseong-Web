@@ -6,10 +6,10 @@ type AppShellProps = {
 }
 
 const navigationItems = [
-  { label: "대시보드", badge: null, path: "/" },
-  { label: "정산", badge: "3", path: "/settlements" },
-  { label: "가맹점", badge: "5", path: "/merchants" },
-  { label: "패스 관리", badge: null, path: "/passes" },
+  { icon: "dashboard", label: "대시보드", badge: null, path: "/" },
+  { icon: "receipt", label: "정산", badge: "3", path: "/settlements" },
+  { icon: "store", label: "가맹점", badge: "5", path: "/merchants" },
+  { icon: "pass", label: "패스 관리", badge: null, path: "/passes" },
 ] as const
 
 export function AppShell({ children }: AppShellProps) {
@@ -19,7 +19,7 @@ export function AppShell({ children }: AppShellProps) {
         <aside className="hidden w-[248px] flex-none flex-col border-[var(--border)] border-r bg-[var(--surface)] lg:flex">
           <div className="flex items-center gap-3 border-[var(--border)] border-b px-5 pt-[22px] pb-[18px]">
             <div className="flex size-[34px] flex-none items-center justify-center rounded-[9px] bg-[var(--primary)] font-bold text-[var(--primary-fg)]">
-              유
+              <TicketIcon />
             </div>
             <div className="min-w-0">
               <div className="font-semibold font-[var(--font-cond)] text-[10px] text-[var(--ink-faint)] uppercase tracking-[.08em]">
@@ -43,7 +43,7 @@ export function AppShell({ children }: AppShellProps) {
                 key={item.label}
                 to={item.path}
               >
-                <span className="size-[7px] rounded-[2px] bg-current" />
+                <NavigationIcon name={item.icon} />
                 <span className="font-medium text-[15px]">{item.label}</span>
                 {item.badge === null ? null : (
                   <span className="ml-auto rounded-full bg-[var(--coupon-time-bg)] px-[7px] py-0.5 font-[var(--font-mono)] font-semibold text-[11px] text-[var(--warning)]">
@@ -70,7 +70,15 @@ export function AppShell({ children }: AppShellProps) {
               <span className="font-bold text-[15px] text-[var(--ink)]">로컬 상권 쿠폰 관리자</span>
               <span className="text-[13px] text-[var(--ink-faint)]">유성구 지역경제과</span>
             </div>
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-4">
+              <button
+                aria-label="알림"
+                className="hidden size-9 items-center justify-center rounded-full bg-[var(--surface-sunken)] text-[var(--ink-muted)] transition-colors duration-[var(--duration-fast)] hover:text-[var(--ink)] sm:flex"
+                type="button"
+              >
+                <BellIcon />
+              </button>
+              <div className="hidden h-6 w-px bg-[var(--border)] sm:block" />
               <div className="flex size-[34px] flex-none items-center justify-center rounded-full bg-[var(--primary)] font-bold text-[14px] text-[var(--primary-fg)]">
                 김
               </div>
@@ -78,6 +86,7 @@ export function AppShell({ children }: AppShellProps) {
                 <div className="font-semibold text-[14px] text-[var(--ink)]">김주무관</div>
                 <div className="text-[12px] text-[var(--ink-faint)]">유성구청 직원</div>
               </div>
+              <ChevronDownIcon />
             </div>
           </header>
 
@@ -85,6 +94,139 @@ export function AppShell({ children }: AppShellProps) {
         </div>
       </div>
     </div>
+  )
+}
+
+type NavigationIconName = (typeof navigationItems)[number]["icon"]
+
+function NavigationIcon({ name }: { readonly name: NavigationIconName }) {
+  if (name === "dashboard") {
+    return (
+      <svg
+        aria-hidden="true"
+        className="size-[19px] flex-none"
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+        viewBox="0 0 24 24"
+      >
+        <rect height="9" rx="1" width="7" x="3" y="3" />
+        <rect height="5" rx="1" width="7" x="14" y="3" />
+        <rect height="9" rx="1" width="7" x="14" y="12" />
+        <rect height="5" rx="1" width="7" x="3" y="16" />
+      </svg>
+    )
+  }
+
+  if (name === "receipt") {
+    return (
+      <svg
+        aria-hidden="true"
+        className="size-[19px] flex-none"
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+        viewBox="0 0 24 24"
+      >
+        <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
+        <path d="M16 8H8" />
+        <path d="M16 12H8" />
+      </svg>
+    )
+  }
+
+  if (name === "store") {
+    return (
+      <svg
+        aria-hidden="true"
+        className="size-[19px] flex-none"
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+        viewBox="0 0 24 24"
+      >
+        <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7" />
+        <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+        <path d="M2 7h20" />
+      </svg>
+    )
+  }
+
+  return (
+    <svg
+      aria-hidden="true"
+      className="size-[19px] flex-none"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="2"
+      viewBox="0 0 24 24"
+    >
+      <rect height="14" rx="2" width="20" x="2" y="5" />
+      <line x1="2" x2="22" y1="10" y2="10" />
+    </svg>
+  )
+}
+
+function TicketIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="size-[19px]"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="2"
+      viewBox="0 0 24 24"
+    >
+      <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+      <path d="M13 5v2" />
+      <path d="M13 11v2" />
+      <path d="M13 17v2" />
+    </svg>
+  )
+}
+
+function BellIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="size-[19px]"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="2"
+      viewBox="0 0 24 24"
+    >
+      <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+      <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+    </svg>
+  )
+}
+
+function ChevronDownIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="hidden size-4 flex-none text-[var(--ink-faint)] sm:block"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="2"
+      viewBox="0 0 24 24"
+    >
+      <path d="m6 9 6 6 6-6" />
+    </svg>
   )
 }
 

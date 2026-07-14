@@ -1,0 +1,40 @@
+<!-- @dsCard group="Motion" viewport="700x296" subtitle="fast120 · base200 · slow320 · standard + 미세 스프링" name="Motion" -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+*{box-sizing:border-box;} html,body{margin:0;}
+body{font-family:var(--font-sans);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+a{color:var(--primary);} a:hover{color:var(--primary-hover);}
+.pad{padding:20px;display:flex;flex-direction:column;gap:22px;}
+.gtitle{font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.08em;font-size:12px;font-weight:600;color:var(--ink-faint);margin-bottom:12px;}
+.mono{font-family:var(--font-mono);}
+.dlab{font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);width:52px;flex:none;}
+.cap{font-family:var(--font-mono);font-size:10px;line-height:1.5;color:var(--ink-muted);}
+@keyframes mtTravel{to{left:calc(100% - 28px);}}
+</style>
+</head>
+<body>
+<div class="pad">
+  <div>
+    <div class="gtitle">Duration</div>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div style="display:flex;align-items:center;gap:14px;"><div class="dlab">fast</div><div style="height:12px;width:120px;background:var(--primary);border-radius:3px;"></div><div class="cap">120ms · hover · press</div></div>
+      <div style="display:flex;align-items:center;gap:14px;"><div class="dlab">base</div><div style="height:12px;width:200px;background:var(--primary);border-radius:3px;"></div><div class="cap">200ms · 페이드 · 전개</div></div>
+      <div style="display:flex;align-items:center;gap:14px;"><div class="dlab">slow</div><div style="height:12px;width:320px;background:var(--primary);border-radius:3px;"></div><div class="cap">320ms · 페이지 · 시트</div></div>
+    </div>
+  </div>
+  <div>
+    <div class="gtitle">Easing · 대부분 standard, 스탬프만 미세 스프링</div>
+    <div style="display:flex;gap:20px;">
+      <div style="flex:1;"><div style="position:relative;height:40px;background:var(--surface-sunken);border-radius:8px;overflow:hidden;"><div style="position:absolute;top:9px;left:6px;width:22px;height:22px;border-radius:9999px;background:var(--primary);animation:mtTravel 2.2s var(--ease-standard) infinite alternate;"></div></div><div class="mono" style="font-size:11px;margin-top:8px;">--ease-standard</div><div class="cap">cubic-bezier(.2,0,0,1) · 전환 · 페이드</div></div>
+      <div style="flex:1;"><div style="position:relative;height:40px;background:var(--surface-sunken);border-radius:8px;overflow:hidden;"><div style="position:absolute;top:9px;left:6px;width:22px;height:22px;border-radius:9999px;background:var(--coupon-stamp);animation:mtTravel 2.2s var(--ease-spring) infinite alternate;"></div></div><div class="mono" style="font-size:11px;margin-top:8px;">--ease-spring</div><div class="cap">cubic-bezier(.34,1.3,.5,1) · 스탬프 찍힘</div></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

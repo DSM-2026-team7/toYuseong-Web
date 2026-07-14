@@ -1,84 +1,144 @@
-import { PageHeader, StatCard, StatusPill, TableHeadCell, TableShell } from "../components/AdminUi"
+import type { ChangeEvent, FormEvent } from "react"
+import { useState } from "react"
+import {
+  PageHeader,
+  RowActionButton,
+  StatCard,
+  StatusPill,
+  TableHeadCell,
+  TableShell,
+} from "../components/AdminUi"
 import { AdminPageHeaderAction, AppShell } from "../components/AppShell"
+import {
+  emptyPassForm,
+  type PassFormState,
+  PassPreview,
+  PassProductForm,
+} from "../components/PassProductForm"
 import { useDocumentTitle } from "../hooks/useDocumentTitle"
+import { formatNumber } from "../lib/formatters"
+import { useAdminStore } from "../stores/adminStore"
+import type { PassStatus, StatusTone } from "../types/admin"
 
-const passRows = [
-  {
-    name: "점심 상권 패스",
-    benefit: "5회 사용 시 3,000원 쿠폰",
-    period: "07/01 - 07/31",
-    issued: "1,240",
-    used: "824",
-    status: "운영 중",
-    tone: "success",
-  },
-  {
-    name: "온천 관광 패스",
-    benefit: "제휴 매장 10% 할인",
-    period: "07/15 - 08/31",
-    issued: "360",
-    used: "0",
-    status: "예약",
-    tone: "warning",
-  },
-  {
-    name: "전통시장 장보기 패스",
-    benefit: "누적 30,000원 이상 5,000원",
-    period: "06/01 - 06/30",
-    issued: "980",
-    used: "912",
-    status: "종료",
-    tone: "neutral",
-  },
-] as const
+const passStatusTone: Record<PassStatus, StatusTone> = {
+  "운영 중": "success",
+  예약: "warning",
+  종료: "neutral",
+}
 
 export function PassManagePage() {
   useDocumentTitle("패스 관리 · toYuseong 관리자")
+  const passes = useAdminStore((state) => state.passes)
+  const createPass = useAdminStore((state) => state.createPass)
+  const closePass = useAdminStore((state) => state.closePass)
+  const [passForm, setPassForm] = useState<PassFormState>(emptyPassForm)
+  const activeCount = passes.filter((pass) => pass.status === "운영 중").length
+  const issuedCount = passes.reduce((sum, pass) => sum + pass.issued, 0)
+  const usedCount = passes.reduce((sum, pass) => sum + pass.used, 0)
+  const canSubmit = isPassFormSubmittable(passForm)
+
+  const updatePassForm = (event: ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = event.currentTarget
+    setPassForm((current) => ({ ...current, [name]: value }))
+  }
+
+  const submitPassForm = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    if (!canSubmit) {
+      return
+    }
+
+    createPass({
+      benefit: `${passForm.scope.trim()} ${passForm.discountRate.trim()}% 상시 할인`,
+      name: passForm.name.trim(),
+      period: "30 · 60 · 90일",
+    })
+    setPassForm(emptyPassForm)
+  }
 
   return (
     <AppShell>
       <PageHeader
-        action={<AdminPageHeaderAction label="패스 만들기" />}
-        description="기간형 패스와 반복 방문 혜택을 발급하고 운영 상태를 확인합니다."
+        action={<AdminPageHeaderAction label="패스 추가" />}
+        description="상권 패스 상품과 기간권 가격을 등록·관리합니다."
         eyebrow="Pass Manage"
         title="패스 관리"
       />
 
       <section className="mb-7 grid gap-4 md:grid-cols-3">
-        <StatCard caption="예약 1개 포함" label="운영 패스" tone="success" value="2개" />
-        <StatCard caption="누적 발급량" label="발급된 패스" value="2,580장" />
-        <StatCard caption="이번 달 사용률 66.2%" label="사용 완료" tone="accent" value="1,736건" />
+        <StatCard
+          caption="판매상태 토글 가능"
+          label="운영 패스"
+          tone="success"
+          value={`${activeCount}개`}
+        />
+        <StatCard
+          caption="누적 발급량"
+          label="발급된 패스"
+          value={`${formatNumber(issuedCount)}장`}
+        />
+        <StatCard
+          caption="전체 패스 사용 합계"
+          label="사용 완료"
+          tone="accent"
+          value={`${formatNumber(usedCount)}건`}
+        />
       </section>
+
+      <div className="mb-7 grid gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
+        <PassProductForm
+          canSubmit={canSubmit}
+          form={passForm}
+          onChange={updatePassForm}
+          onSubmit={submitPassForm}
+        />
+        <PassPreview form={passForm} />
+      </div>
 
       <TableShell>
         <thead className="bg-[var(--surface-sunken)]">
           <tr>
             <TableHeadCell>패스명</TableHeadCell>
-            <TableHeadCell>혜택</TableHeadCell>
-            <TableHeadCell>기간</TableHeadCell>
+            <TableHeadCell>범위 · 혜택</TableHeadCell>
+            <TableHeadCell>기간 · 가격</TableHeadCell>
             <TableHeadCell>발급</TableHeadCell>
             <TableHeadCell>사용</TableHeadCell>
-            <TableHeadCell>상태</TableHeadCell>
+            <TableHeadCell>판매상태</TableHeadCell>
+            <TableHeadCell>관리</TableHeadCell>
           </tr>
         </thead>
         <tbody>
-          {passRows.map((row) => (
-            <tr className="border-[var(--border)] border-t" key={row.name}>
+          {passes.map((pass) => (
+            <tr className="border-[var(--border)] border-t" key={pass.id}>
               <td className="whitespace-nowrap px-5 py-[13px] font-semibold text-[14px] text-[var(--ink)]">
-                {row.name}
+                {pass.name}
               </td>
-              <td className="px-5 py-[13px] text-[14px] text-[var(--ink-muted)]">{row.benefit}</td>
-              <td className="whitespace-nowrap px-5 py-[13px] font-[var(--font-mono)] text-[13px] text-[var(--ink-muted)]">
-                {row.period}
+              <td className="px-5 py-[13px] text-[14px] text-[var(--ink-muted)]">{pass.benefit}</td>
+              <td className="whitespace-nowrap px-5 py-[13px]">
+                <div className="text-[12px] text-[var(--ink-faint)]">{pass.period}</div>
+                <div className="mt-0.5 font-[var(--font-mono)] text-[13px] text-[var(--ink)]">
+                  가격 명세 대기
+                </div>
               </td>
               <td className="px-5 py-[13px] font-[var(--font-mono)] text-[13px] text-[var(--ink)]">
-                {row.issued}
+                {formatNumber(pass.issued)}
               </td>
               <td className="px-5 py-[13px] font-[var(--font-mono)] text-[13px] text-[var(--ink)]">
-                {row.used}
+                {formatNumber(pass.used)}
               </td>
               <td className="px-5 py-[13px]">
-                <StatusPill tone={row.tone}>{row.status}</StatusPill>
+                <StatusPill tone={passStatusTone[pass.status]}>
+                  {passStatusLabel(pass.status)}
+                </StatusPill>
+              </td>
+              <td className="px-5 py-[13px]">
+                <RowActionButton
+                  disabled={pass.status === "종료"}
+                  onClick={() => closePass(pass.id)}
+                  tone="danger"
+                >
+                  판매 중단
+                </RowActionButton>
               </td>
             </tr>
           ))}
@@ -86,4 +146,20 @@ export function PassManagePage() {
       </TableShell>
     </AppShell>
   )
+}
+
+function isPassFormSubmittable(form: PassFormState): boolean {
+  return (
+    form.name.trim().length > 0 &&
+    form.scope.trim().length > 0 &&
+    form.discountRate.trim().length > 0 &&
+    form.price30.trim().length > 0
+  )
+}
+
+function passStatusLabel(status: PassStatus): string {
+  if (status === "종료") {
+    return "판매 중단"
+  }
+  return "판매중"
 }

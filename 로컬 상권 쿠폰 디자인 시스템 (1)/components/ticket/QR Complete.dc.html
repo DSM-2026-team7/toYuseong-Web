@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="../../styles.css">
+<style>*{box-sizing:border-box;} html,body{margin:0;} a{color:var(--primary);} a:hover{color:var(--primary-hover);}
+  @keyframes qcPop{0%{transform:scale(.4);opacity:0;}55%{transform:scale(1.12);opacity:1;}75%{transform:scale(.96);}100%{transform:scale(1);}}
+  @keyframes qcInk{0%{transform:scale(.6);opacity:0;}30%{opacity:.5;}100%{transform:scale(2.4);opacity:0;}}
+</style>
+</helmet>
+<div style="min-height:100vh;background:var(--surface-sunken);padding:48px;font-family:var(--font-sans);display:flex;gap:40px;align-items:flex-start;">
+  <sc-for list="{{ frames }}" as="fr" hint-placeholder-count="2">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:16px;flex:none;">
+      <div style="text-align:center;">
+        <div style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:0.08em;font-size:12px;font-weight:600;color:var(--ink);">{{ fr.title }}</div>
+        <div style="font-size:12px;color:var(--ink-muted);margin-top:3px;">{{ fr.note }}</div>
+      </div>
+
+      <div style="width:384px;height:844px;background:var(--bg);border-radius:40px;border:1px solid var(--border);box-shadow:0 22px 48px rgba(35,41,43,.13);overflow:hidden;display:flex;flex-direction:column;" data-screen-label="{{ fr.title }}">
+
+        <div style="flex:none;height:44px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;background:var(--bg);">
+          <span style="font-family:var(--font-mono);font-size:14px;font-weight:500;color:var(--ink);">9:41</span>
+          <div style="display:flex;align-items:center;gap:6px;color:var(--ink);">
+            <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"></rect><rect x="5" y="5" width="3" height="7" rx="1"></rect><rect x="10" y="2.5" width="3" height="9.5" rx="1"></rect><rect x="15" y="0" width="3" height="12" rx="1"></rect></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01"></path><path d="M2 8.82a15 15 0 0 1 20 0"></path><path d="M5 12.86a10 10 0 0 1 14 0"></path><path d="M8.5 16.43a5 5 0 0 1 7 0"></path></svg>
+            <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="1" y="1" width="18" height="10" rx="2.5" stroke="currentColor" stroke-width="1.2"></rect><rect x="3" y="3" width="12" height="6" rx="1" fill="currentColor"></rect><rect x="20.5" y="4" width="2" height="4" rx="1" fill="currentColor"></rect></svg>
+          </div>
+        </div>
+
+        <div style="flex:1;min-height:0;overflow:auto;padding:8px 24px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;">
+          <div style="position:relative;width:96px;height:96px;display:flex;align-items:center;justify-content:center;margin:28px 0 14px;">
+            <div style="position:absolute;inset:8px;border-radius:9999px;border:3px solid var(--success);animation:qcInk .7s ease-out .1s both;"></div>
+            <div style="width:96px;height:96px;border-radius:9999px;background:var(--success);color:var(--primary-fg);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(63,133,121,.3);animation:qcPop .5s ease-out both;">
+              <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+            </div>
+          </div>
+          <span style="{{ fr.badgeStyle }}">{{ fr.badgeText }}</span>
+          <div style="font-size:26px;font-weight:700;color:var(--ink);letter-spacing:-0.01em;margin-top:12px;">{{ fr.headline }}</div>
+          <div style="font-size:14px;color:var(--ink-muted);margin-top:4px;">{{ fr.sub }}</div>
+
+          <div style="width:100%;margin-top:24px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:6px 16px;text-align:left;">
+            <sc-for list="{{ fr.rows }}" as="r" hint-placeholder-count="3">
+              <div style="{{ r.rowStyle }}"><span style="font-size:14px;color:var(--ink-muted);">{{ r.label }}</span><span style="{{ r.valStyle }}">{{ r.value }}</span></div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="flex:none;padding:12px 16px 16px;background:var(--surface);border-top:1px solid var(--border);">
+          <button style="{{ primaryBtn }}" style-hover="{{ primaryHover }}" data-screen-label="다음 손님 → QR 생성 초기화">다음 손님</button>
+        </div>
+
+      </div>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const rowStyle = (last) => ({ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', padding: '11px 0', borderBottom: last ? 'none' : '1px solid var(--border)' });
+    const valTxt = { fontSize: '14px', color: 'var(--ink)' };
+    const valMono = { fontFamily: 'var(--font-mono)', fontSize: '14px', color: 'var(--ink)' };
+    const valMonoStrong = { fontFamily: 'var(--font-mono)', fontSize: '17px', fontWeight: 500, color: 'var(--ink)' };
+    const mkRows = (arr) => arr.map((r, i) => ({ ...r, rowStyle: rowStyle(i === arr.length - 1), valStyle: r.strong ? valMonoStrong : (r.mono ? valMono : valTxt) }));
+    const badge = (text, color, tint) => ({ text, style: { display: 'inline-flex', fontFamily: 'var(--font-cond)', textTransform: 'uppercase', letterSpacing: '0.06em', fontSize: '11px', fontWeight: 600, color, background: tint, borderRadius: '9999px', padding: '5px 12px' } });
+
+    const raw = [
+      { key: 'stamp', title: '완료 · 스탬프', note: '스탬프 QR 처리', badge: badge('STAMP · 적립', 'var(--coupon-stamp)', 'var(--coupon-stamp-bg)'),
+        headline: '스탬프 1개 적립 완료', sub: '손님 카드에 스탬프가 찍혔어요.',
+        rows: mkRows([
+          { label: '매장', value: '동네커피 유성점' },
+          { label: '결제 금액', value: '18,000원', mono: true },
+          { label: '적립 현황', value: '4 / 5', mono: true },
+        ]) },
+      { key: 'pay', title: '완료 · 결제', note: '결제 QR 처리', badge: badge('PAYMENT · 결제', 'var(--accent)', 'var(--accent-tint)'),
+        headline: '결제 완료', sub: '혜택이 적용된 금액으로 결제됐어요.',
+        rows: mkRows([
+          { label: '매장', value: '동네커피 유성점' },
+          { label: '적용 혜택', value: '10% 할인 쿠폰' },
+          { label: '최종 결제', value: '16,200원', mono: true, strong: true },
+        ]) },
+    ];
+
+    const frames = raw.map(f => ({ ...f, badgeText: f.badge.text, badgeStyle: f.badge.style }));
+    return {
+      frames,
+      primaryBtn: { width: '100%', background: 'var(--primary)', color: 'var(--primary-fg)', border: 'none', borderRadius: 'var(--radius-btn)', padding: '13px', fontFamily: 'var(--font-sans)', fontSize: '15px', fontWeight: 600, cursor: 'pointer', transition: 'background .15s' },
+      primaryHover: { background: 'var(--primary-hover)' },
+    };
+  }
+}
+</script>
+</body>
+</html>

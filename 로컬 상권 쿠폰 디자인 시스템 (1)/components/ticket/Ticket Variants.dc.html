@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="../../styles.css">
+<style>*{box-sizing:border-box;} html,body{margin:0;} a{color:var(--primary);} a:hover{color:var(--primary-hover);}</style>
+</helmet>
+<div style="min-height:100vh;background:var(--bg);padding:40px 32px 56px;font-family:var(--font-sans);">
+  <div style="max-width:520px;margin:0 auto;">
+    <div style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:0.08em;font-size:12px;font-weight:600;color:var(--primary);margin-bottom:10px;">Component · Ticket</div>
+    <h1 style="font-size:22px;line-height:28px;font-weight:700;color:var(--ink);margin:0 0 8px;">&lt;Ticket&gt; — 5 variants</h1>
+    <p style="font-size:15px;line-height:23px;color:var(--ink-muted);margin:0 0 32px;max-width:52ch;text-wrap:pretty;">구조는 고정. variant별로 <strong style="font-weight:600;color:var(--ink);">씰 색·아이콘 + tint 배경 + 크롬 라벨 + 값 영역</strong>만 바뀜. 색은 보조 신호라 항상 아이콘·영문 라벨이 함께 붙어 그레이스케일에서도 구분됨.</p>
+
+    <div style="display:flex;flex-direction:column;gap:26px;">
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="width:9px;height:9px;border-radius:2px;background:var(--coupon-stamp);flex:none;"></span>
+          <span style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:0.08em;font-size:12px;font-weight:600;color:var(--ink);">stamp</span>
+          <span style="font-size:12px;color:var(--ink-faint);">틸그린 · 도트 진행 + 분수</span>
+        </div>
+        <dc-import name="Ticket" variant="stamp" state="normal" hint-size="100%,134px"></dc-import>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="width:9px;height:9px;border-radius:2px;background:var(--coupon-percent);flex:none;"></span>
+          <span style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:0.08em;font-size:12px;font-weight:600;color:var(--ink);">percent</span>
+          <span style="font-size:12px;color:var(--ink-faint);">플럼 · 정률 %</span>
+        </div>
+        <dc-import name="Ticket" variant="percent" state="normal" hint-size="100%,134px"></dc-import>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="width:9px;height:9px;border-radius:2px;background:var(--coupon-fixed);flex:none;"></span>
+          <span style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:0.08em;font-size:12px;font-weight:600;color:var(--ink);">fixed</span>
+          <span style="font-size:12px;color:var(--ink-faint);">더스티블루 · 정액 원</span>
+        </div>
+        <dc-import name="Ticket" variant="fixed" state="normal" hint-size="100%,134px"></dc-import>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="width:9px;height:9px;border-radius:2px;background:var(--coupon-time);flex:none;"></span>
+          <span style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:0.08em;font-size:12px;font-weight:600;color:var(--ink);">timer</span>
+          <span style="font-size:12px;color:var(--ink-faint);">앰버 타이머 옵션 · percent·fixed에 부착</span>
+        </div>
+        <dc-import name="Ticket" variant="percent" state="normal" store-name="아씨꽃방" subtitle="전 메뉴 10% 할인" value-main="10%" value-unit="OFF" value-meta="" time-limit="01:42:16" hint-size="100%,134px"></dc-import>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="width:9px;height:9px;border-radius:2px;background:var(--coupon-pass);flex:none;"></span>
+          <span style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:0.08em;font-size:12px;font-weight:600;color:var(--ink);">pass</span>
+          <span style="font-size:12px;color:var(--ink-faint);">그래파이트 · 올액세스 프리미엄</span>
+        </div>
+        <dc-import name="Ticket" variant="pass" state="normal" hint-size="100%,134px"></dc-import>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

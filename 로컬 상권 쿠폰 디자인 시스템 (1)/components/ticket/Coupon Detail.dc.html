@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  *{box-sizing:border-box;} html,body{margin:0;} a{color:var(--primary);} a:hover{color:var(--primary-hover);}
+  @keyframes cdShimmer{0%{transform:translateX(-100%);}100%{transform:translateX(100%);}}
+  @keyframes cdToast{0%{opacity:0;transform:translate(-50%,10px);}100%{opacity:1;transform:translate(-50%,0);}}
+</style>
+</helmet>
+<div style="min-height:100vh;background:var(--surface-sunken);padding:48px;font-family:var(--font-sans);display:flex;gap:40px;align-items:flex-start;">
+  <sc-for list="{{ frames }}" as="fr" hint-placeholder-count="8">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:16px;flex:none;">
+      <div style="text-align:center;">
+        <div style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:0.08em;font-size:12px;font-weight:600;color:var(--ink);">{{ fr.title }}</div>
+        <div style="font-size:12px;color:var(--ink-muted);margin-top:3px;">{{ fr.note }}</div>
+      </div>
+
+      <div style="width:384px;height:844px;background:var(--bg);border-radius:40px;border:1px solid var(--border);box-shadow:0 22px 48px rgba(35,41,43,.13);overflow:hidden;display:flex;flex-direction:column;" data-screen-label="{{ fr.title }}">
+
+        <!-- status bar -->
+        <div style="flex:none;height:44px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;background:var(--bg);">
+          <span style="font-family:var(--font-mono);font-size:14px;font-weight:500;color:var(--ink);">9:41</span>
+          <div style="display:flex;align-items:center;gap:6px;color:var(--ink);">
+            <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"></rect><rect x="5" y="5" width="3" height="7" rx="1"></rect><rect x="10" y="2.5" width="3" height="9.5" rx="1"></rect><rect x="15" y="0" width="3" height="12" rx="1"></rect></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01"></path><path d="M2 8.82a15 15 0 0 1 20 0"></path><path d="M5 12.86a10 10 0 0 1 14 0"></path><path d="M8.5 16.43a5 5 0 0 1 7 0"></path></svg>
+            <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="1" y="1" width="18" height="10" rx="2.5" stroke="currentColor" stroke-width="1.2"></rect><rect x="3" y="3" width="12" height="6" rx="1" fill="currentColor"></rect><rect x="20.5" y="4" width="2" height="4" rx="1" fill="currentColor"></rect></svg>
+          </div>
+        </div>
+
+        <!-- app bar: back + store -->
+        <div style="flex:none;height:52px;padding:0 10px 0 6px;display:flex;align-items:center;gap:2px;background:var(--bg);border-bottom:1px solid var(--border);">
+          <div style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);" data-screen-label="back → 이전 화면">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+          </div>
+          <span style="font-size:16px;font-weight:700;color:var(--ink);">{{ fr.store }}</span>
+        </div>
+
+        <!-- content -->
+        <div style="flex:1;min-height:0;overflow:auto;background:var(--bg);">
+          <sc-if value="{{ fr.isLoading }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:20px;display:flex;flex-direction:column;gap:16px;">
+              <div style="position:relative;overflow:hidden;height:134px;border-radius:14px;background:var(--surface);border:1px solid var(--border);"><div style="position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(251,252,251,.62),transparent);transform:translateX(-100%);animation:cdShimmer 1.35s ease-in-out infinite;"></div></div>
+              <div style="position:relative;overflow:hidden;height:120px;border-radius:14px;background:var(--surface);border:1px solid var(--border);"><div style="position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(251,252,251,.62),transparent);transform:translateX(-100%);animation:cdShimmer 1.35s ease-in-out infinite;"></div></div>
+              <div style="position:relative;overflow:hidden;height:96px;border-radius:14px;background:var(--surface);border:1px solid var(--border);"><div style="position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(251,252,251,.62),transparent);transform:translateX(-100%);animation:cdShimmer 1.35s ease-in-out infinite;"></div></div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ fr.notLoading }}" hint-placeholder-val="{{ true }}">
+            <div style="padding:20px;display:flex;flex-direction:column;gap:16px;">
+
+              <!-- Ticket preview -->
+              <dc-import name="Ticket" variant="{{ fr.variant }}" state="{{ fr.ticketState }}" store-name="{{ fr.store }}" subtitle="{{ fr.tSub }}" value-main="{{ fr.tMain }}" value-unit="{{ fr.tUnit }}" value-meta="{{ fr.tMeta }}" stamp-current="{{ fr.tSc }}" stamp-total="{{ fr.tSt }}" hint-size="100%,134px"></dc-import>
+
+              <!-- 매장 정보 -->
+              <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;">
+                <div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:10px;">매장 정보</div>
+                <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);"><span style="font-size:14px;color:var(--ink-muted);">매장</span><span style="font-size:14px;color:var(--ink);">{{ fr.store }}</span></div>
+                <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);"><span style="font-size:14px;color:var(--ink-muted);">업종</span><span style="font-size:14px;color:var(--ink);">{{ fr.category }}</span></div>
+                <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);"><span style="font-size:14px;color:var(--ink-muted);">지역</span><span style="font-size:14px;color:var(--ink);">유성구 온천2동</span></div>
+                <div style="display:flex;justify-content:space-between;padding:8px 0;"><span style="font-size:14px;color:var(--ink-muted);">영업시간</span><span style="font-family:var(--font-mono);font-size:14px;color:var(--ink);">{{ fr.hours }}</span></div>
+              </div>
+
+              <!-- 쿠폰 정보 -->
+              <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;">
+                <div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:10px;">쿠폰 정보</div>
+                <sc-if value="{{ fr.isPercent }}" hint-placeholder-val="{{ true }}">
+                  <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);"><span style="font-size:14px;color:var(--ink-muted);">할인율</span><span style="font-family:var(--font-mono);font-size:14px;font-weight:500;color:var(--ink);">10%</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);"><span style="font-size:14px;color:var(--ink-muted);">적용 대상</span><span style="font-size:14px;color:var(--ink);">전 메뉴</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:8px 0;"><span style="font-size:14px;color:var(--ink-muted);">유효기간</span><span style="font-family:var(--font-mono);font-size:14px;color:var(--ink);">{{ fr.validText }}</span></div>
+                </sc-if>
+                <sc-if value="{{ fr.isStamp }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);"><span style="font-size:14px;color:var(--ink-muted);">적립 목표</span><span style="font-family:var(--font-mono);font-size:14px;font-weight:500;color:var(--ink);">5회</span></div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);gap:12px;">
+                    <span style="font-size:14px;color:var(--ink-muted);flex:none;">현재 적립</span>
+                    <dc-import name="StampProgress" variant="stamp" current="3" total="5" size="26" show-meta="{{ true }}" label="" hint-size="200px,40px"></dc-import>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);"><span style="font-size:14px;color:var(--ink-muted);">리워드</span><span style="font-size:14px;color:var(--ink);">아메리카노 1잔</span></div>
+                  <div style="display:flex;justify-content:space-between;padding:8px 0;"><span style="font-size:14px;color:var(--ink-muted);">적립 조건</span><span style="font-size:14px;color:var(--ink);">1일 1회 · 결제 시</span></div>
+                </sc-if>
+              </div>
+
+              <!-- 사용 범위 (강조) -->
+              <div style="display:flex;gap:11px;align-items:flex-start;background:var(--surface-sunken);border-radius:12px;padding:14px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"></path><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><path d="M2 7h20"></path></svg>
+                <div>
+                  <div style="font-size:14px;font-weight:600;color:var(--ink);">발급 매장에서만 사용 가능</div>
+                  <div style="font-size:13px;line-height:19px;color:var(--ink-muted);margin-top:2px;">다른 지점·가맹점에서는 사용할 수 없어요.</div>
+                </div>
+              </div>
+
+              <!-- 사용 방법 -->
+              <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;">
+                <div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:10px;">사용 방법</div>
+                <div style="display:flex;gap:11px;align-items:flex-start;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><path d="M7 12h10"></path></svg>
+                  <div style="font-size:14px;line-height:21px;color:var(--ink);">{{ fr.howto }}</div>
+                </div>
+              </div>
+
+            </div>
+          </sc-if>
+        </div>
+
+        <!-- bottom CTA -->
+        <div style="flex:none;padding:12px 20px 20px;background:var(--surface);border-top:1px solid var(--border);position:relative;">
+          <sc-if value="{{ fr.showToast }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;left:50%;top:-14px;transform:translate(-50%,0);display:flex;align-items:center;gap:7px;background:var(--ink);color:var(--surface);padding:9px 15px;border-radius:9999px;box-shadow:0 6px 16px rgba(35,41,43,.22);white-space:nowrap;animation:cdToast .35s ease-out both;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+              <span style="font-size:13px;font-weight:600;">쿠폰함에 담겼어요</span>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ fr.ctaGet }}" hint-placeholder-val="{{ true }}">
+            <button style="{{ primaryBtn }}" style-hover="{{ primaryHover }}">받기</button>
+          </sc-if>
+          <sc-if value="{{ fr.ctaQr }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:9px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2"></path><path d="M13 11v2"></path><path d="M13 17v2"></path></svg>
+              <span style="font-size:13px;color:var(--ink-muted);">쿠폰함에 있어요</span>
+            </div>
+            <button style="{{ primaryBtn }}" style-hover="{{ primaryHover }}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:7px;vertical-align:-3px;"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><path d="M7 12h10"></path></svg>QR 스캔하러 가기</button>
+          </sc-if>
+          <sc-if value="{{ fr.ctaDisabled }}" hint-placeholder-val="{{ false }}">
+            <button style="{{ disabledBtn }}" disabled="{{ true }}">{{ fr.ctaLabel }}</button>
+          </sc-if>
+          <sc-if value="{{ fr.isLoading }}" hint-placeholder-val="{{ false }}">
+            <div style="position:relative;overflow:hidden;height:46px;border-radius:var(--radius-btn);background:var(--surface-sunken);"><div style="position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(251,252,251,.62),transparent);transform:translateX(-100%);animation:cdShimmer 1.35s ease-in-out infinite;"></div></div>
+          </sc-if>
+        </div>
+
+      </div>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const P = { store: '우리분식', category: '분식 · 음식점', hours: '매일 10:00 – 21:00', variant: 'percent', tSub: '전 메뉴 10% 할인', tMain: '10%', tUnit: 'OFF', tMeta: 'D-12', tSc: 0, tSt: 5, howto: '결제 시 사장님의 결제 QR을 스캔하고 이 쿠폰을 선택하세요.', validText: 'D-12' };
+    const S = { store: '동네커피 유성점', category: '카페', hours: '매일 08:00 – 22:00', variant: 'stamp', tSub: '아메리카노 1잔 무료', tMain: '', tUnit: '', tMeta: '', tSc: 3, tSt: 5, howto: '방문·결제 후 사장님의 스탬프 QR을 스캔하면 적립돼요.', validText: '' };
+
+    const raw = [
+      { key: 'get',     title: '정률 · 미보유(탐색)',    note: 'CTA (A) 받기',          ...P, ticketState: 'normal',  cta: 'get' },
+      { key: 'owned',   title: '정률 · 보유(쿠폰함)',    note: 'CTA (B) QR 스캔',       ...P, ticketState: 'normal',  cta: 'qr' },
+      { key: 'claimed', title: '받기 완료 직후',         note: '토스트 + (A)→(B)',      ...P, ticketState: 'normal',  cta: 'qr', toast: true },
+      { key: 'already', title: '이미 보유(탐색 진입)',   note: "받기 자리에 '보유 중'",  ...P, ticketState: 'normal',  cta: 'disabled', ctaLabel: '보유 중' },
+      { key: 'stamp',   title: '스탬프 상세',            note: '유형별 필드 변형',       ...S, ticketState: 'normal',  cta: 'qr' },
+      { key: 'used',    title: '사용완료 상세(마이)',    note: 'used + CTA 비활성',      ...P, ticketState: 'used',    cta: 'disabled', ctaLabel: '사용 완료된 쿠폰', validText: '사용 완료' },
+      { key: 'expired', title: '만료 상세',              note: 'expired + CTA 비활성',   ...P, ticketState: 'expired', cta: 'disabled', ctaLabel: '기간 만료', validText: '기간 만료' },
+      { key: 'loading', title: '로딩',                   note: '스켈레톤',              ...P, ticketState: 'normal',  cta: 'none', loading: true },
+    ];
+
+    const primaryBtnBase = { width: '100%', borderRadius: 'var(--radius-btn)', padding: '13px', fontFamily: 'var(--font-sans)', fontSize: '15px', fontWeight: 600, lineHeight: '20px', border: 'none' };
+
+    const frames = raw.map(f => ({
+      ...f,
+      isPercent: f.variant === 'percent',
+      isStamp: f.variant === 'stamp',
+      isLoading: !!f.loading,
+      notLoading: !f.loading,
+      ctaGet: f.cta === 'get',
+      ctaQr: f.cta === 'qr',
+      ctaDisabled: f.cta === 'disabled',
+      showToast: !!f.toast,
+      ctaLabel: f.ctaLabel || '',
+    }));
+
+    return {
+      frames,
+      primaryBtn: { ...primaryBtnBase, background: 'var(--primary)', color: 'var(--primary-fg)', cursor: 'pointer', transition: 'background .15s' },
+      primaryHover: { background: 'var(--primary-hover)' },
+      disabledBtn: { ...primaryBtnBase, background: 'var(--surface-sunken)', color: 'var(--ink-faint)', border: '1px solid var(--border)', cursor: 'not-allowed' },
+    };
+  }
+}
+</script>
+</body>
+</html>

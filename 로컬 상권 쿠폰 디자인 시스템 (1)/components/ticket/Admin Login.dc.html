@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+*{box-sizing:border-box;} html,body{margin:0;} a{color:var(--primary);text-decoration:none;} a:hover{color:var(--primary-hover);}
+input{font-family:inherit;} input:focus{outline:none;} input::placeholder{color:var(--ink-faint);}
+@keyframes alSpin{to{transform:rotate(360deg);}}
+</style>
+</helmet>
+<div style="min-height:100vh;background:var(--surface-sunken);padding:40px;font-family:var(--font-sans);display:inline-flex;flex-direction:column;gap:40px;">
+  <sc-for list="{{ frames }}" as="fr" hint-placeholder-count="9">
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div>
+        <div style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:0.1em;font-size:12px;font-weight:600;color:var(--primary);margin-bottom:5px;">Admin · 로그인</div>
+        <div style="font-size:13px;color:var(--ink-muted);">{{ fr.title }} — {{ fr.note }}</div>
+      </div>
+
+      <div style="width:1440px;height:880px;background:var(--bg);border-radius:16px;border:1px solid var(--border);overflow:hidden;display:flex;align-items:center;justify-content:center;" data-screen-label="관리자 로그인 · {{ fr.title }}">
+
+        <!-- LOGIN card -->
+        <sc-if value="{{ fr.isLogin }}" hint-placeholder-val="{{ true }}">
+          <div style="width:400px;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:0 12px 32px rgba(35,41,43,.10);padding:36px;">
+            <div style="display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:26px;">
+              <div style="width:44px;height:44px;border-radius:11px;background:var(--primary);color:var(--primary-fg);display:flex;align-items:center;justify-content:center;margin-bottom:14px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2"></path><path d="M13 11v2"></path><path d="M13 17v2"></path></svg></div>
+              <div style="font-size:19px;font-weight:700;color:var(--ink);">로컬 상권 쿠폰</div>
+              <div style="font-size:13px;color:var(--ink-muted);margin-top:3px;">유성구청 관리자</div>
+            </div>
+
+            <sc-if value="{{ fr.authFail }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;align-items:flex-start;gap:8px;background:var(--error-bg);border-radius:10px;padding:11px 13px;margin-bottom:18px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--error)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>
+                <span style="font-size:13px;line-height:18px;color:var(--error);font-weight:500;">아이디 또는 비밀번호가 올바르지 않습니다.</span>
+              </div>
+            </sc-if>
+            <sc-if value="{{ fr.locked }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;align-items:flex-start;gap:8px;background:var(--coupon-time-bg);border-radius:10px;padding:11px 13px;margin-bottom:18px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--warning)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <span style="font-size:13px;line-height:18px;color:var(--warning);font-weight:500;">로그인 시도가 많아 잠시 잠겼어요. 잠시 후 다시 시도해주세요.</span>
+              </div>
+            </sc-if>
+
+            <div style="margin-bottom:16px;">
+              <div style="{{ fLabel }}">아이디</div>
+              <input type="text" value="{{ fr.idVal }}" placeholder="관리자 아이디" style="{{ fr.idBox }}">
+              <sc-if value="{{ fr.idErr }}" hint-placeholder-val="{{ false }}"><div style="{{ errMsg }}">아이디를 입력해주세요</div></sc-if>
+            </div>
+            <div style="margin-bottom:16px;">
+              <div style="{{ fLabel }}">비밀번호</div>
+              <div style="{{ fr.pwBox }}">
+                <input type="text" value="{{ fr.pwVal }}" placeholder="비밀번호" style="{{ inInner }}">
+                <div style="flex:none;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink-faint);" data-screen-label="비밀번호 표시 토글"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" x2="22" y1="2" y2="22"></line></svg></div>
+              </div>
+              <sc-if value="{{ fr.pwFErr }}" hint-placeholder-val="{{ false }}"><div style="{{ errMsg }}">비밀번호를 입력해주세요</div></sc-if>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:22px;cursor:pointer;">
+              <span style="width:18px;height:18px;border-radius:5px;background:var(--primary);display:flex;align-items:center;justify-content:center;flex:none;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--primary-fg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+              <span style="font-size:14px;color:var(--ink-muted);">로그인 상태 유지</span>
+            </div>
+
+            <sc-if value="{{ fr.loading }}" hint-placeholder-val="{{ false }}">
+              <button style="{{ btnLoading }}"><span style="width:16px;height:16px;border-radius:9999px;border:2px solid rgba(251,252,251,.4);border-top-color:var(--primary-fg);animation:alSpin .7s linear infinite;"></span>로그인 중</button>
+            </sc-if>
+            <sc-if value="{{ fr.notLoading }}" hint-placeholder-val="{{ true }}">
+              <button style="{{ fr.loginBtn }}">{{ fr.loginLabel }}</button>
+            </sc-if>
+
+            <div style="display:flex;gap:7px;align-items:flex-start;margin-top:22px;padding-top:20px;border-top:1px solid var(--border);">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--ink-faint)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px;"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+              <div style="font-size:12px;line-height:18px;color:var(--ink-faint);">계정은 담당 부서에서 발급합니다. 문의는 <span style="color:var(--ink-muted);font-weight:600;">관리자</span>에게 해주세요.</div>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- PASSWORD CHANGE card -->
+        <sc-if value="{{ fr.isPw }}" hint-placeholder-val="{{ false }}">
+          <div style="width:400px;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:0 12px 32px rgba(35,41,43,.10);padding:36px;">
+
+            <sc-if value="{{ fr.pwDone }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:12px 0;">
+                <div style="width:64px;height:64px;border-radius:9999px;background:var(--coupon-stamp-bg);color:var(--success);display:flex;align-items:center;justify-content:center;margin-bottom:18px;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></div>
+                <div style="font-size:20px;font-weight:700;color:var(--ink);margin-bottom:6px;">비밀번호를 변경했어요</div>
+                <div style="font-size:14px;line-height:20px;color:var(--ink-muted);margin-bottom:20px;">이제 새 비밀번호로 로그인해요.<br>대시보드로 이동하고 있어요.</div>
+                <div style="display:flex;align-items:center;gap:9px;color:var(--ink-faint);"><span style="width:18px;height:18px;border-radius:9999px;border:2px solid var(--surface-sunken);border-top-color:var(--ink-muted);animation:alSpin .8s linear infinite;"></span><span style="font-size:13px;">이동 중…</span></div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ fr.pwForm }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:22px;">
+                <div style="width:44px;height:44px;border-radius:11px;background:var(--surface-sunken);color:var(--primary);display:flex;align-items:center;justify-content:center;margin-bottom:14px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></div>
+                <div style="font-size:19px;font-weight:700;color:var(--ink);">비밀번호 변경</div>
+                <div style="font-size:13px;line-height:19px;color:var(--ink-muted);margin-top:5px;max-width:30ch;">임시 비밀번호로 로그인했어요.<br>새 비밀번호를 설정해주세요.</div>
+              </div>
+
+              <div style="margin-bottom:16px;">
+                <div style="{{ fLabel }}">새 비밀번호</div>
+                <div style="{{ fr.npBox }}"><input type="text" value="{{ fr.npVal }}" placeholder="새 비밀번호" style="{{ inInner }}"><div style="flex:none;color:var(--ink-faint);cursor:pointer;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" x2="22" y1="2" y2="22"></line></svg></div></div>
+              </div>
+              <div style="margin-bottom:16px;">
+                <div style="{{ fLabel }}">새 비밀번호 확인</div>
+                <div style="{{ fr.cpBox }}"><input type="text" value="{{ fr.cpVal }}" placeholder="다시 입력" style="{{ inInner }}"></div>
+                <sc-if value="{{ fr.mismatch }}" hint-placeholder-val="{{ false }}"><div style="{{ errMsg }}">비밀번호가 일치하지 않아요</div></sc-if>
+              </div>
+
+              <div style="background:var(--surface-sunken);border-radius:10px;padding:12px 14px;margin-bottom:22px;display:flex;flex-direction:column;gap:8px;">
+                <sc-for list="{{ fr.rules }}" as="rule" hint-placeholder-count="2">
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <span style="{{ rule.iconWrap }}">
+                      <sc-if value="{{ rule.ok }}" hint-placeholder-val="{{ true }}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>
+                      <sc-if value="{{ rule.bad }}" hint-placeholder-val="{{ false }}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></sc-if>
+                    </span>
+                    <span style="{{ rule.textStyle }}">{{ rule.label }}</span>
+                  </div>
+                </sc-for>
+              </div>
+
+              <sc-if value="{{ fr.loading }}" hint-placeholder-val="{{ false }}">
+                <button style="{{ btnLoading }}"><span style="width:16px;height:16px;border-radius:9999px;border:2px solid rgba(251,252,251,.4);border-top-color:var(--primary-fg);animation:alSpin .7s linear infinite;"></span>설정 중</button>
+              </sc-if>
+              <sc-if value="{{ fr.notLoading }}" hint-placeholder-val="{{ true }}">
+                <button style="{{ btnPrimary }}">설정 완료</button>
+              </sc-if>
+
+              <div style="font-size:12px;line-height:18px;color:var(--ink-faint);text-align:center;margin-top:16px;">발급된 계정의 임시 비밀번호를 본인 비밀번호로 바꾸는 단계예요.</div>
+            </sc-if>
+
+          </div>
+        </sc-if>
+
+      </div>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const inBox = (err) => ({ width: '100%', background: 'var(--surface)', border: err ? '1.5px solid var(--error)' : '1px solid var(--border)', borderRadius: '10px', padding: '12px 14px', fontSize: '15px', color: 'var(--ink)' });
+    const boxFlex = (err) => ({ display: 'flex', alignItems: 'center', gap: '8px', width: '100%', height: '48px', background: 'var(--surface)', border: err ? '1.5px solid var(--error)' : '1px solid var(--border)', borderRadius: '10px', padding: '0 14px' });
+    const inInner = { flex: '1', minWidth: '0', border: 'none', background: 'transparent', fontSize: '15px', color: 'var(--ink)' };
+
+    const btn = { width: '100%', height: '48px', borderRadius: 'var(--radius-btn)', fontFamily: 'var(--font-sans)', fontSize: '15px', fontWeight: 600, border: 'none', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px' };
+    const btnPrimary = { ...btn, background: 'var(--primary)', color: 'var(--primary-fg)' };
+    const btnLoading = { ...btn, background: 'var(--primary)', color: 'var(--primary-fg)', cursor: 'default' };
+    const btnDisabled = { ...btn, background: 'var(--surface-sunken)', color: 'var(--ink-faint)', cursor: 'not-allowed' };
+
+    const ruleRow = (label, ok) => ({
+      label, ok, bad: !ok,
+      iconWrap: { width: '17px', height: '17px', borderRadius: '9999px', flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', background: ok ? 'var(--success)' : 'var(--error)', color: 'var(--surface)' },
+      textStyle: { fontSize: '13px', color: ok ? 'var(--ink-muted)' : 'var(--error)' },
+    });
+
+    const raw = [
+      { key: 'default',   view: 'login', title: '로그인 · 기본',        note: '아이디 / 비밀번호',       mode: 'default' },
+      { key: 'inputErr',  view: 'login', title: '입력 에러',            note: '미입력 인라인',           mode: 'inputErr' },
+      { key: 'authFail',  view: 'login', title: '인증 실패',            note: 'error 배너',              mode: 'authFail' },
+      { key: 'loading',   view: 'login', title: '로그인 처리 중',       note: '로딩',                    mode: 'loading' },
+      { key: 'locked',    view: 'login', title: '계정 잠금',            note: '반복 실패 · 잠시 후 재시도', mode: 'locked' },
+      { key: 'pw',        view: 'pw',    title: '비밀번호 변경 · 최초',   note: '임시 → 본인 비번',        mode: 'default' },
+      { key: 'pwErr',     view: 'pw',    title: '비번 변경 · 에러',      note: '불일치 · 규칙 미달',       mode: 'err' },
+      { key: 'pwLoading', view: 'pw',    title: '비번 변경 처리 중',      note: '로딩',                    mode: 'loading' },
+      { key: 'pwDone',    view: 'pw',    title: '변경 완료 → 대시보드',   note: '완료 후 진입',            mode: 'done' },
+    ];
+
+    const frames = raw.map(f => {
+      if (f.view === 'login') {
+        const m = f.mode;
+        const filled = (m === 'authFail' || m === 'loading' || m === 'locked');
+        const idErr = m === 'inputErr', pwFErr = m === 'inputErr';
+        return {
+          ...f, isLogin: true, isPw: false,
+          idErr, pwFErr, authFail: m === 'authFail', locked: m === 'locked',
+          loading: m === 'loading', notLoading: m !== 'loading',
+          idVal: filled ? 'yuseong.admin' : '',
+          pwVal: filled ? '••••••••' : '',
+          idBox: inBox(idErr), pwBox: boxFlex(pwFErr),
+          loginBtn: m === 'locked' ? btnDisabled : btnPrimary,
+          loginLabel: m === 'locked' ? '잠시 후 다시 시도' : '로그인',
+        };
+      }
+      const m = f.mode;
+      const isErr = m === 'err';
+      return {
+        ...f, isLogin: false, isPw: true,
+        pwDone: m === 'done', pwForm: m !== 'done',
+        loading: m === 'loading', notLoading: m !== 'loading',
+        npVal: isErr ? '••••' : '••••••••••',
+        cpVal: isErr ? '••••••' : '••••••••••',
+        npBox: inBox(isErr), cpBox: inBox(isErr),
+        mismatch: isErr,
+        rules: [ ruleRow('8자 이상', !isErr), ruleRow('영문 · 숫자 · 특수문자 조합', !isErr) ],
+      };
+    });
+
+    return {
+      frames, inInner,
+      fLabel: { fontSize: '13px', fontWeight: 600, color: 'var(--ink)', marginBottom: '7px' },
+      errMsg: { fontSize: '12px', fontWeight: 500, color: 'var(--error)', marginTop: '6px' },
+      btnPrimary, btnLoading,
+    };
+  }
+}
+</script>
+</body>
+</html>

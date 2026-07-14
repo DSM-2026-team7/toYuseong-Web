@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="../../styles.css">
+<style>*{box-sizing:border-box;} html,body{margin:0;} a{color:var(--primary);} a:hover{color:var(--primary-hover);}
+  @keyframes icSpin{to{transform:rotate(360deg);}}
+  @keyframes icPop{0%{transform:scale(.4);opacity:0;}55%{transform:scale(1.12);opacity:1;}75%{transform:scale(.96);}100%{transform:scale(1);}}
+</style>
+</helmet>
+<div style="min-height:100vh;background:var(--surface-sunken);padding:48px;font-family:var(--font-sans);display:flex;gap:40px;align-items:flex-start;">
+  <sc-for list="{{ frames }}" as="fr" hint-placeholder-count="10">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:16px;flex:none;">
+      <div style="text-align:center;">
+        <div style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:0.08em;font-size:12px;font-weight:600;color:var(--ink);">{{ fr.title }}</div>
+        <div style="font-size:12px;color:var(--ink-muted);margin-top:3px;">{{ fr.note }}</div>
+      </div>
+
+      <div style="width:384px;height:844px;background:var(--bg);border-radius:40px;border:1px solid var(--border);box-shadow:0 22px 48px rgba(35,41,43,.13);overflow:hidden;display:flex;flex-direction:column;" data-screen-label="{{ fr.title }}">
+
+        <div style="flex:none;height:44px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;background:var(--bg);">
+          <span style="font-family:var(--font-mono);font-size:14px;font-weight:500;color:var(--ink);">9:41</span>
+          <div style="display:flex;align-items:center;gap:6px;color:var(--ink);">
+            <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"></rect><rect x="5" y="5" width="3" height="7" rx="1"></rect><rect x="10" y="2.5" width="3" height="9.5" rx="1"></rect><rect x="15" y="0" width="3" height="12" rx="1"></rect></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01"></path><path d="M2 8.82a15 15 0 0 1 20 0"></path><path d="M5 12.86a10 10 0 0 1 14 0"></path><path d="M8.5 16.43a5 5 0 0 1 7 0"></path></svg>
+            <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="1" y="1" width="18" height="10" rx="2.5" stroke="currentColor" stroke-width="1.2"></rect><rect x="3" y="3" width="12" height="6" rx="1" fill="currentColor"></rect><rect x="20.5" y="4" width="2" height="4" rx="1" fill="currentColor"></rect></svg>
+          </div>
+        </div>
+
+        <div style="flex:none;height:52px;display:flex;align-items:center;padding:0 10px;background:var(--bg);border-bottom:1px solid var(--border);">
+          <div style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);" data-screen-label="back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></div>
+          <span style="font-size:16px;font-weight:700;color:var(--ink);">쿠폰 발급</span>
+        </div>
+
+        <!-- LOADING -->
+        <sc-if value="{{ fr.isLoading }}" hint-placeholder-val="{{ false }}">
+          <div style="flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;">
+            <div style="width:44px;height:44px;border-radius:9999px;border:3px solid var(--surface-sunken);border-top-color:var(--primary);animation:icSpin .8s linear infinite;"></div>
+            <div style="font-size:15px;font-weight:600;color:var(--ink);">쿠폰을 발급하고 있어요</div>
+          </div>
+        </sc-if>
+
+        <!-- DONE -->
+        <sc-if value="{{ fr.isDone }}" hint-placeholder-val="{{ false }}">
+          <div style="flex:1;min-height:0;overflow:auto;padding:8px 20px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;">
+            <div style="width:80px;height:80px;border-radius:9999px;background:var(--success);color:var(--primary-fg);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(63,133,121,.3);animation:icPop .5s ease-out both;margin:14px 0 8px;"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></div>
+            <div style="font-size:24px;font-weight:700;color:var(--ink);">쿠폰이 발급됐어요</div>
+            <div style="font-size:14px;color:var(--ink-muted);margin-bottom:16px;">이제 손님이 받아 쓸 수 있어요.</div>
+            <div style="width:100%;"><dc-import name="Ticket" variant="percent" state="normal" store-name="동네커피 유성점" subtitle="전 메뉴 10% 할인" value-main="10%" value-unit="OFF" value-meta="D-30" hint-size="100%,134px"></dc-import></div>
+          </div>
+          <div style="flex:none;padding:12px 16px 16px;background:var(--surface);border-top:1px solid var(--border);"><button style="{{ primaryBtn }}" style-hover="{{ primaryHover }}">쿠폰 목록으로</button></div>
+        </sc-if>
+
+        <!-- FORM / NONE -->
+        <sc-if value="{{ fr.isFormArea }}" hint-placeholder-val="{{ true }}">
+          <div style="flex:1;min-height:0;overflow:auto;padding:16px 20px 20px;display:flex;flex-direction:column;gap:18px;background:var(--bg);">
+
+            <!-- live preview -->
+            <div>
+              <div style="font-size:12px;font-weight:600;color:var(--ink-faint);font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;">Live preview</div>
+              <sc-if value="{{ fr.hasPreview }}" hint-placeholder-val="{{ true }}">
+                <dc-import name="Ticket" variant="{{ fr.variant }}" state="normal" store-name="동네커피 유성점" subtitle="{{ fr.pSub }}" value-main="{{ fr.pMain }}" value-unit="{{ fr.pUnit }}" value-meta="{{ fr.pMeta }}" time-limit="{{ fr.pTimeLimit }}" stamp-current="{{ fr.pSc }}" stamp-total="{{ fr.pSt }}" hint-size="100%,134px"></dc-import>
+              </sc-if>
+              <sc-if value="{{ fr.isNone }}" hint-placeholder-val="{{ false }}">
+                <div style="height:120px;border:1.5px dashed var(--border);border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--ink-faint);font-size:13px;padding:16px;">유형을 선택하면<br>손님이 볼 카드 미리보기가 나타나요</div>
+              </sc-if>
+            </div>
+
+            <!-- type select -->
+            <div>
+              <div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:9px;">쿠폰 유형 <span style="color:var(--error);">*</span></div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+                <div style="{{ fr.tcStamp }}"><span style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.06em;font-size:10px;font-weight:600;color:var(--coupon-stamp);">STAMP</span><span style="font-size:14px;font-weight:600;color:var(--ink);">스탬프</span></div>
+                <div style="{{ fr.tcPercent }}"><span style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.06em;font-size:10px;font-weight:600;color:var(--coupon-percent);">PERCENT</span><span style="font-size:14px;font-weight:600;color:var(--ink);">정률</span></div>
+                <div style="{{ fr.tcFixed }}"><span style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.06em;font-size:10px;font-weight:600;color:var(--coupon-fixed);">FIXED</span><span style="font-size:14px;font-weight:600;color:var(--ink);">정액</span></div>
+              </div>
+            </div>
+
+            <!-- dynamic fields -->
+            <sc-if value="{{ fr.isPercent }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;flex-direction:column;gap:14px;">
+                <div><div style="{{ lbl }}">할인율 (%) <span style="color:var(--error);">*</span></div><div style="{{ fr.rateBox }}"><span style="{{ fr.rateTextStyle }}">{{ fr.rateText }}</span></div><sc-if value="{{ fr.rateErr }}" hint-placeholder-val="{{ false }}"><div style="{{ errMsg }}">할인율은 1~99% 사이여야 해요</div></sc-if></div>
+                <div><div style="{{ lbl }}">최대 할인 상한 (원) <span style="{{ optTag }}">선택</span></div><div style="{{ boxIdle }}"><span style="{{ monoVal }}">2,000</span></div><div style="{{ hintMsg }}">비우면 상한 없이 % 그대로 적용돼요</div></div>
+                <div><div style="{{ lbl }}">적용 대상</div><div style="display:flex;gap:8px;"><span style="{{ segOn }}">전 메뉴</span><span style="{{ segOff }}">특정 메뉴</span></div></div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ fr.isStamp }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-direction:column;gap:14px;">
+                <div><div style="{{ lbl }}">적립 목표 개수 <span style="color:var(--error);">*</span></div><div style="{{ boxIdle }}"><span style="{{ monoVal }}">10</span></div></div>
+                <div><div style="{{ lbl }}">리워드 내용 <span style="color:var(--error);">*</span></div><div style="{{ boxIdle }}"><span style="{{ txtVal }}">아메리카노 1잔 무료</span></div></div>
+                <div><div style="{{ lbl }}">적립 단위</div><div style="display:flex;gap:8px;"><span style="{{ segOff }}">방문 1회 +1</span><span style="{{ segOn }}">결제 시 +1</span></div></div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ fr.isFixed }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-direction:column;gap:14px;">
+                <div><div style="{{ lbl }}">할인 금액 (원) <span style="color:var(--error);">*</span></div><div style="{{ boxIdle }}"><span style="{{ monoVal }}">1,000</span></div></div>
+                <div><div style="{{ lbl }}">최소 결제 조건 (원) <span style="{{ optTag }}">선택</span></div><div style="{{ boxIdle }}"><span style="{{ monoVal }}">5,000</span></div><div style="{{ hintMsg }}">비우면 최소 결제 조건 없이 사용돼요</div></div>
+              </div>
+            </sc-if>
+
+            <!-- common fields -->
+            <sc-if value="{{ fr.hasPreview }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--border);padding-top:16px;">
+                <div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;">
+                    <span style="{{ lbl2 }}">유효기간 <span style="color:var(--error);">*</span></span>
+                    <div style="display:flex;background:var(--surface-sunken);border-radius:9999px;padding:3px;"><span style="{{ fr.tabDate }}">날짜</span><span style="{{ fr.tabTime }}">시간</span></div>
+                  </div>
+                  <sc-if value="{{ fr.validDate }}" hint-placeholder-val="{{ true }}">
+                    <div style="{{ boxIdle }}"><span style="{{ txtVal }}">발급일부터 </span><span style="{{ monoVal }}">30</span><span style="{{ txtVal }}">일</span></div>
+                  </sc-if>
+                  <sc-if value="{{ fr.validTime }}" hint-placeholder-val="{{ false }}">
+                    <div style="display:flex;gap:10px;"><div style="flex:1;{{ fr.durBoxInline }}"><span style="{{ fr.durTextStyle }}">{{ fr.durHour }}</span> <span style="{{ unitTxt }}">시간</span></div><div style="flex:1;{{ boxIdleInline }}"><span style="{{ monoVal }}">{{ fr.durMin }}</span> <span style="{{ unitTxt }}">분</span></div></div>
+                    <sc-if value="{{ fr.durErr }}" hint-placeholder-val="{{ false }}"><div style="{{ errMsg }}">유효 시간을 입력해주세요</div></sc-if>
+                    <div style="{{ hintMsg }}">받은 시점부터 카운트다운돼요.</div>
+                  </sc-if>
+                </div>
+                <div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;"><span style="{{ lbl2 }}">발급 수량</span><div style="display:flex;align-items:center;gap:8px;"><span style="font-size:12px;color:var(--ink-muted);">무제한</span><div style="{{ fr.toggleTrack }}"><div style="{{ fr.toggleKnob }}"></div></div></div></div>
+                  <div style="{{ fr.qtyBox }}"><span style="{{ fr.qtyTextStyle }}">{{ fr.qtyText }}</span></div>
+                  <sc-if value="{{ fr.qtyErr }}" hint-placeholder-val="{{ false }}"><div style="{{ errMsg }}">발급 수량을 입력하거나 무제한을 켜 주세요</div></sc-if>
+                </div>
+              </div>
+            </sc-if>
+
+          </div>
+          <div style="flex:none;padding:12px 16px 16px;background:var(--surface);border-top:1px solid var(--border);"><button style="{{ fr.ctaStyle }}" style-hover="{{ fr.ctaHover }}">발급하기</button></div>
+        </sc-if>
+
+      </div>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const lbl = { fontSize: '13px', fontWeight: 600, color: 'var(--ink)', marginBottom: '7px' };
+    const lbl2 = { fontSize: '13px', fontWeight: 600, color: 'var(--ink)' };
+    const boxIdle = { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '10px', padding: '12px 14px' };
+    const boxIdleInline = 'background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px;';
+    const monoVal = { fontFamily: 'var(--font-mono)', fontSize: '15px', color: 'var(--ink)' };
+    const txtVal = { fontSize: '15px', color: 'var(--ink)' };
+    const unitTxt = { fontSize: '13px', color: 'var(--ink-muted)' };
+    const errMsg = { fontSize: '12px', color: 'var(--error)', marginTop: '6px', fontWeight: 500 };
+    const hintMsg = { fontSize: '12px', color: 'var(--ink-faint)', marginTop: '6px' };
+    const optTag = 'font-size:11px;font-weight:500;color:var(--ink-faint);border:1px solid var(--border);border-radius:5px;padding:1px 6px;margin-left:4px;';
+    const tab = (on) => 'padding:5px 13px;border-radius:9999px;font-size:12px;font-weight:' + (on ? 600 : 500) + ';color:' + (on ? 'var(--ink)' : 'var(--ink-faint)') + ';background:' + (on ? 'var(--surface)' : 'transparent') + ';cursor:pointer;' + (on ? 'box-shadow:0 1px 2px rgba(35,41,43,.06);' : '');
+    const seg = (on) => ({ flex: '1', textAlign: 'center', background: on ? 'var(--ink)' : 'var(--surface)', color: on ? 'var(--surface)' : 'var(--ink-muted)', border: on ? '1px solid var(--ink)' : '1px solid var(--border)', borderRadius: '9999px', padding: '9px 10px', fontSize: '13px', fontWeight: 500, cursor: 'pointer' });
+    const box = (err) => ({ background: err ? 'var(--error-bg)' : 'var(--surface)', border: err ? '1.5px solid var(--error)' : '1px solid var(--border)', borderRadius: '10px', padding: '12px 14px' });
+    const tval = (ph, mono) => ({ fontSize: '15px', color: ph ? 'var(--ink-faint)' : 'var(--ink)', fontFamily: mono ? 'var(--font-mono)' : 'var(--font-sans)' });
+    const tcard = (sel) => ({ display: 'flex', flexDirection: 'column', gap: '3px', borderRadius: '12px', padding: '13px', cursor: 'pointer', background: 'var(--surface)', border: sel ? '1.5px solid var(--ink)' : '1px solid var(--border)' });
+    const ctaOn = { width: '100%', background: 'var(--primary)', color: 'var(--primary-fg)', border: 'none', borderRadius: 'var(--radius-btn)', padding: '13px', fontFamily: 'var(--font-sans)', fontSize: '15px', fontWeight: 600, cursor: 'pointer', transition: 'background .15s' };
+    const ctaOff = { ...ctaOn, background: 'var(--surface-sunken)', color: 'var(--ink-faint)', cursor: 'not-allowed' };
+
+    const P = { pSub: '전 메뉴 10% 할인', pMain: '10%', pUnit: 'OFF', pMeta: 'D-30', pSc: 0, pSt: 5 };
+    const raw = [
+      { key: 'percent',   title: '정률 (기본 렌더)',  note: '유형 선택 → 필드·프리뷰 전환', mode: 'form', variant: 'percent', rate: '10', qty: '100', unlimited: false, ...P },
+      { key: 'stamp',     title: '스탬프 필드셋',     note: '목표·리워드·적립 단위',        mode: 'form', variant: 'stamp', qty: '무제한', unlimited: true, pSub: '아메리카노 1잔 무료', pMain: '', pUnit: '', pMeta: '', pSc: 0, pSt: 10 },
+      { key: 'fixed',     title: '정액 필드셋',       note: '금액·최소 결제',              mode: 'form', variant: 'fixed', qty: '50', unlimited: false, pSub: '1,000원 할인', pMain: '1,000', pUnit: '원', pMeta: 'D-30', pSc: 0, pSt: 5 },
+      { key: 'timer',    title: '유효기간 · 시간',     note: '시간 옵션 → 앰버 타이머',      mode: 'form', variant: 'percent', rate: '10', qty: '100', unlimited: false, validMode: 'time', durHour: '2', durMin: '00', pSub: '전 메뉴 10% 할인', pMain: '10%', pUnit: 'OFF', pMeta: '', pTimeLimit: '02:00:00', pSc: 0, pSt: 5 },
+      { key: 'timerErr', title: '유효기간 · 시간 에러', note: '유효 시간 미입력',            mode: 'form', variant: 'percent', rate: '10', qty: '100', unlimited: false, validMode: 'time', durHour: '', durMin: '00', durErr: true, pSub: '전 메뉴 10% 할인', pMain: '10%', pUnit: 'OFF', pMeta: '', pTimeLimit: '', pSc: 0, pSt: 5 },
+      { key: 'none',      title: '유형 미선택',       note: '초기 상태',                   mode: 'none' },
+      { key: 'error',     title: '유효성 에러',       note: '할인율·수량 오류',            mode: 'form', variant: 'percent', rate: '150', qty: '', unlimited: false, rateErr: true, qtyErr: true, ...P, pMain: '150%' },
+      { key: 'loading',   title: '발급 처리 중',      note: '로딩',                        mode: 'loading' },
+      { key: 'done',      title: '발급 완료',         note: '완료 + 미리보기',             mode: 'done' },
+      { key: 'unlimited', title: '수량 무제한 ON',    note: '토글 켠 상태',                mode: 'form', variant: 'percent', rate: '10', qty: '무제한', unlimited: true, ...P },
+    ];
+
+    const frames = raw.map(f => {
+      const isForm = f.mode === 'form';
+      const isNone = f.mode === 'none';
+      const anyErr = !!(f.rateErr || f.qtyErr || f.durErr);
+      const unlimited = !!f.unlimited;
+      return {
+        ...f,
+        isForm, isNone, isLoading: f.mode === 'loading', isDone: f.mode === 'done',
+        isFormArea: isForm || isNone,
+        hasPreview: isForm,
+        isPercent: f.variant === 'percent', isStamp: f.variant === 'stamp', isFixed: f.variant === 'fixed',
+        tcStamp: tcard(f.variant === 'stamp'), tcPercent: tcard(f.variant === 'percent'), tcFixed: tcard(f.variant === 'fixed'),
+        validDate: (f.validMode || 'date') === 'date', validTime: f.validMode === 'time',
+        tabDate: tab((f.validMode || 'date') === 'date'), tabTime: tab(f.validMode === 'time'),
+        durHour: (f.durHour ?? '') !== '' ? f.durHour : '0', durMin: f.durMin ?? '00', durErr: !!f.durErr,
+        durBoxInline: f.durErr ? 'background:var(--error-bg);border:1.5px solid var(--error);border-radius:10px;padding:12px 14px;' : boxIdleInline,
+        durTextStyle: tval((f.durHour ?? '') === '', true),
+        pTimeLimit: f.pTimeLimit || '',
+        rateText: (f.rate || '') !== '' ? f.rate : '숫자 입력', rateTextStyle: tval(!(f.rate), true), rateBox: box(!!f.rateErr), rateErr: !!f.rateErr,
+        qtyText: unlimited ? '무제한' : ((f.qty || '') !== '' ? f.qty + '장' : '숫자 입력'), qtyTextStyle: tval(!unlimited && !(f.qty), false), qtyBox: box(!!f.qtyErr), qtyErr: !!f.qtyErr,
+        toggleTrack: { width: '44px', height: '26px', borderRadius: '9999px', background: unlimited ? 'var(--ink)' : 'var(--surface-sunken)', position: 'relative', cursor: 'pointer', flex: 'none', transition: 'background .15s' },
+        toggleKnob: { position: 'absolute', top: '3px', left: unlimited ? '21px' : '3px', width: '20px', height: '20px', borderRadius: '9999px', background: 'var(--surface)', boxShadow: '0 1px 2px rgba(0,0,0,.2)', transition: 'left .15s' },
+        ctaStyle: (isNone || anyErr) ? ctaOff : ctaOn,
+        ctaHover: (isNone || anyErr) ? {} : { background: 'var(--primary-hover)' },
+      };
+    });
+
+    return {
+      frames, lbl, lbl2, boxIdle, boxIdleInline, monoVal, txtVal, unitTxt, errMsg, hintMsg, optTag,
+      segOn: seg(true), segOff: seg(false),
+      primaryBtn: ctaOn, primaryHover: { background: 'var(--primary-hover)' },
+    };
+  }
+}
+</script>
+</body>
+</html>

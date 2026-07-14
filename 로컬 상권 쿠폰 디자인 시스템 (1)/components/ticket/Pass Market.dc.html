@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="../../styles.css">
+<style>*{box-sizing:border-box;} html,body{margin:0;} a{color:var(--primary);} a:hover{color:var(--primary-hover);}
+  @keyframes pmShimmer{0%{transform:translateX(-100%);}100%{transform:translateX(100%);}}
+</style>
+</helmet>
+<div style="min-height:100vh;background:var(--surface-sunken);padding:48px;font-family:var(--font-sans);display:flex;gap:40px;align-items:flex-start;">
+  <sc-for list="{{ frames }}" as="fr" hint-placeholder-count="6">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:16px;flex:none;">
+      <div style="text-align:center;">
+        <div style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:0.08em;font-size:12px;font-weight:600;color:var(--ink);">{{ fr.title }}</div>
+        <div style="font-size:12px;color:var(--ink-muted);margin-top:3px;">{{ fr.note }}</div>
+      </div>
+
+      <div style="width:384px;height:844px;background:var(--bg);border-radius:40px;border:1px solid var(--border);box-shadow:0 22px 48px rgba(35,41,43,.13);overflow:hidden;display:flex;flex-direction:column;" data-screen-label="{{ fr.title }}">
+
+        <!-- status bar -->
+        <div style="flex:none;height:44px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;background:var(--bg);">
+          <span style="font-family:var(--font-mono);font-size:14px;font-weight:500;color:var(--ink);">9:41</span>
+          <div style="display:flex;align-items:center;gap:6px;color:var(--ink);">
+            <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"></rect><rect x="5" y="5" width="3" height="7" rx="1"></rect><rect x="10" y="2.5" width="3" height="9.5" rx="1"></rect><rect x="15" y="0" width="3" height="12" rx="1"></rect></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01"></path><path d="M2 8.82a15 15 0 0 1 20 0"></path><path d="M5 12.86a10 10 0 0 1 14 0"></path><path d="M8.5 16.43a5 5 0 0 1 7 0"></path></svg>
+            <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="1" y="1" width="18" height="10" rx="2.5" stroke="currentColor" stroke-width="1.2"></rect><rect x="3" y="3" width="12" height="6" rx="1" fill="currentColor"></rect><rect x="20.5" y="4" width="2" height="4" rx="1" fill="currentColor"></rect></svg>
+          </div>
+        </div>
+
+        <!-- DETAIL back bar / MARKET header -->
+        <sc-if value="{{ fr.isDetail }}" hint-placeholder-val="{{ false }}">
+          <div style="flex:none;height:52px;padding:0 10px;display:flex;align-items:center;gap:2px;background:var(--bg);border-bottom:1px solid var(--border);">
+            <div style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);" data-screen-label="back → 패스 마켓"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></div>
+            <span style="font-size:16px;font-weight:700;color:var(--ink);">주말 카페 패스</span>
+          </div>
+        </sc-if>
+        <sc-if value="{{ fr.isMarket }}" hint-placeholder-val="{{ true }}">
+          <div style="flex:none;padding:4px 18px 12px;display:flex;align-items:center;justify-content:space-between;background:var(--bg);">
+            <div style="display:flex;align-items:center;gap:5px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span style="font-size:15px;font-weight:500;color:var(--ink);">유성구 온천2동</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
+            </div>
+            <div style="position:relative;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
+              <span style="position:absolute;top:-5px;right:-6px;min-width:16px;height:16px;padding:0 4px;border-radius:9999px;background:var(--accent);color:var(--primary-fg);font-family:var(--font-mono);font-size:10px;font-weight:500;line-height:16px;text-align:center;">6</span>
+            </div>
+          </div>
+          <div style="flex:none;display:flex;gap:22px;padding:0 18px;background:var(--bg);border-bottom:1px solid var(--border);">
+            <div style="{{ fr.tabMineStyle }}">내 패스</div>
+            <div style="{{ fr.tabMarketStyle }}">패스 마켓</div>
+          </div>
+          <sc-if value="{{ fr.subMarketActive }}" hint-placeholder-val="{{ true }}">
+            <div style="flex:none;padding:12px 18px;background:var(--coupon-pass-bg);display:flex;align-items:center;gap:8px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--coupon-pass)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><line x1="3" x2="21" y1="22" y2="22"></line><line x1="6" x2="6" y1="18" y2="11"></line><line x1="10" x2="10" y1="18" y2="11"></line><line x1="14" x2="14" y1="18" y2="11"></line><line x1="18" x2="18" y1="18" y2="11"></line><polygon points="12 2 20 7 4 7"></polygon></svg>
+              <span style="font-size:13px;font-weight:500;color:var(--coupon-pass);">주민·관광객 모두 · 일일권부터 한 달권까지</span>
+            </div>
+          </sc-if>
+        </sc-if>
+
+        <!-- BODY -->
+        <div style="flex:1;min-height:0;overflow:auto;background:var(--bg);">
+
+          <!-- market / market-owned list -->
+          <sc-if value="{{ fr.isMarketList }}" hint-placeholder-val="{{ true }}">
+            <div style="padding:16px;display:flex;flex-direction:column;gap:16px;">
+              <sc-for list="{{ fr.passCards }}" as="p" hint-placeholder-count="3">
+                <div style="cursor:pointer;" data-screen-label="pass-card → 패스 상세">
+                  <dc-import name="Ticket" variant="pass" state="normal" action="{{ p.action }}" store-name="{{ p.name }}" subtitle="{{ p.sub }}" value-main="{{ p.main }}" value-unit="{{ p.unit }}" value-meta="{{ p.meta }}" hint-size="100%,150px"></dc-import>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <!-- mine owned -->
+          <sc-if value="{{ fr.isOwnedBody }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:16px;display:flex;flex-direction:column;gap:16px;">
+              <sc-for list="{{ fr.passCards }}" as="p" hint-placeholder-count="2">
+                <div style="cursor:pointer;" data-screen-label="my-pass → 패스 상세">
+                  <dc-import name="Ticket" variant="pass" state="normal" store-name="{{ p.name }}" subtitle="{{ p.sub }}" value-main="{{ p.main }}" value-unit="{{ p.unit }}" value-meta="{{ p.meta }}" hint-size="100%,134px"></dc-import>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <!-- mine empty -->
+          <sc-if value="{{ fr.isEmpty }}" hint-placeholder-val="{{ false }}">
+            <div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;">
+              <svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="var(--ink-faint)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:16px;"><rect width="20" height="14" x="2" y="5" rx="2"></rect><line x1="2" x2="22" y1="10" y2="10"></line></svg>
+              <div style="font-size:18px;font-weight:700;color:var(--ink);margin-bottom:6px;">아직 보유한 패스가 없어요</div>
+              <div style="font-size:14px;line-height:20px;color:var(--ink-muted);max-width:26ch;">유성구 매장에서 공통으로 쓰는 할인 패스를 둘러보세요.</div>
+              <button style="{{ primaryBtn }}" style-hover="{{ primaryHover }}" data-screen-label="패스 둘러보기 → 마켓">패스 둘러보기</button>
+            </div>
+          </sc-if>
+
+          <!-- loading -->
+          <sc-if value="{{ fr.isLoading }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:16px;display:flex;flex-direction:column;gap:16px;">
+              <sc-for list="{{ skeletons }}" as="s" hint-placeholder-count="3">
+                <div style="position:relative;overflow:hidden;height:134px;border-radius:14px;background:var(--surface);border:1px solid var(--border);"><div style="position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(251,252,251,.62),transparent);transform:translateX(-100%);animation:pmShimmer 1.35s ease-in-out infinite;"></div></div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <!-- detail -->
+          <sc-if value="{{ fr.isDetail }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:16px;display:flex;flex-direction:column;gap:14px;">
+              <dc-import name="Ticket" variant="pass" state="normal" store-name="주말 카페 패스" subtitle="카페 결제 10% 할인" value-main="10%" value-unit="OFF" value-meta="30일" hint-size="100%,134px"></dc-import>
+
+              <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;">
+                <div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:8px;">혜택</div>
+                <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);"><span style="font-size:14px;color:var(--ink-muted);">할인율</span><span style="font-family:var(--font-mono);font-size:14px;font-weight:500;color:var(--ink);">10%</span></div>
+                <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);"><span style="font-size:14px;color:var(--ink-muted);">적용 범위</span><span style="font-size:14px;color:var(--ink);">카페 결제 · 유성구 전 매장</span></div>
+                <div style="display:flex;justify-content:space-between;padding:8px 0;"><span style="font-size:14px;color:var(--ink-muted);">이용 기간</span><span style="font-family:var(--font-mono);font-size:14px;color:var(--ink);">1일 1,500원 · 30일 9,900원</span></div>
+              </div>
+
+              <div style="background:var(--coupon-pass-bg);border-radius:12px;padding:14px;display:flex;gap:11px;align-items:flex-start;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--coupon-pass)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><line x1="3" x2="21" y1="22" y2="22"></line><line x1="6" x2="6" y1="18" y2="11"></line><line x1="10" x2="10" y1="18" y2="11"></line><line x1="14" x2="14" y1="18" y2="11"></line><line x1="18" x2="18" y1="18" y2="11"></line><polygon points="12 2 20 7 4 7"></polygon></svg>
+                <div>
+                  <div style="font-size:14px;font-weight:600;color:var(--ink);">할인 차액은 유성구청이 보전해요</div>
+                  <div style="font-size:13px;line-height:19px;color:var(--ink-muted);margin-top:2px;">패스는 매장에 상관없이 가맹 카페 어디서나 쓸 수 있어요. 여행 중 하루만 쓸 거면 일일권을 골라보세요.</div>
+                </div>
+              </div>
+
+              <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;">
+                <div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:10px;">사용 방법</div>
+                <div style="display:flex;gap:11px;align-items:flex-start;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><path d="M7 12h10"></path></svg>
+                  <div style="font-size:14px;line-height:21px;color:var(--ink);">결제 시 사장님의 결제 QR을 스캔하고 이 패스를 선택하면 할인이 적용돼요.</div>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+
+        </div>
+
+        <!-- DETAIL CTA / MARKET tab bar -->
+        <sc-if value="{{ fr.isDetail }}" hint-placeholder-val="{{ false }}">
+          <div style="flex:none;padding:12px 16px 16px;background:var(--surface);border-top:1px solid var(--border);">
+            <button style="{{ primaryBtnWide }}" style-hover="{{ primaryHover }}">9,900원 구매하기</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ fr.isMarket }}" hint-placeholder-val="{{ true }}">
+          <div style="flex:none;height:74px;background:var(--surface);border-top:1px solid var(--border);display:flex;align-items:flex-start;padding:9px 6px 0;">
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink-faint);cursor:pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"></path><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"></path><path d="M2 7h20"></path></svg><span style="font-size:11px;font-weight:500;">매장</span></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink-faint);cursor:pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2"></path><path d="M13 11v2"></path><path d="M13 17v2"></path></svg><span style="font-size:11px;font-weight:500;">쿠폰함</span></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;"><div style="width:56px;height:56px;border-radius:9999px;background:var(--primary);color:var(--primary-fg);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(44,95,84,.35);transform:translateY(-16px);"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><path d="M7 12h10"></path></svg></div><span style="font-size:11px;font-weight:500;color:var(--ink-faint);margin-top:-10px;">QR</span></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink);cursor:pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"></rect><line x1="2" x2="22" y1="10" y2="10"></line></svg><span style="font-size:11px;font-weight:600;">패스</span></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink-faint);cursor:pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg><span style="font-size:11px;font-weight:500;">마이</span></div>
+          </div>
+        </sc-if>
+
+      </div>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const market = [
+      { name: '유성 원데이 패스', sub: '관광지·카페·음식점 10% 할인', main: '2,900', unit: '원', meta: '1일권', action: 'none' },
+      { name: '주말 카페 패스', sub: '카페 결제 10% 할인', main: '1,500', unit: '원~', meta: '1일·30일', action: 'none' },
+      { name: '푸디 패스',     sub: '음식점 결제 10% 할인', main: '12,900', unit: '원~', meta: '30일~', action: 'none' },
+      { name: '올패스',       sub: '모든 매장 10% 할인',   main: '19,900', unit: '원~', meta: '30일~', action: 'none' },
+    ];
+    const marketOwned = market.map((p, i) => ({ ...p, action: i === 0 ? 'owned' : 'none' }));
+    const mine = [
+      { name: '주말 카페 패스', sub: '카페 결제 10% 할인', main: '10%', unit: 'OFF', meta: 'D-24', action: 'none' },
+      { name: '올패스',       sub: '모든 매장 10% 할인',   main: '10%', unit: 'OFF', meta: 'D-8',  action: 'none' },
+    ];
+
+    const subTab = (active) => ({ padding: '10px 0', color: active ? 'var(--ink)' : 'var(--ink-faint)', fontSize: '15px', fontWeight: active ? 700 : 500, cursor: 'pointer', borderBottom: active ? '2px solid var(--ink)' : 'none', marginBottom: active ? '-1px' : '0' });
+
+    const raw = [
+      { key: 'market',      title: '패스 마켓',        note: '구매 가능 패스',        body: 'market', sub: 'market', passCards: market },
+      { key: 'mineEmpty',   title: '내 패스 · 보유 0',  note: '빈 상태',              body: 'empty',  sub: 'mine' },
+      { key: 'mineOwned',   title: '내 패스 · 보유',    note: '남은 기간 D-day',       body: 'owned',  sub: 'mine', passCards: mine },
+      { key: 'marketOwned', title: '마켓 · 이미 보유',  note: "'보유 중' 표기",        body: 'market', sub: 'market', passCards: marketOwned },
+      { key: 'loading',     title: '로딩',            note: '스켈레톤',              body: 'loading', sub: 'market' },
+      { key: 'detail',      title: '패스 상세',        note: 'push · 구매',           body: 'detail', isDetail: true },
+    ];
+    const btnBase = { borderRadius: 'var(--radius-btn)', padding: '13px', fontFamily: 'var(--font-sans)', fontSize: '15px', fontWeight: 600, lineHeight: '20px', border: 'none', background: 'var(--primary)', color: 'var(--primary-fg)', cursor: 'pointer', transition: 'background .15s' };
+
+    const frames = raw.map(f => ({
+      ...f,
+      isDetail: !!f.isDetail,
+      isMarket: !f.isDetail,
+      isMarketList: f.body === 'market',
+      isOwnedBody: f.body === 'owned',
+      isEmpty: f.body === 'empty',
+      isLoading: f.body === 'loading',
+      subMarketActive: f.sub === 'market',
+      tabMineStyle: subTab(f.sub === 'mine'),
+      tabMarketStyle: subTab(f.sub === 'market'),
+      passCards: f.passCards || [],
+    }));
+
+    return {
+      frames, skeletons: [0, 1, 2],
+      primaryBtn: { ...btnBase, marginTop: '20px', padding: '13px 22px' },
+      primaryBtnWide: { ...btnBase, width: '100%' },
+      primaryHover: { background: 'var(--primary-hover)' },
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="../../styles.css">
+<style>*{box-sizing:border-box;} html,body{margin:0;} a{color:var(--primary);} a:hover{color:var(--primary-hover);}</style>
+</helmet>
+<div style="min-height:100vh;background:var(--surface-sunken);padding:48px;font-family:var(--font-sans);display:flex;gap:40px;align-items:flex-start;">
+  <sc-for list="{{ frames }}" as="fr" hint-placeholder-count="5">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:16px;flex:none;">
+      <div style="text-align:center;">
+        <div style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:0.08em;font-size:12px;font-weight:600;color:var(--ink);">{{ fr.title }}</div>
+        <div style="font-size:12px;color:var(--ink-muted);margin-top:3px;">{{ fr.note }}</div>
+      </div>
+
+      <div style="width:384px;height:844px;background:var(--bg);border-radius:40px;border:1px solid var(--border);box-shadow:0 22px 48px rgba(35,41,43,.13);overflow:hidden;display:flex;flex-direction:column;" data-screen-label="{{ fr.title }}">
+
+        <div style="flex:none;height:44px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;background:var(--bg);">
+          <span style="font-family:var(--font-mono);font-size:14px;font-weight:500;color:var(--ink);">9:41</span>
+          <div style="display:flex;align-items:center;gap:6px;color:var(--ink);">
+            <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"></rect><rect x="5" y="5" width="3" height="7" rx="1"></rect><rect x="10" y="2.5" width="3" height="9.5" rx="1"></rect><rect x="15" y="0" width="3" height="12" rx="1"></rect></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01"></path><path d="M2 8.82a15 15 0 0 1 20 0"></path><path d="M5 12.86a10 10 0 0 1 14 0"></path><path d="M8.5 16.43a5 5 0 0 1 7 0"></path></svg>
+            <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="1" y="1" width="18" height="10" rx="2.5" stroke="currentColor" stroke-width="1.2"></rect><rect x="3" y="3" width="12" height="6" rx="1" fill="currentColor"></rect><rect x="20.5" y="4" width="2" height="4" rx="1" fill="currentColor"></rect></svg>
+          </div>
+        </div>
+
+        <div style="flex:none;height:48px;display:flex;align-items:center;padding:0 10px;background:var(--bg);">
+          <div style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);" data-screen-label="닫기">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+          </div>
+          <span style="font-size:16px;font-weight:700;color:var(--ink);margin-left:2px;">동네커피 유성점</span>
+        </div>
+
+        <!-- order amount -->
+        <div style="flex:none;padding:6px 20px 14px;background:var(--bg);display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--border);">
+          <span style="font-size:14px;color:var(--ink-muted);">주문금액</span>
+          <span style="font-family:var(--font-mono);font-size:20px;font-weight:500;color:var(--ink);">{{ fr.orderText }}</span>
+        </div>
+
+        <!-- benefits -->
+        <div style="flex:1;min-height:0;overflow:auto;padding:20px;background:var(--bg);">
+          <div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:12px;">사용 가능한 혜택</div>
+
+          <sc-if value="{{ fr.showEmpty }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:36px 16px;">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--ink-faint)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:12px;"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="m2 2 20 20"></path></svg>
+              <div style="font-size:16px;font-weight:700;color:var(--ink);margin-bottom:5px;">적용 가능한 혜택이 없어요</div>
+              <div style="font-size:13px;line-height:19px;color:var(--ink-muted);max-width:26ch;">이 매장 발급 쿠폰이나 사용 가능한 패스가 없어요. 원가 그대로 결제할 수 있어요.</div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ fr.showRows }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <sc-for list="{{ fr.rows }}" as="row" hint-placeholder-count="4">
+                <div style="{{ row.rowStyle }}" onClick="{{ row.onClick }}">
+                  <span style="{{ row.radioOuter }}">
+                    <sc-if value="{{ row.selected }}" hint-placeholder-val="{{ false }}"><span style="{{ row.radioInner }}"></span></sc-if>
+                  </span>
+                  <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;">
+                    <div style="display:flex;align-items:center;gap:7px;">
+                      <sc-if value="{{ row.hasTag }}" hint-placeholder-val="{{ true }}"><span style="{{ row.tagStyle }}">{{ row.eng }}</span></sc-if>
+                      <span style="{{ row.nameStyle }}">{{ row.name }}</span>
+                    </div>
+                    <div style="{{ row.subStyle }}">{{ row.sub }}</div>
+                    <sc-if value="{{ row.hasNote }}" hint-placeholder-val="{{ false }}"><div style="font-family:var(--font-mono);font-size:11px;color:var(--warning);">{{ row.note }}</div></sc-if>
+                  </div>
+                  <div style="{{ row.discStyle }}">{{ row.discText }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+
+        <!-- summary + CTA -->
+        <div style="flex:none;padding:14px 20px 20px;background:var(--surface);border-top:1px solid var(--border);">
+          <div style="display:flex;justify-content:space-between;padding:3px 0;"><span style="font-size:14px;color:var(--ink-muted);">할인 금액</span><span style="{{ fr.discSummaryStyle }}">{{ fr.discSummaryText }}</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;padding:4px 0 12px;"><span style="font-size:15px;font-weight:700;color:var(--ink);">최종 결제 금액</span><span style="font-family:var(--font-mono);font-size:22px;font-weight:500;color:var(--ink);">{{ fr.finalText }}</span></div>
+          <button style="{{ primaryBtn }}" style-hover="{{ primaryHover }}">{{ fr.ctaText }}</button>
+        </div>
+
+      </div>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { sel: 0 };
+
+  buildRows(order, selIdx, interactive) {
+    const META = [
+      { key: 'percent', eng: 'PERCENT', name: '10% 할인 쿠폰', color: 'var(--coupon-percent)', tint: 'var(--coupon-percent-bg)', kind: 'percent', rate: 0.10, cap: 2000, scope: '이 매장 발급분' },
+      { key: 'fixed',   eng: 'FIXED',   name: '1,000원 할인 쿠폰', color: 'var(--coupon-fixed)', tint: 'var(--coupon-fixed-bg)', kind: 'fixed', amount: 1000, min: 5000, scope: '이 매장 발급분' },
+      { key: 'pass',    eng: 'PASS',    name: '주말 카페 패스', color: 'var(--coupon-pass)', tint: 'var(--coupon-pass-bg)', kind: 'pass', rate: 0.10, scope: '보유 패스 · 전 매장 공통' },
+      { key: 'none',    eng: '',        name: '사용 안함', color: 'var(--ink-faint)', tint: 'var(--surface-sunken)', kind: 'none' },
+    ];
+    const won = n => n.toLocaleString('ko-KR') + '원';
+    return META.map((m, i) => {
+      let disc = 0, disabled = false, sub = '', discText = '', note = '';
+      if (m.kind === 'percent') {
+        const raw = Math.round(order * m.rate); disc = Math.min(raw, m.cap);
+        sub = m.scope + ' · 최대 ' + won(m.cap); discText = '−' + won(disc);
+        if (raw > m.cap) note = '최대 ' + won(m.cap) + ' 적용';
+      } else if (m.kind === 'fixed') {
+        disabled = order < m.min; disc = disabled ? 0 : m.amount;
+        sub = won(m.min) + ' 이상 · ' + m.scope;
+        discText = disabled ? (won(m.min) + ' 이상 사용 가능') : '−' + won(m.amount);
+      } else if (m.kind === 'pass') {
+        disc = Math.round(order * m.rate); sub = '카페 10% 할인 · ' + m.scope; discText = '−' + won(disc);
+      } else {
+        sub = '원가 그대로 결제'; discText = '−0원';
+      }
+      const selected = i === selIdx && !disabled;
+      const rowStyle = {
+        display: 'flex', alignItems: 'flex-start', gap: '12px', padding: '14px', borderRadius: '12px',
+        background: disabled ? 'var(--surface-sunken)' : 'var(--surface)',
+        border: selected ? '1.5px solid var(--ink)' : '1px solid var(--border)',
+        cursor: disabled ? 'not-allowed' : 'pointer', opacity: disabled ? 0.6 : 1,
+      };
+      const radioOuter = { width: '20px', height: '20px', borderRadius: '9999px', border: selected ? '2px solid var(--ink)' : '2px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none', marginTop: '1px' };
+      return {
+        key: m.key, eng: m.eng, name: m.name, sub, discText, note,
+        selected, disabled, hasTag: m.kind !== 'none', hasNote: !!note,
+        rowStyle, radioOuter,
+        radioInner: { width: '10px', height: '10px', borderRadius: '9999px', background: 'var(--ink)' },
+        tagStyle: { fontFamily: 'var(--font-cond)', textTransform: 'uppercase', letterSpacing: '0.06em', fontSize: '10px', fontWeight: 600, color: m.color, background: m.tint, borderRadius: '5px', padding: '2px 6px' },
+        nameStyle: { fontSize: '15px', fontWeight: 600, color: disabled ? 'var(--ink-muted)' : 'var(--ink)' },
+        subStyle: { fontSize: '12px', color: 'var(--ink-faint)' },
+        discStyle: { fontFamily: 'var(--font-mono)', fontSize: disabled ? '11px' : '14px', fontWeight: 500, color: disabled ? 'var(--ink-faint)' : 'var(--ink)', whiteSpace: 'nowrap', textAlign: 'right', flex: 'none', marginTop: '1px', maxWidth: '96px' },
+        onClick: (interactive && !disabled) ? (() => this.setState({ sel: i })) : null,
+        disc,
+      };
+    });
+  }
+
+  renderVals() {
+    const won = n => n.toLocaleString('ko-KR') + '원';
+    const raw = [
+      { key: 'main',    title: '혜택 선택',           note: '결제 QR 직후 · 실시간 계산', order: 18000, interactive: true },
+      { key: 'min',     title: '최소 결제 미달',       note: '정액 쿠폰 비활성',          order: 4000,  selIdx: 0 },
+      { key: 'cap',     title: '상한 적용',           note: '정률 최대 2,000원',         order: 30000, selIdx: 0 },
+      { key: 'noavail', title: '적용 가능 혜택 없음',  note: '원가 그대로 결제',          order: 18000, empty: true },
+      { key: 'skip',    title: '사용 안함',           note: '주문액 그대로',             order: 18000, selIdx: 3 },
+    ];
+    const btnBase = { width: '100%', borderRadius: 'var(--radius-btn)', padding: '13px', fontFamily: 'var(--font-sans)', fontSize: '15px', fontWeight: 600, lineHeight: '20px', border: 'none' };
+
+    const frames = raw.map(f => {
+      const order = f.order;
+      if (f.empty) {
+        return { ...f, orderText: won(order), showEmpty: true, showRows: false, rows: [],
+          discSummaryText: '−0원', discSummaryStyle: { fontFamily: 'var(--font-mono)', fontSize: '14px', color: 'var(--ink-muted)' },
+          finalText: won(order), ctaText: won(order) + ' 결제하기' };
+      }
+      const selIdx = f.interactive ? this.state.sel : f.selIdx;
+      const rows = this.buildRows(order, selIdx, !!f.interactive);
+      const sel = rows[selIdx];
+      const disc = (sel && !sel.disabled) ? sel.disc : 0;
+      const final = order - disc;
+      return {
+        ...f, orderText: won(order), showEmpty: false, showRows: true, rows,
+        discSummaryText: '−' + won(disc),
+        discSummaryStyle: { fontFamily: 'var(--font-mono)', fontSize: '14px', color: disc > 0 ? 'var(--coupon-percent)' : 'var(--ink-muted)' },
+        finalText: won(final),
+        ctaText: won(final) + ' 결제하기',
+      };
+    });
+
+    return {
+      frames,
+      primaryBtn: { ...btnBase, background: 'var(--primary)', color: 'var(--primary-fg)', cursor: 'pointer', transition: 'background .15s' },
+      primaryHover: { background: 'var(--primary-hover)' },
+    };
+  }
+}
+</script>
+</body>
+</html>

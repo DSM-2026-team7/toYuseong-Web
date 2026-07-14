@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="../../styles.css">
+<style>*{box-sizing:border-box;} html,body{margin:0;} a{color:var(--primary);} a:hover{color:var(--primary-hover);}</style>
+</helmet>
+<div style="min-height:100vh;background:var(--bg);padding:40px 32px 56px;font-family:var(--font-sans);">
+  <div style="max-width:900px;margin:0 auto;">
+    <div style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:0.08em;font-size:12px;font-weight:600;color:var(--primary);margin-bottom:10px;">Component · Ticket</div>
+    <h1 style="font-size:22px;line-height:28px;font-weight:700;color:var(--ink);margin:0 0 8px;">&lt;Ticket&gt; — STAMP variant · 4 states</h1>
+    <p style="font-size:15px;line-height:23px;color:var(--ink-muted);margin:0 0 32px;max-width:60ch;text-wrap:pretty;">구조·노치·씰·상태를 이 하나로 확정. 좌측 잉크 씰 + 영문 크롬(Condensed) + 한글 콘텐츠(Pretendard) + 우측 값 영역(Mono), 세로 dashed 구분선 위아래 반원 노치. 상태별 차이는 <strong style="font-weight:600;color:var(--ink);">데이터 상태와 1:1</strong>.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px;">
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:baseline;gap:8px;">
+          <span style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:0.08em;font-size:12px;font-weight:600;color:var(--ink);">normal</span>
+          <span style="font-size:12px;color:var(--ink-faint);">tint 배경 + variant 색 보더</span>
+        </div>
+        <dc-import name="Ticket" variant="stamp" state="normal" store-name="동네커피 유성점" subtitle="아메리카노 1잔 무료" stamp-current="3" stamp-total="5" value-meta="D-12" hint-size="100%,134px"></dc-import>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:baseline;gap:8px;">
+          <span style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:0.08em;font-size:12px;font-weight:600;color:var(--ink);">selected</span>
+          <span style="font-size:12px;color:var(--ink-faint);">보더 진하게 + 리프트 + 좌측 체크</span>
+        </div>
+        <dc-import name="Ticket" variant="stamp" state="selected" store-name="동네커피 유성점" subtitle="아메리카노 1잔 무료" stamp-current="3" stamp-total="5" value-meta="D-12" hint-size="100%,134px"></dc-import>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:baseline;gap:8px;">
+          <span style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:0.08em;font-size:12px;font-weight:600;color:var(--ink);">used</span>
+          <span style="font-size:12px;color:var(--ink-faint);">회색 톤다운 + '사용완료' 대각선 도장</span>
+        </div>
+        <dc-import name="Ticket" variant="stamp" state="used" store-name="동네커피 유성점" subtitle="아메리카노 1잔 무료" stamp-current="5" stamp-total="5" value-meta="사용" hint-size="100%,134px"></dc-import>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:baseline;gap:8px;">
+          <span style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:0.08em;font-size:12px;font-weight:600;color:var(--ink);">expired</span>
+          <span style="font-size:12px;color:var(--ink-faint);">expired-bg 전체 회색화 · 인터랙션 불가</span>
+        </div>
+        <dc-import name="Ticket" variant="stamp" state="expired" store-name="동네커피 유성점" subtitle="아메리카노 1잔 무료" stamp-current="2" stamp-total="5" value-meta="D-12" hint-size="100%,134px"></dc-import>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

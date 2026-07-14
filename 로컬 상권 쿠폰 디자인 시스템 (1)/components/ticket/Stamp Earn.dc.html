@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  *{box-sizing:border-box;} html,body{margin:0;} a{color:var(--primary);} a:hover{color:var(--primary-hover);}
+  @keyframes seBigPop{0%{transform:perspective(360px) translateY(-46px) rotateX(52deg) scale(1.25);opacity:0;}26%{opacity:1;}52%{transform:perspective(360px) translateY(0) rotateX(0deg) scale(1.03);}64%{transform:perspective(360px) translateY(0) scaleX(1.14) scaleY(.82);}80%{transform:perspective(360px) translateY(0) scaleX(.98) scaleY(1.03);}100%{transform:perspective(360px) translateY(0) scale(1);}}
+  @keyframes seInk{0%{transform:scale(.6);opacity:0;}30%{opacity:.5;}100%{transform:scale(2.5);opacity:0;}}
+  @keyframes seSpin{to{transform:rotate(360deg);}}
+  @keyframes seToast{0%{opacity:0;transform:translate(-50%,10px);}100%{opacity:1;transform:translate(-50%,0);}}
+</style>
+</helmet>
+<div style="min-height:100vh;background:var(--surface-sunken);padding:48px;font-family:var(--font-sans);display:flex;gap:40px;align-items:flex-start;">
+  <sc-for list="{{ frames }}" as="fr" hint-placeholder-count="5">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:16px;flex:none;">
+      <div style="text-align:center;">
+        <div style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:0.08em;font-size:12px;font-weight:600;color:var(--ink);">{{ fr.title }}</div>
+        <div style="font-size:12px;color:var(--ink-muted);margin-top:3px;">{{ fr.note }}</div>
+      </div>
+
+      <div style="width:384px;height:844px;background:var(--bg);border-radius:40px;border:1px solid var(--border);box-shadow:0 22px 48px rgba(35,41,43,.13);overflow:hidden;display:flex;flex-direction:column;" data-screen-label="{{ fr.title }}">
+
+        <!-- status bar -->
+        <div style="flex:none;height:44px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;background:var(--bg);">
+          <span style="font-family:var(--font-mono);font-size:14px;font-weight:500;color:var(--ink);">9:41</span>
+          <div style="display:flex;align-items:center;gap:6px;color:var(--ink);">
+            <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"></rect><rect x="5" y="5" width="3" height="7" rx="1"></rect><rect x="10" y="2.5" width="3" height="9.5" rx="1"></rect><rect x="15" y="0" width="3" height="12" rx="1"></rect></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01"></path><path d="M2 8.82a15 15 0 0 1 20 0"></path><path d="M5 12.86a10 10 0 0 1 14 0"></path><path d="M8.5 16.43a5 5 0 0 1 7 0"></path></svg>
+            <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="1" y="1" width="18" height="10" rx="2.5" stroke="currentColor" stroke-width="1.2"></rect><rect x="3" y="3" width="12" height="6" rx="1" fill="currentColor"></rect><rect x="20.5" y="4" width="2" height="4" rx="1" fill="currentColor"></rect></svg>
+          </div>
+        </div>
+
+        <!-- top bar (close only on confirm) -->
+        <div style="flex:none;height:48px;display:flex;align-items:center;padding:0 10px;background:var(--bg);">
+          <sc-if value="{{ fr.showClose }}" hint-placeholder-val="{{ true }}">
+            <div style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);" data-screen-label="닫기 → 취소">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+            </div>
+          </sc-if>
+        </div>
+
+        <!-- CONFIRM body -->
+        <sc-if value="{{ fr.isConfirm }}" hint-placeholder-val="{{ true }}">
+          <div style="flex:1;min-height:0;overflow:auto;padding:8px 20px 20px;display:flex;flex-direction:column;gap:16px;">
+            <div style="text-align:center;">
+              <div style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:0.08em;font-size:11px;font-weight:600;color:var(--coupon-stamp);margin-bottom:6px;">STAMP · 적립 확인</div>
+              <div style="font-size:22px;font-weight:700;color:var(--ink);">동네커피 유성점</div>
+            </div>
+
+            <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;text-align:center;">
+              <div style="font-size:13px;color:var(--ink-muted);margin-bottom:6px;">오프라인 결제 금액</div>
+              <div style="font-family:var(--font-mono);font-size:26px;font-weight:500;color:var(--ink);letter-spacing:-0.01em;">18,000원</div>
+              <div style="font-size:13px;line-height:19px;color:var(--ink-faint);margin-top:8px;">결제는 매장에서 완료됐고, 앱은 적립만 해요.</div>
+            </div>
+
+            <div style="display:flex;gap:11px;align-items:center;background:var(--coupon-stamp-bg);border-radius:12px;padding:14px;">
+              <div style="width:34px;height:34px;border-radius:9999px;background:var(--coupon-stamp);color:var(--primary-fg);display:flex;align-items:center;justify-content:center;flex:none;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22h14"></path><path d="M19.27 13.73A2.5 2.5 0 0 0 17.5 13h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1.5c0-.66-.26-1.3-.73-1.77Z"></path><path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 2 1 2 1 3.5V13"></path></svg>
+              </div>
+              <div style="font-size:14px;font-weight:600;color:var(--ink);">이번 방문으로 스탬프 1개가 적립돼요</div>
+            </div>
+
+            <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px;align-items:center;">
+              <div style="align-self:flex-start;display:flex;align-items:center;gap:8px;">
+                <span style="font-size:13px;font-weight:700;color:var(--ink);">현재 적립 현황</span>
+                <span style="font-size:11px;color:var(--ink-faint);border:1px solid var(--border);border-radius:9999px;padding:2px 8px;">아직 미반영</span>
+              </div>
+              <dc-import name="StampProgress" variant="stamp" current="3" total="5" size="40" show-meta="{{ true }}" label="아메리카노 스탬프" hint-size="280,86"></dc-import>
+            </div>
+          </div>
+          <div style="flex:none;padding:12px 20px 20px;background:var(--surface);border-top:1px solid var(--border);">
+            <button style="{{ primaryBtn }}" style-hover="{{ primaryHover }}">적립하기</button>
+          </div>
+        </sc-if>
+
+        <!-- DONE body (완료 / 첫적립) -->
+        <sc-if value="{{ fr.isDone }}" hint-placeholder-val="{{ false }}">
+          <div style="flex:1;min-height:0;overflow:auto;padding:8px 20px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;">
+            <div style="position:relative;width:104px;height:104px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;">
+              <div style="position:absolute;inset:8px;border-radius:9999px;border:3px solid var(--coupon-stamp);animation:seInk .7s ease-out .15s both;"></div>
+              <div style="width:104px;height:104px;border-radius:9999px;background:var(--coupon-stamp);color:var(--primary-fg);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(63,133,121,.35);animation:seBigPop .6s cubic-bezier(.3,.7,.3,1) both;">
+                <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22h14"></path><path d="M19.27 13.73A2.5 2.5 0 0 0 17.5 13h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1.5c0-.66-.26-1.3-.73-1.77Z"></path><path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 2 1 2 1 3.5V13"></path></svg>
+              </div>
+            </div>
+            <div style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:0.08em;font-size:11px;font-weight:600;color:var(--coupon-stamp);">STAMP · 동네커피 유성점</div>
+            <div style="font-size:26px;font-weight:700;color:var(--ink);letter-spacing:-0.01em;">{{ fr.headline }}</div>
+            <div style="font-size:15px;line-height:22px;color:var(--ink-muted);max-width:30ch;margin-top:2px;">{{ fr.sub }}</div>
+            <div style="margin-top:20px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px;">
+              <dc-import name="StampProgress" variant="stamp" current="{{ fr.sp }}" total="5" size="40" show-meta="{{ true }}" label="아메리카노 스탬프" hint-size="280,86"></dc-import>
+            </div>
+          </div>
+          <div style="flex:none;padding:12px 20px 20px;background:var(--surface);border-top:1px solid var(--border);">
+            <button style="{{ primaryBtn }}" style-hover="{{ primaryHover }}">확인</button>
+          </div>
+        </sc-if>
+
+        <!-- LOADING body -->
+        <sc-if value="{{ fr.isLoading }}" hint-placeholder-val="{{ false }}">
+          <div style="flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;">
+            <div style="width:44px;height:44px;border-radius:9999px;border:3px solid var(--surface-sunken);border-top-color:var(--coupon-stamp);animation:seSpin .8s linear infinite;"></div>
+            <div style="font-size:15px;font-weight:600;color:var(--ink);">적립을 승인하고 있어요</div>
+            <div style="font-size:13px;color:var(--ink-faint);">잠시만 기다려 주세요</div>
+          </div>
+        </sc-if>
+
+        <!-- INVALID body -->
+        <sc-if value="{{ fr.isInvalid }}" hint-placeholder-val="{{ false }}">
+          <div style="flex:1;min-height:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 20px;">
+            <div style="width:56px;height:56px;border-radius:9999px;background:var(--surface-sunken);display:flex;align-items:center;justify-content:center;margin-bottom:16px;color:var(--ink-muted);">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>
+            </div>
+            <div style="font-size:18px;font-weight:700;color:var(--ink);margin-bottom:6px;">이미 처리된 QR이에요</div>
+            <div style="font-size:14px;line-height:20px;color:var(--ink-muted);max-width:26ch;">이 스탬프 QR은 이미 적립에 사용됐어요. 새 QR로 다시 시도해 주세요.</div>
+            <div style="position:absolute;bottom:20px;left:50%;transform:translate(-50%,0);display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:9999px;box-shadow:0 8px 20px rgba(35,41,43,.22);white-space:nowrap;animation:seToast .35s ease-out both;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+              <span style="font-size:13px;font-weight:600;">유효하지 않은 QR이에요</span>
+            </div>
+          </div>
+          <div style="flex:none;padding:12px 20px 20px;background:var(--surface);border-top:1px solid var(--border);">
+            <button style="{{ neutralBtn }}" style-hover="{{ neutralHover }}">쿠폰함으로 돌아가기</button>
+          </div>
+        </sc-if>
+
+      </div>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { earned: false };
+  componentDidMount() { this._t = setTimeout(() => this.setState({ earned: true }), 520); }
+  componentWillUnmount() { clearTimeout(this._t); }
+  renderVals() {
+    const earned = this.state.earned;
+    const raw = [
+      { key: 'confirm', title: '적립 확인',            note: '스탬프 QR 직후',        mode: 'confirm' },
+      { key: 'done',    title: '적립 완료',            note: '승인 후 · 4/5',         mode: 'done', sp: earned ? 4 : 3, headline: '스탬프 적립 완료!',   sub: '4번째 스탬프가 적립됐어요. 한 번 더 방문하면 쿠폰이 발급돼요.' },
+      { key: 'first',   title: '첫 적립(미보유→생성)', note: '카드 자동 생성 · 1/5',  mode: 'done', sp: earned ? 1 : 0, headline: '첫 스탬프가 적립됐어요', sub: '동네커피 유성점 스탬프가 시작됐어요. 5개를 모으면 아메리카노 1잔 무료!' },
+      { key: 'loading', title: '승인 처리 중',          note: '로딩',                  mode: 'loading' },
+      { key: 'invalid', title: '중복 · 무효 QR',        note: '토스트 + 복귀',          mode: 'invalid' },
+    ];
+    const btnBase = { width: '100%', borderRadius: 'var(--radius-btn)', padding: '13px', fontFamily: 'var(--font-sans)', fontSize: '15px', fontWeight: 600, lineHeight: '20px', border: 'none' };
+    const frames = raw.map(f => ({
+      ...f,
+      isConfirm: f.mode === 'confirm',
+      isDone: f.mode === 'done',
+      isLoading: f.mode === 'loading',
+      isInvalid: f.mode === 'invalid',
+      showClose: f.mode === 'confirm',
+      sp: f.sp ?? 0,
+      headline: f.headline || '',
+      sub: f.sub || '',
+    }));
+    return {
+      frames,
+      primaryBtn: { ...btnBase, background: 'var(--primary)', color: 'var(--primary-fg)', cursor: 'pointer', transition: 'background .15s' },
+      primaryHover: { background: 'var(--primary-hover)' },
+      neutralBtn: { ...btnBase, background: 'var(--surface-sunken)', color: 'var(--ink)', border: '1px solid var(--border)', cursor: 'pointer', transition: 'background .15s' },
+      neutralHover: { background: 'var(--surface-sunken)' },
+    };
+  }
+}
+</script>
+</body>
+</html>

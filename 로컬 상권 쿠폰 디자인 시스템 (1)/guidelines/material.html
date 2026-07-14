@@ -1,0 +1,46 @@
+<!-- @dsCard group="Material" viewport="700x452" subtitle="그레인 ≤3% · 스탬프 잉크 · 엘리베이션 1램프" name="Material" -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Material</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+*{box-sizing:border-box;} html,body{margin:0;}
+body{font-family:var(--font-sans);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+a{color:var(--primary);} a:hover{color:var(--primary-hover);}
+.pad{padding:20px;display:flex;flex-direction:column;gap:20px;}
+.gtitle{font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.08em;font-size:12px;font-weight:600;color:var(--ink-faint);margin-bottom:12px;}
+.mono{font-family:var(--font-mono);}
+.cap{font-family:var(--font-mono);font-size:10px;line-height:1.5;color:var(--ink-muted);}
+</style>
+</head>
+<body>
+<div class="pad">
+  <div>
+    <div class="gtitle">페이퍼 그레인 · 한 겹 opacity ≤3%</div>
+    <div style="display:flex;gap:14px;">
+      <div style="flex:1;position:relative;height:96px;border-radius:10px;border:1px solid var(--border);background:var(--bg);overflow:hidden;"><div style="position:absolute;inset:0;background-image:var(--grain-svg);background-size:var(--grain-tile);opacity:var(--grain-opacity);"></div><span class="cap" style="position:absolute;left:10px;bottom:8px;">--bg + grain 3%</span></div>
+      <div style="flex:1;position:relative;height:96px;border-radius:10px;border:1px solid var(--border);background:var(--surface);overflow:hidden;"><div style="position:absolute;inset:0;background-image:var(--grain-svg);background-size:var(--grain-tile);opacity:var(--grain-opacity);"></div><span class="cap" style="position:absolute;left:10px;bottom:8px;">--surface + grain 3%</span></div>
+      <div style="width:96px;position:relative;height:96px;border-radius:10px;border:1px dashed var(--border);background:var(--surface);overflow:hidden;"><div style="position:absolute;inset:0;background-image:var(--grain-svg);background-size:56px;opacity:0.5;"></div><span class="cap" style="position:absolute;left:8px;bottom:8px;">확대(문서용)</span></div>
+    </div>
+  </div>
+  <div>
+    <div class="gtitle">스탬프 잉크 · 단색 러프 엣지 + 살짝 회전</div>
+    <div style="display:flex;gap:26px;align-items:center;">
+      <div style="width:92px;height:92px;border-radius:9999px;border:3px solid var(--coupon-stamp);color:var(--coupon-stamp);display:flex;align-items:center;justify-content:center;filter:var(--ink-rough-filter);transform:rotate(var(--stamp-rotate));"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22h14"></path><path d="M5 22v-5l3.5-3.5"></path><path d="M19 22v-5l-3.5-3.5"></path><path d="M8.5 13.5V7a3.5 3.5 0 0 1 7 0v6.5"></path></svg></div>
+      <div style="width:128px;height:60px;border-radius:8px;border:2.5px solid var(--used);color:var(--used);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;letter-spacing:.06em;filter:var(--ink-rough-filter);transform:rotate(var(--stamp-rotate));">사용완료</div>
+      <div class="cap" style="line-height:1.9;">filter: var(--ink-rough-filter)<br>transform: rotate(var(--stamp-rotate)) · −6°<br>scale 3.5 · freq .045 · 단색 잉크</div>
+    </div>
+  </div>
+  <div>
+    <div class="gtitle">엘리베이션 램프 · 1개로 통일 (그림자 남발 금지)</div>
+    <div style="display:flex;gap:20px;">
+      <div style="flex:1;"><div style="height:66px;border-radius:10px;background:var(--surface);border:1px solid var(--border);position:relative;overflow:hidden;"><div style="position:absolute;inset:0;background-image:var(--grain-svg);background-size:var(--grain-tile);opacity:var(--grain-opacity);"></div></div><div style="font-size:12px;font-weight:500;margin-top:8px;">카드 · 티켓</div><div class="cap">--elevation-card: none · 보더 + 그레인</div></div>
+      <div style="flex:1;"><div style="height:66px;border-radius:10px;background:var(--surface);box-shadow:var(--elevation-float);"></div><div style="font-size:12px;font-weight:500;margin-top:8px;">플로팅 · 토스트/시트</div><div class="cap">--elevation-float · 0 2px 8px .08</div></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

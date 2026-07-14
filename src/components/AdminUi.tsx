@@ -1,4 +1,5 @@
 import type { ReactNode } from "react"
+import type { StatusTone } from "../types/admin"
 
 type PageHeaderProps = {
   readonly eyebrow: string
@@ -16,7 +17,20 @@ type StatCardProps = {
 
 type StatusPillProps = {
   readonly children: ReactNode
-  readonly tone: "neutral" | "warning" | "success" | "error" | "accent"
+  readonly tone: StatusTone
+}
+
+type RowActionButtonProps = {
+  readonly children: ReactNode
+  readonly disabled?: boolean
+  readonly onClick: () => void
+  readonly tone?: "default" | "danger"
+}
+
+type TabButtonProps = {
+  readonly active: boolean
+  readonly children: ReactNode
+  readonly onClick: () => void
 }
 
 const statusToneClass = {
@@ -88,5 +102,69 @@ export function TableHeadCell({ children }: { readonly children: ReactNode }) {
     <th className="px-5 py-3 text-left font-[var(--font-cond)] font-semibold text-[11px] text-[var(--ink-faint)] uppercase tracking-[.06em]">
       {children}
     </th>
+  )
+}
+
+export function RowActionButton({
+  children,
+  disabled = false,
+  onClick,
+  tone = "default",
+}: RowActionButtonProps) {
+  const toneClass =
+    tone === "danger"
+      ? "border-[var(--error-bg)] text-[var(--error)] hover:bg-[var(--error-bg)]"
+      : "border-[var(--border)] text-[var(--ink-muted)] hover:bg-[var(--surface-sunken)] hover:text-[var(--ink)]"
+
+  return (
+    <button
+      className={`rounded-md border px-2.5 py-1 font-semibold text-[12px] transition-colors duration-[var(--duration-fast)] disabled:cursor-not-allowed disabled:opacity-40 ${toneClass}`}
+      disabled={disabled}
+      onClick={onClick}
+      type="button"
+    >
+      {children}
+    </button>
+  )
+}
+
+export function TabButton({ active, children, onClick }: TabButtonProps) {
+  return (
+    <button
+      className={`rounded-full px-3.5 py-2 font-semibold text-[13px] transition-colors duration-[var(--duration-fast)] ${
+        active
+          ? "bg-[var(--primary)] text-[var(--primary-fg)]"
+          : "bg-[var(--surface)] text-[var(--ink-muted)] hover:bg-[var(--surface-sunken)] hover:text-[var(--ink)]"
+      }`}
+      onClick={onClick}
+      type="button"
+    >
+      {children}
+    </button>
+  )
+}
+
+export function DetailCard({ children }: { readonly children: ReactNode }) {
+  return (
+    <aside className="rounded-[var(--radius-card)] border border-[var(--border)] bg-[var(--surface)] p-5">
+      {children}
+    </aside>
+  )
+}
+
+export function DetailField({
+  label,
+  value,
+}: {
+  readonly label: string
+  readonly value: ReactNode
+}) {
+  return (
+    <div className="border-[var(--border)] border-t py-3 first:border-t-0 first:pt-0 last:pb-0">
+      <div className="font-[var(--font-cond)] font-semibold text-[11px] text-[var(--ink-faint)] uppercase tracking-[.06em]">
+        {label}
+      </div>
+      <div className="mt-1 text-[14px] text-[var(--ink)]">{value}</div>
+    </div>
   )
 }

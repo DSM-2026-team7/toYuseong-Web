@@ -6,7 +6,8 @@
     "useIgnoreFile": true
   },
   "files": {
-    "ignoreUnknown": false
+    "ignoreUnknown": false,
+    "includes": ["**", "!로컬 상권 쿠폰 디자인 시스템", "!로컬 상권 쿠폰 디자인 시스템 (1)"]
   },
   "formatter": {
     "enabled": true,

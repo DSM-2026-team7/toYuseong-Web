@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="../../styles.css">
+<style>*{box-sizing:border-box;} html,body{margin:0;} a{color:var(--primary);} a:hover{color:var(--primary-hover);}
+  @keyframes qgPop{0%{transform:scale(.4);opacity:0;}55%{transform:scale(1.12);opacity:1;}75%{transform:scale(.96);}100%{transform:scale(1);}}
+  @keyframes qgPulse{0%,100%{opacity:.5;}50%{opacity:1;}}
+</style>
+</helmet>
+<div style="min-height:100vh;background:var(--surface-sunken);padding:48px;font-family:var(--font-sans);display:flex;gap:40px;align-items:flex-start;">
+  <sc-for list="{{ frames }}" as="fr" hint-placeholder-count="6">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:16px;flex:none;">
+      <div style="text-align:center;">
+        <div style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:0.08em;font-size:12px;font-weight:600;color:var(--ink);">{{ fr.title }}</div>
+        <div style="font-size:12px;color:var(--ink-muted);margin-top:3px;">{{ fr.note }}</div>
+      </div>
+
+      <div style="width:384px;height:844px;background:var(--bg);border-radius:40px;border:1px solid var(--border);box-shadow:0 22px 48px rgba(35,41,43,.13);overflow:hidden;display:flex;flex-direction:column;" data-screen-label="{{ fr.title }}">
+
+        <div style="flex:none;height:44px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;background:var(--bg);">
+          <span style="font-family:var(--font-mono);font-size:14px;font-weight:500;color:var(--ink);">9:41</span>
+          <div style="display:flex;align-items:center;gap:6px;color:var(--ink);">
+            <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"></rect><rect x="5" y="5" width="3" height="7" rx="1"></rect><rect x="10" y="2.5" width="3" height="9.5" rx="1"></rect><rect x="15" y="0" width="3" height="12" rx="1"></rect></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01"></path><path d="M2 8.82a15 15 0 0 1 20 0"></path><path d="M5 12.86a10 10 0 0 1 14 0"></path><path d="M8.5 16.43a5 5 0 0 1 7 0"></path></svg>
+            <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="1" y="1" width="18" height="10" rx="2.5" stroke="currentColor" stroke-width="1.2"></rect><rect x="3" y="3" width="12" height="6" rx="1" fill="currentColor"></rect><rect x="20.5" y="4" width="2" height="4" rx="1" fill="currentColor"></rect></svg>
+          </div>
+        </div>
+
+        <div style="flex:none;height:52px;display:flex;align-items:center;padding:0 10px;background:var(--bg);border-bottom:1px solid var(--border);">
+          <sc-if value="{{ fr.isQrView }}" hint-placeholder-val="{{ false }}"><div style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></div></sc-if>
+          <span style="font-size:16px;font-weight:700;color:var(--ink);margin-left:6px;">QR 생성</span>
+        </div>
+
+        <!-- AMOUNT -->
+        <sc-if value="{{ fr.isAmount }}" hint-placeholder-val="{{ true }}">
+          <div style="flex:1;min-height:0;overflow:auto;padding:16px 20px 20px;display:flex;flex-direction:column;gap:18px;background:var(--bg);">
+            <!-- type -->
+            <div>
+              <div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:8px;">유형</div>
+              <div style="display:flex;gap:10px;">
+                <div style="{{ fr.typeStamp }}"><span style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.06em;font-size:10px;font-weight:600;">STAMP</span><span style="font-size:14px;font-weight:600;">스탬프</span></div>
+                <div style="{{ fr.typePay }}"><span style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.06em;font-size:10px;font-weight:600;">PAYMENT</span><span style="font-size:14px;font-weight:600;">결제</span></div>
+              </div>
+            </div>
+            <!-- amount method tabs -->
+            <div>
+              <div style="display:flex;background:var(--surface-sunken);border-radius:9999px;padding:3px;margin-bottom:14px;">
+                <span style="{{ fr.tabDirect }}">직접 입력</span>
+                <span style="{{ fr.tabMenu }}">메뉴 선택</span>
+              </div>
+
+              <sc-if value="{{ fr.isDirect }}" hint-placeholder-val="{{ true }}">
+                <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 16px;text-align:center;margin-bottom:14px;">
+                  <div style="font-size:12px;color:var(--ink-muted);margin-bottom:6px;">받을 금액</div>
+                  <div><span style="{{ fr.amtStyle }}">{{ fr.amount }}</span><span style="font-size:20px;color:var(--ink-muted);margin-left:2px;">원</span></div>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+                  <div style="{{ key }}">1</div><div style="{{ key }}">2</div><div style="{{ key }}">3</div>
+                  <div style="{{ key }}">4</div><div style="{{ key }}">5</div><div style="{{ key }}">6</div>
+                  <div style="{{ key }}">7</div><div style="{{ key }}">8</div><div style="{{ key }}">9</div>
+                  <div style="{{ key }}">00</div><div style="{{ key }}">0</div>
+                  <div style="{{ keyIcon }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Z"></path><line x1="18" x2="12" y1="9" y2="15"></line><line x1="12" x2="18" y1="9" y2="15"></line></svg></div>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ fr.isMenu }}" hint-placeholder-val="{{ false }}">
+                <sc-if value="{{ fr.menuNone }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:34px 16px;background:var(--surface);border:1px solid var(--border);border-radius:14px;">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--ink-faint)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:12px;"><line x1="8" x2="21" y1="6" y2="6"></line><line x1="8" x2="21" y1="12" y2="12"></line><line x1="8" x2="21" y1="18" y2="18"></line><line x1="3" x2="3.01" y1="6" y2="6"></line><line x1="3" x2="3.01" y1="12" y2="12"></line><line x1="3" x2="3.01" y1="18" y2="18"></line></svg>
+                    <div style="font-size:16px;font-weight:700;color:var(--ink);margin-bottom:5px;">먼저 메뉴를 등록하세요</div>
+                    <div style="font-size:13px;line-height:19px;color:var(--ink-muted);max-width:24ch;margin-bottom:16px;">등록한 메뉴가 있어야 선택으로 금액을 만들 수 있어요.</div>
+                    <button style="{{ primaryBtn }}" style-hover="{{ primaryHover }}" data-screen-label="메뉴 등록으로">메뉴 등록</button>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ fr.menuSome }}" hint-placeholder-val="{{ true }}">
+                  <div style="display:flex;flex-direction:column;gap:10px;">
+                    <sc-for list="{{ fr.menuList }}" as="m" hint-placeholder-count="3">
+                      <div style="{{ m.rowStyle }}">
+                        <span style="{{ m.checkStyle }}"><sc-if value="{{ m.on }}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--primary-fg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></span>
+                        <span style="flex:1;font-size:15px;font-weight:500;color:var(--ink);">{{ m.name }}</span>
+                        <span style="font-family:var(--font-mono);font-size:14px;color:var(--ink);">{{ m.price }}원</span>
+                      </div>
+                    </sc-for>
+                    <div style="display:flex;justify-content:space-between;align-items:baseline;padding:12px 4px 2px;border-top:1px solid var(--border);margin-top:2px;"><span style="font-size:15px;font-weight:700;color:var(--ink);">합계</span><span style="font-family:var(--font-mono);font-size:20px;font-weight:500;color:var(--ink);">{{ fr.sumText }}</span></div>
+                  </div>
+                </sc-if>
+              </sc-if>
+            </div>
+          </div>
+          <div style="flex:none;padding:12px 16px 16px;background:var(--surface);border-top:1px solid var(--border);"><button style="{{ fr.ctaStyle }}" style-hover="{{ fr.ctaHover }}">{{ fr.ctaText }}</button></div>
+        </sc-if>
+
+        <!-- QR LIVE -->
+        <sc-if value="{{ fr.isLive }}" hint-placeholder-val="{{ false }}">
+          <div style="flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:var(--bg);">
+            <span style="{{ fr.liveBadge }}">{{ fr.liveBadgeText }}</span>
+            <div style="margin:18px 0 6px;position:relative;width:196px;height:196px;background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:0 8px 24px rgba(35,41,43,.10);">
+              <div style="position:absolute;top:20px;left:20px;width:44px;height:44px;border:8px solid var(--ink);border-radius:8px;"></div>
+              <div style="position:absolute;top:20px;right:20px;width:44px;height:44px;border:8px solid var(--ink);border-radius:8px;"></div>
+              <div style="position:absolute;bottom:20px;left:20px;width:44px;height:44px;border:8px solid var(--ink);border-radius:8px;"></div>
+              <div style="position:absolute;top:34px;right:78px;width:14px;height:14px;background:var(--ink);"></div>
+              <div style="position:absolute;top:78px;left:34px;width:14px;height:14px;background:var(--ink);"></div>
+              <div style="position:absolute;top:78px;left:78px;width:14px;height:14px;background:var(--ink);"></div>
+              <div style="position:absolute;top:96px;left:110px;width:14px;height:14px;background:var(--ink);"></div>
+              <div style="position:absolute;top:120px;left:78px;width:14px;height:14px;background:var(--ink);"></div>
+              <div style="position:absolute;bottom:40px;right:40px;width:14px;height:14px;background:var(--ink);"></div>
+              <div style="position:absolute;bottom:64px;right:72px;width:14px;height:14px;background:var(--ink);"></div>
+              <div style="position:absolute;bottom:38px;right:78px;width:14px;height:14px;background:var(--ink);"></div>
+            </div>
+            <div style="font-family:var(--font-mono);font-size:24px;font-weight:500;color:var(--ink);margin-top:10px;">{{ fr.liveAmount }}</div>
+            <div style="display:flex;align-items:center;gap:8px;margin-top:14px;color:var(--ink-muted);"><span style="width:8px;height:8px;border-radius:9999px;background:var(--success);animation:qgPulse 1.2s ease-in-out infinite;"></span><span style="font-size:14px;">소비자 스캔 대기 중…</span></div>
+          </div>
+          <div style="flex:none;padding:12px 16px 16px;background:var(--surface);border-top:1px solid var(--border);"><button style="{{ neutralBtn }}" style-hover="{{ neutralHover }}">취소</button></div>
+        </sc-if>
+
+        <!-- DONE -->
+        <sc-if value="{{ fr.isDone }}" hint-placeholder-val="{{ false }}">
+          <div style="flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:var(--bg);">
+            <div style="width:84px;height:84px;border-radius:9999px;background:var(--success);color:var(--primary-fg);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(63,133,121,.3);animation:qgPop .5s ease-out both;margin-bottom:18px;"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></div>
+            <div style="font-size:24px;font-weight:700;color:var(--ink);">처리 완료</div>
+            <div style="font-size:14px;line-height:21px;color:var(--ink-muted);max-width:28ch;margin-top:6px;">손님의 결제·적립이 확인됐어요. 다음 손님을 위해 새 QR을 만들 수 있어요.</div>
+          </div>
+          <div style="flex:none;padding:12px 16px 16px;background:var(--surface);border-top:1px solid var(--border);"><button style="{{ primaryBtn }}" style-hover="{{ primaryHover }}">새 QR 만들기</button></div>
+        </sc-if>
+
+      </div>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const key = { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '12px', padding: '16px 0', textAlign: 'center', fontFamily: 'var(--font-mono)', fontSize: '20px', fontWeight: 500, color: 'var(--ink)', cursor: 'pointer' };
+    const keyIcon = { ...key, color: 'var(--ink-muted)', display: 'flex', alignItems: 'center', justifyContent: 'center' };
+    const typeSeg = (on, color) => ({ flex: '1', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '3px', borderRadius: '12px', padding: '13px', cursor: 'pointer', background: on ? color : 'var(--surface)', color: on ? 'var(--primary-fg)' : 'var(--ink-muted)', border: on ? '1px solid ' + color : '1px solid var(--border)' });
+    const tab = (on) => ({ flex: '1', textAlign: 'center', padding: '8px 12px', borderRadius: '9999px', fontSize: '14px', fontWeight: on ? 600 : 500, color: on ? 'var(--ink)' : 'var(--ink-faint)', background: on ? 'var(--surface)' : 'transparent', cursor: 'pointer', boxShadow: on ? '0 1px 2px rgba(35,41,43,.06)' : 'none' });
+    const ctaOn = { width: '100%', background: 'var(--primary)', color: 'var(--primary-fg)', border: 'none', borderRadius: 'var(--radius-btn)', padding: '13px', fontFamily: 'var(--font-sans)', fontSize: '15px', fontWeight: 600, cursor: 'pointer', transition: 'background .15s' };
+    const ctaOff = { ...ctaOn, background: 'var(--surface-sunken)', color: 'var(--ink-faint)', cursor: 'not-allowed' };
+    const amtStyle = (zero) => ({ fontFamily: 'var(--font-mono)', fontSize: '34px', fontWeight: 500, color: zero ? 'var(--ink-faint)' : 'var(--ink)' });
+
+    const allMenus = [
+      { key: 'a', name: '아메리카노', price: '4,500', on: true },
+      { key: 'b', name: '카페라떼', price: '5,000', on: true },
+      { key: 'c', name: '콜드브루', price: '5,500', on: false },
+    ];
+    const menuRow = (m) => ({ ...m, rowStyle: { display: 'flex', alignItems: 'center', gap: '12px', background: 'var(--surface)', border: m.on ? '1.5px solid var(--ink)' : '1px solid var(--border)', borderRadius: '12px', padding: '13px', cursor: 'pointer' }, checkStyle: { width: '20px', height: '20px', borderRadius: '6px', flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', background: m.on ? 'var(--primary)' : 'transparent', border: m.on ? '1px solid var(--primary)' : '2px solid var(--border)' } });
+
+    const raw = [
+      { key: 'direct',   title: 'QR 생성 · 직접 입력', note: '결제 · 금액 키패드',    mode: 'amount', type: '결제', method: 'direct', amount: '4,500' },
+      { key: 'menu',     title: 'QR 생성 · 메뉴 선택', note: '다중 선택 → 합계',      mode: 'amount', type: '결제', method: 'menu', menuState: 'some' },
+      { key: 'empty',    title: '금액 미지정',        note: 'CTA 비활성',            mode: 'amount', type: '결제', method: 'direct', amount: '0' },
+      { key: 'menuNone', title: '메뉴 없음',          note: "'메뉴 등록' 유도",       mode: 'amount', type: '결제', method: 'menu', menuState: 'none' },
+      { key: 'live',     title: 'QR 표시 (라이브)',   note: '소비자 스캔 대기',       mode: 'live', type: '결제', amount: '4,500' },
+      { key: 'done',     title: '처리 완료',          note: '다음 손님 QR 초기화',    mode: 'done' },
+    ];
+
+    const frames = raw.map(f => {
+      const isAmount = f.mode === 'amount';
+      const isDirect = f.method === 'direct';
+      const isMenu = f.method === 'menu';
+      const menuNone = f.menuState === 'none';
+      const menuSome = f.menuState === 'some';
+      const zero = f.amount === '0' || f.amount === '' || f.amount == null;
+      const sum = 9500;
+      const ctaEnabled = isDirect ? !zero : (menuSome);
+      const payColor = 'var(--accent)';
+      return {
+        ...f,
+        isAmount, isDirect, isMenu, menuNone, menuSome,
+        isLive: f.mode === 'live', isDone: f.mode === 'done', isQrView: f.mode === 'live' || f.mode === 'done',
+        typeStamp: typeSeg(f.type === '스탬프', 'var(--coupon-stamp)'),
+        typePay: typeSeg(f.type === '결제', payColor),
+        tabDirect: tab(isDirect), tabMenu: tab(isMenu),
+        amount: f.amount, amtStyle: amtStyle(zero),
+        menuList: allMenus.map(menuRow), sumText: sum.toLocaleString('ko-KR') + '원',
+        ctaStyle: ctaEnabled ? ctaOn : ctaOff,
+        ctaHover: ctaEnabled ? { background: 'var(--primary-hover)' } : {},
+        ctaText: 'QR 생성',
+        liveBadge: { display: 'inline-flex', alignItems: 'center', gap: '6px', fontFamily: 'var(--font-cond)', textTransform: 'uppercase', letterSpacing: '.06em', fontSize: '12px', fontWeight: 600, color: f.type === '스탬프' ? 'var(--coupon-stamp)' : 'var(--accent)', background: f.type === '스탬프' ? 'var(--coupon-stamp-bg)' : 'var(--accent-tint)', borderRadius: '9999px', padding: '6px 13px' },
+        liveBadgeText: f.type === '스탬프' ? 'STAMP · 스탬프 적립' : 'PAYMENT · 결제',
+        liveAmount: (f.amount || '0') + '원',
+      };
+    });
+
+    return {
+      frames, key, keyIcon,
+      primaryBtn: ctaOn, primaryHover: { background: 'var(--primary-hover)' },
+      neutralBtn: { width: '100%', background: 'var(--surface-sunken)', color: 'var(--ink)', border: '1px solid var(--border)', borderRadius: 'var(--radius-btn)', padding: '13px', fontFamily: 'var(--font-sans)', fontSize: '15px', fontWeight: 600, cursor: 'pointer', transition: 'background .15s' },
+      neutralHover: { background: 'var(--surface-sunken)' },
+    };
+  }
+}
+</script>
+</body>
+</html>
