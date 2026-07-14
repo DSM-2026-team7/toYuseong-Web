@@ -1,5 +1,6 @@
 import type { ReactNode } from "react"
 import { NavLink } from "react-router-dom"
+import { useSessionStore } from "../stores/sessionStore"
 
 type AppShellProps = {
   readonly children: ReactNode
@@ -13,6 +14,9 @@ const navigationItems = [
 ] as const
 
 export function AppShell({ children }: AppShellProps) {
+  const staffName = useSessionStore((state) => state.staffName)
+  const staffInitial = staffName.trim().slice(0, 1) || "관"
+
   return (
     <div className="min-h-dvh bg-[var(--surface-sunken)] p-0 text-[var(--ink)] lg:p-10">
       <div className="mx-auto flex min-h-dvh w-full max-w-[1440px] overflow-hidden border-[var(--border)] border-y bg-[var(--bg)] lg:h-[900px] lg:min-h-0 lg:rounded-2xl lg:border lg:shadow-[0_22px_48px_rgba(35,41,43,.13)]">
@@ -80,10 +84,10 @@ export function AppShell({ children }: AppShellProps) {
               </button>
               <div className="hidden h-6 w-px bg-[var(--border)] sm:block" />
               <div className="flex size-[34px] flex-none items-center justify-center rounded-full bg-[var(--primary)] font-bold text-[14px] text-[var(--primary-fg)]">
-                김
+                {staffInitial}
               </div>
               <div className="hidden leading-[1.3] sm:block">
-                <div className="font-semibold text-[14px] text-[var(--ink)]">김주무관</div>
+                <div className="font-semibold text-[14px] text-[var(--ink)]">{staffName}</div>
                 <div className="text-[12px] text-[var(--ink-faint)]">유성구청 직원</div>
               </div>
               <ChevronDownIcon />

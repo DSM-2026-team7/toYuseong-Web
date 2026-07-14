@@ -1,7 +1,6 @@
-import { useState } from "react"
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+import { useEffect, useState } from "react"
 import {
-  DetailCard,
-  DetailField,
   PageHeader,
   RowActionButton,
   StatCard,
@@ -10,147 +9,163 @@ import {
   TableShell,
 } from "../components/AdminUi"
 import { AdminPageHeaderAction, AppShell } from "../components/AppShell"
+import { SettlementDrilldown } from "../components/SettlementDrilldown"
 import { useDocumentTitle } from "../hooks/useDocumentTitle"
+import { getSettlementDetail, getSettlements, processSettlement } from "../lib/adminApi"
 import { formatNumber, formatWon } from "../lib/formatters"
-import { useAdminStore } from "../stores/adminStore"
-import type { Settlement, SettlementStatus, StatusTone } from "../types/admin"
+import type { SettlementStatus, SettlementStore, StatusTone } from "../types/admin"
+
+const settlementStatusLabel: Record<SettlementStatus, string> = {
+  completed: "지급 완료",
+  pending: "정산 대기",
+}
 
 const settlementStatusTone: Record<SettlementStatus, StatusTone> = {
-  "승인 대기": "warning",
-  "검토 중": "accent",
-  "지급 완료": "success",
-  반려: "error",
+  completed: "success",
+  pending: "warning",
 }
 
 export function SettlementPage() {
   useDocumentTitle("정산 · toYuseong 관리자")
-  const settlements = useAdminStore((state) => state.settlements)
-  const reviewSettlement = useAdminStore((state) => state.reviewSettlement)
-  const markSettlementPaid = useAdminStore((state) => state.markSettlementPaid)
-  const rejectSettlement = useAdminStore((state) => state.rejectSettlement)
-  const [selectedId, setSelectedId] = useState<string>(settlements[0]?.id ?? "")
-  const pendingCount = settlements.filter((settlement) => settlement.status === "승인 대기").length
-  const payableAmount = settlements
-    .filter((settlement) => settlement.status !== "지급 완료" && settlement.status !== "반려")
-    .reduce((sum, settlement) => sum + settlement.payout, 0)
-  const paidAmount = settlements
-    .filter((settlement) => settlement.status === "지급 완료")
-    .reduce((sum, settlement) => sum + settlement.payout, 0)
-  const selectedSettlement = settlements.find((settlement) => settlement.id === selectedId) ?? null
+  const queryClient = useQueryClient()
+  const today = new Date()
+  const year = today.getFullYear()
+  const month = today.getMonth() + 1
+  const [selectedStoreId, setSelectedStoreId] = useState<number | null>(null)
+  const settlementsQuery = useQuery({
+    queryFn: () => getSettlements(year, month),
+    queryKey: ["admin", "settlements", year, month],
+  })
+  const stores = settlementsQuery.data?.stores ?? []
+  const selectedStore = stores.find((store) => store.store_id === selectedStoreId) ?? null
+  const detailQuery = useQuery({
+    enabled: selectedStoreId !== null,
+    queryFn: () => getSettlementDetail(selectedStoreId ?? 0, year, month),
+    queryKey: ["admin", "settlements", "detail", selectedStoreId, year, month],
+  })
+  const processMutation = useMutation({
+    mutationFn: (storeId: number) => processSettlement(storeId, year, month),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["admin", "settlements"] }),
+  })
+
+  useEffect(() => {
+    if (selectedStoreId === null && stores[0] !== undefined) {
+      setSelectedStoreId(stores[0].store_id)
+    }
+  }, [selectedStoreId, stores])
 
   return (
     <AppShell>
       <PageHeader
-        action={<AdminPageHeaderAction label={`승인 대기 ${pendingCount}건`} />}
-        description="쿠폰 사용분 보전 정산 요청을 검토하고 지급 상태를 관리합니다."
+        action={
+          <AdminPageHeaderAction
+            label={`정산 대기 ${formatWon(settlementsQuery.data?.stats.pending_amount ?? 0)}`}
+          />
+        }
+        description="패스 사용 할인 차액 보전 정산을 검토하고 지급 상태를 관리합니다."
         eyebrow="Settlement"
         title="정산"
       />
 
       <section className="mb-7 grid gap-4 md:grid-cols-3">
         <StatCard
-          caption="검토/반려/지급 처리 가능"
-          label="승인 대기"
-          tone="warning"
-          value={`${pendingCount}건`}
-        />
-        <StatCard
-          caption="소상공인 보전 예정"
-          label="지급 예정액"
+          caption={`${year}.${String(month).padStart(2, "0")} 총 보전액`}
+          label="총 보전액"
           tone="accent"
-          value={formatWon(payableAmount)}
+          value={formatWon(settlementsQuery.data?.stats.total_subsidy ?? 0)}
         />
         <StatCard
-          caption="현재 지급 완료 합계"
+          caption="지급 처리 필요"
+          label="정산 대기"
+          tone="warning"
+          value={formatWon(settlementsQuery.data?.stats.pending_amount ?? 0)}
+        />
+        <StatCard
+          caption="지급 완료 합계"
           label="지급 완료"
           tone="success"
-          value={formatWon(paidAmount)}
+          value={formatWon(settlementsQuery.data?.stats.completed_amount ?? 0)}
         />
       </section>
 
       <div className="mb-4 flex flex-wrap gap-3 rounded-[var(--radius-card)] border border-[var(--border)] bg-[var(--surface)] p-4">
-        <FilterChip label="기간" value="2026.07.01 - 2026.07.07" />
+        <FilterChip label="기간" value={`${year}.${String(month).padStart(2, "0")}`} />
         <FilterChip label="가맹점" value="전체" />
         <FilterChip label="정산 대상" value="패스 사용 할인 차액" />
       </div>
 
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
         <TableShell>
           <thead className="bg-[var(--surface-sunken)]">
             <tr>
               <TableHeadCell>가맹점</TableHeadCell>
-              <TableHeadCell>정산 기간</TableHeadCell>
-              <TableHeadCell>사용 쿠폰</TableHeadCell>
-              <TableHeadCell>요청 금액</TableHeadCell>
-              <TableHeadCell>지급액</TableHeadCell>
+              <TableHeadCell>사용 건수</TableHeadCell>
+              <TableHeadCell>보전액</TableHeadCell>
               <TableHeadCell>상태</TableHeadCell>
               <TableHeadCell>처리</TableHeadCell>
             </tr>
           </thead>
           <tbody>
-            {settlements.map((settlement) => {
-              const isPaid = settlement.status === "지급 완료"
-              const isRejected = settlement.status === "반려"
-              const isReviewed = settlement.status === "검토 중"
-
-              return (
-                <tr
-                  className={`border-[var(--border)] border-t ${selectedId === settlement.id ? "bg-[color-mix(in_srgb,var(--primary)_7%,transparent)]" : ""}`}
-                  key={settlement.id}
-                  onClick={() => setSelectedId(settlement.id)}
-                >
-                  <td className="whitespace-nowrap px-5 py-[13px] font-semibold text-[14px] text-[var(--ink)]">
-                    {settlement.store}
-                  </td>
-                  <td className="whitespace-nowrap px-5 py-[13px] font-[var(--font-mono)] text-[13px] text-[var(--ink-muted)]">
-                    {settlement.period}
-                  </td>
-                  <td className="px-5 py-[13px] font-[var(--font-mono)] text-[13px] text-[var(--ink)]">
-                    {formatNumber(settlement.coupons)}장
-                  </td>
-                  <td className="px-5 py-[13px] font-[var(--font-mono)] text-[13px] text-[var(--ink)]">
-                    {formatWon(settlement.requested)}
-                  </td>
-                  <td className="px-5 py-[13px] font-[var(--font-mono)] text-[13px] text-[var(--accent)]">
-                    {formatWon(settlement.payout)}
-                  </td>
-                  <td className="px-5 py-[13px]">
-                    <StatusPill tone={settlementStatusTone[settlement.status]}>
-                      {settlement.status}
-                    </StatusPill>
-                  </td>
-                  <td className="px-5 py-[13px]">
-                    <div className="flex flex-wrap gap-2">
-                      <RowActionButton
-                        disabled={isReviewed || isPaid || isRejected}
-                        onClick={() => reviewSettlement(settlement.id)}
-                      >
-                        검토
-                      </RowActionButton>
-                      <RowActionButton
-                        disabled={isPaid || isRejected}
-                        onClick={() => markSettlementPaid(settlement.id)}
-                      >
-                        지급
-                      </RowActionButton>
-                      <RowActionButton
-                        disabled={isPaid || isRejected}
-                        onClick={() => rejectSettlement(settlement.id)}
-                        tone="danger"
-                      >
-                        반려
-                      </RowActionButton>
-                    </div>
-                  </td>
-                </tr>
-              )
-            })}
+            {stores.map((store) => (
+              <SettlementRow
+                key={store.store_id}
+                onProcess={processMutation.mutate}
+                onSelect={setSelectedStoreId}
+                selected={selectedStoreId === store.store_id}
+                store={store}
+              />
+            ))}
           </tbody>
         </TableShell>
 
-        <SettlementDrilldown settlement={selectedSettlement} />
+        <SettlementDrilldown
+          detail={detailQuery.data}
+          loading={detailQuery.isLoading}
+          store={selectedStore}
+        />
       </div>
     </AppShell>
+  )
+}
+
+function SettlementRow({
+  onProcess,
+  onSelect,
+  selected,
+  store,
+}: {
+  readonly onProcess: (storeId: number) => void
+  readonly onSelect: (storeId: number) => void
+  readonly selected: boolean
+  readonly store: SettlementStore
+}) {
+  const completed = store.status === "completed"
+
+  return (
+    <tr
+      className={`border-[var(--border)] border-t ${selected ? "bg-[color-mix(in_srgb,var(--primary)_7%,transparent)]" : ""}`}
+      onClick={() => onSelect(store.store_id)}
+    >
+      <td className="whitespace-nowrap px-5 py-[13px] font-semibold text-[14px] text-[var(--ink)]">
+        {store.store_name}
+      </td>
+      <td className="px-5 py-[13px] font-[var(--font-mono)] text-[13px] text-[var(--ink)]">
+        {formatNumber(store.transaction_count)}건
+      </td>
+      <td className="px-5 py-[13px] font-[var(--font-mono)] text-[13px] text-[var(--accent)]">
+        {formatWon(store.subsidy_amount)}
+      </td>
+      <td className="px-5 py-[13px]">
+        <StatusPill tone={settlementStatusTone[store.status]}>
+          {settlementStatusLabel[store.status]}
+        </StatusPill>
+      </td>
+      <td className="px-5 py-[13px]">
+        <RowActionButton disabled={completed} onClick={() => onProcess(store.store_id)}>
+          지급
+        </RowActionButton>
+      </td>
+    </tr>
   )
 }
 
@@ -162,39 +177,5 @@ function FilterChip({ label, value }: { readonly label: string; readonly value: 
       </span>
       <span className="font-semibold text-[13px] text-[var(--ink)]">{value}</span>
     </div>
-  )
-}
-
-function SettlementDrilldown({ settlement }: { readonly settlement: Settlement | null }) {
-  if (settlement === null) {
-    return (
-      <DetailCard>
-        <div className="py-10 text-center text-[14px] text-[var(--ink-muted)]">
-          정산 건을 선택하세요.
-        </div>
-      </DetailCard>
-    )
-  }
-
-  return (
-    <DetailCard>
-      <div className="mb-4 flex items-start justify-between gap-3">
-        <div>
-          <div className="font-[var(--font-cond)] font-semibold text-[11px] text-[var(--ink-faint)] uppercase tracking-[.08em]">
-            Drilldown
-          </div>
-          <h2 className="mt-1 mb-0 font-bold text-[18px] text-[var(--ink)]">{settlement.store}</h2>
-        </div>
-        <StatusPill tone={settlementStatusTone[settlement.status]}>{settlement.status}</StatusPill>
-      </div>
-      <DetailField label="정산 기간" value={settlement.period} />
-      <DetailField label="패스 사용 건수" value={`${formatNumber(settlement.coupons)}건`} />
-      <DetailField label="요청 금액" value={formatWon(settlement.requested)} />
-      <DetailField label="구청 보전 지급액" value={formatWon(settlement.payout)} />
-      <p className="mt-4 mb-0 text-[12px] leading-5 text-[var(--ink-faint)]">
-        디자인 명세에는 개별 거래 드릴다운이 있으나, 거래 원장 필드는 아직 제공되지 않아 현재 정산
-        행 요약만 표시합니다.
-      </p>
-    </DetailCard>
   )
 }

@@ -2,6 +2,7 @@ import type { FormEvent } from "react"
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 import {
+  AuthAlert,
   AuthBrandHeader,
   AuthButton,
   AuthCard,
@@ -10,6 +11,8 @@ import {
   PasswordRule,
 } from "../components/AuthUi"
 import { useDocumentTitle } from "../hooks/useDocumentTitle"
+import { changeAdminPassword, getApiErrorMessage } from "../lib/adminApi"
+import { useSessionStore } from "../stores/sessionStore"
 
 type PasswordForm = {
   readonly password: string
@@ -24,30 +27,36 @@ const emptyPasswordForm: PasswordForm = {
 export function PasswordChangePage() {
   useDocumentTitle("비밀번호 변경 · toYuseong 관리자")
   const navigate = useNavigate()
+  const updateToken = useSessionStore((state) => state.updateToken)
   const [form, setForm] = useState<PasswordForm>(emptyPasswordForm)
+  const [message, setMessage] = useState("")
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
   const [completed, setCompleted] = useState(false)
-  const hasLength = form.password.length >= 8
-  const hasCombination = /[A-Za-z]/.test(form.password) && /\d/.test(form.password)
+  const hasLength = form.password.length >= 4
   const matches = form.password !== "" && form.password === form.confirmation
   const confirmationError = submitted && !matches ? "비밀번호가 일치하지 않아요" : undefined
-  const passwordError =
-    submitted && (!hasLength || !hasCombination) ? "비밀번호 규칙을 확인해주세요" : undefined
+  const passwordError = submitted && !hasLength ? "비밀번호는 4자 이상이어야 해요" : undefined
 
-  const submitPassword = (event: FormEvent<HTMLFormElement>) => {
+  const submitPassword = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     setSubmitted(true)
-    if (!hasLength || !hasCombination || !matches) {
+    setMessage("")
+    if (!hasLength || !matches) {
       return
     }
 
     setLoading(true)
-    window.setTimeout(() => {
+    try {
+      const response = await changeAdminPassword(form.password)
+      updateToken(response.token)
       setLoading(false)
       setCompleted(true)
       window.setTimeout(() => navigate("/"), 500)
-    }, 250)
+    } catch (error) {
+      setMessage(await getApiErrorMessage(error))
+      setLoading(false)
+    }
   }
 
   return (
@@ -62,6 +71,7 @@ export function PasswordChangePage() {
               icon="lock"
               title="비밀번호 변경"
             />
+            {message === "" ? null : <AuthAlert tone="error">{message}</AuthAlert>}
 
             <form onSubmit={submitPassword}>
               <AuthField
@@ -84,8 +94,7 @@ export function PasswordChangePage() {
               />
 
               <div className="mb-[22px] flex flex-col gap-2 rounded-[10px] bg-[var(--surface-sunken)] px-[14px] py-3">
-                <PasswordRule label="8자 이상" met={hasLength} />
-                <PasswordRule label="영문 · 숫자 조합" met={hasCombination} />
+                <PasswordRule label="4자 이상" met={hasLength} />
               </div>
 
               <AuthButton loading={loading}>{loading ? "설정 중" : "설정 완료"}</AuthButton>

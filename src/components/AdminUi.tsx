@@ -12,7 +12,7 @@ type StatCardProps = {
   readonly label: string
   readonly value: string
   readonly caption: string
-  readonly tone?: "default" | "accent" | "warning" | "success"
+  readonly tone?: "default" | "accent" | "warning" | "success" | "error"
 }
 
 type StatusPillProps = {
@@ -46,6 +46,7 @@ const statToneClass = {
   accent: "text-[var(--accent)]",
   warning: "text-[var(--warning)]",
   success: "text-[var(--success)]",
+  error: "text-[var(--error)]",
 } as const
 
 export function PageHeader({ eyebrow, title, description, action }: PageHeaderProps) {

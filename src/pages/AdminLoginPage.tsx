@@ -11,9 +11,10 @@ import {
   AuthInfoNote,
 } from "../components/AuthUi"
 import { useDocumentTitle } from "../hooks/useDocumentTitle"
+import { getApiErrorMessage, loginAdmin } from "../lib/adminApi"
 import { useSessionStore } from "../stores/sessionStore"
 
-type LoginStatus = "idle" | "authError" | "locked" | "loading"
+type LoginStatus = "idle" | "error" | "loading"
 
 type LoginForm = {
   readonly loginId: string
@@ -30,35 +31,38 @@ const emptyLoginForm: LoginForm = {
 export function AdminLoginPage() {
   useDocumentTitle("관리자 로그인 · toYuseong 관리자")
   const navigate = useNavigate()
-  const setStaffName = useSessionStore((state) => state.setStaffName)
+  const setSession = useSessionStore((state) => state.setSession)
   const [form, setForm] = useState<LoginForm>(emptyLoginForm)
+  const [message, setMessage] = useState("")
   const [submitted, setSubmitted] = useState(false)
   const [status, setStatus] = useState<LoginStatus>("idle")
   const idError = submitted && form.loginId.trim() === "" ? "아이디를 입력해주세요" : undefined
   const passwordError =
     submitted && form.password.trim() === "" ? "비밀번호를 입력해주세요" : undefined
 
-  const submitLogin = (event: FormEvent<HTMLFormElement>) => {
+  const submitLogin = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     setSubmitted(true)
+    setMessage("")
     setStatus("idle")
     if (form.loginId.trim() === "" || form.password.trim() === "") {
       return
     }
-    if (form.loginId.trim().toLowerCase() === "locked") {
-      setStatus("locked")
-      return
-    }
-    if (form.password === "wrong") {
-      setStatus("authError")
-      return
-    }
 
     setStatus("loading")
-    window.setTimeout(() => {
-      setStaffName("김주무관")
-      navigate("/password-change")
-    }, 250)
+    try {
+      const session = await loginAdmin(form.loginId.trim(), form.password)
+      setSession({
+        adminId: session.admin_id,
+        mustChangePassword: session.must_change_password,
+        staffName: session.name,
+        token: session.token,
+      })
+      navigate(session.must_change_password ? "/password-change" : "/")
+    } catch (error) {
+      setMessage(await getApiErrorMessage(error))
+      setStatus("error")
+    }
   }
 
   return (
@@ -66,14 +70,7 @@ export function AdminLoginPage() {
       <AuthCard>
         <AuthBrandHeader description="유성구청 관리자" title="로컬 상권 쿠폰" />
 
-        {status === "authError" ? (
-          <AuthAlert tone="error">아이디 또는 비밀번호가 올바르지 않습니다.</AuthAlert>
-        ) : null}
-        {status === "locked" ? (
-          <AuthAlert tone="warning">
-            로그인 시도가 많아 잠시 잠겼어요. 잠시 후 다시 시도해주세요.
-          </AuthAlert>
-        ) : null}
+        {status === "error" ? <AuthAlert tone="error">{message}</AuthAlert> : null}
 
         <form onSubmit={submitLogin}>
           <AuthField
@@ -122,12 +119,8 @@ export function AdminLoginPage() {
             <span className="text-[14px] text-[var(--ink-muted)]">로그인 상태 유지</span>
           </label>
 
-          <AuthButton disabled={status === "locked"} loading={status === "loading"}>
-            {status === "locked"
-              ? "잠시 후 다시 시도"
-              : status === "loading"
-                ? "로그인 중"
-                : "로그인"}
+          <AuthButton loading={status === "loading"}>
+            {status === "loading" ? "로그인 중" : "로그인"}
           </AuthButton>
         </form>
 

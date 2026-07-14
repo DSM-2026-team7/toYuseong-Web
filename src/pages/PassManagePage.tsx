@@ -1,3 +1,4 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import type { ChangeEvent, FormEvent } from "react"
 import { useState } from "react"
 import {
@@ -16,25 +17,46 @@ import {
   PassProductForm,
 } from "../components/PassProductForm"
 import { useDocumentTitle } from "../hooks/useDocumentTitle"
-import { formatNumber } from "../lib/formatters"
-import { useAdminStore } from "../stores/adminStore"
-import type { PassStatus, StatusTone } from "../types/admin"
+import { createPass, getPasses, updatePassStatus } from "../lib/adminApi"
+import { formatNumber, formatWon } from "../lib/formatters"
+import type { CommercePass, PassPayload, PassSaleStatus, StatusTone } from "../types/admin"
 
-const passStatusTone: Record<PassStatus, StatusTone> = {
-  "운영 중": "success",
-  예약: "warning",
-  종료: "neutral",
+const passStatusLabel: Record<PassSaleStatus, string> = {
+  discontinued: "판매 중단",
+  on_sale: "판매중",
+}
+
+const passStatusTone: Record<PassSaleStatus, StatusTone> = {
+  discontinued: "neutral",
+  on_sale: "success",
 }
 
 export function PassManagePage() {
   useDocumentTitle("패스 관리 · toYuseong 관리자")
-  const passes = useAdminStore((state) => state.passes)
-  const createPass = useAdminStore((state) => state.createPass)
-  const closePass = useAdminStore((state) => state.closePass)
+  const queryClient = useQueryClient()
+  const passesQuery = useQuery({
+    queryFn: getPasses,
+    queryKey: ["admin", "passes"],
+  })
+  const passes = passesQuery.data?.passes ?? []
   const [passForm, setPassForm] = useState<PassFormState>(emptyPassForm)
-  const activeCount = passes.filter((pass) => pass.status === "운영 중").length
-  const issuedCount = passes.reduce((sum, pass) => sum + pass.issued, 0)
-  const usedCount = passes.reduce((sum, pass) => sum + pass.used, 0)
+  const createMutation = useMutation({
+    mutationFn: createPass,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["admin", "passes"] }),
+  })
+  const statusMutation = useMutation({
+    mutationFn: ({
+      passId,
+      saleStatus,
+    }: {
+      readonly passId: number
+      readonly saleStatus: PassSaleStatus
+    }) => updatePassStatus(passId, saleStatus),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["admin", "passes"] }),
+  })
+  const activeCount = passes.filter((pass) => pass.sale_status === "on_sale").length
+  const discontinuedCount = passes.filter((pass) => pass.sale_status === "discontinued").length
+  const priceTierCount = passes.reduce((sum, pass) => sum + pass.price_tiers.length, 0)
   const canSubmit = isPassFormSubmittable(passForm)
 
   const updatePassForm = (event: ChangeEvent<HTMLInputElement>) => {
@@ -48,12 +70,9 @@ export function PassManagePage() {
       return
     }
 
-    createPass({
-      benefit: `${passForm.scope.trim()} ${passForm.discountRate.trim()}% 상시 할인`,
-      name: passForm.name.trim(),
-      period: "30 · 60 · 90일",
+    createMutation.mutate(toPassPayload(passForm), {
+      onSuccess: () => setPassForm(emptyPassForm),
     })
-    setPassForm(emptyPassForm)
   }
 
   return (
@@ -67,27 +86,23 @@ export function PassManagePage() {
 
       <section className="mb-7 grid gap-4 md:grid-cols-3">
         <StatCard
-          caption="판매상태 토글 가능"
-          label="운영 패스"
+          caption="판매상태 변경 가능"
+          label="판매중 패스"
           tone="success"
           value={`${activeCount}개`}
         />
+        <StatCard caption="판매 중단 상태" label="중단 패스" value={`${discontinuedCount}개`} />
         <StatCard
-          caption="누적 발급량"
-          label="발급된 패스"
-          value={`${formatNumber(issuedCount)}장`}
-        />
-        <StatCard
-          caption="전체 패스 사용 합계"
-          label="사용 완료"
+          caption="기간별 가격 옵션"
+          label="가격 옵션"
           tone="accent"
-          value={`${formatNumber(usedCount)}건`}
+          value={`${formatNumber(priceTierCount)}개`}
         />
       </section>
 
       <div className="mb-7 grid gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
         <PassProductForm
-          canSubmit={canSubmit}
+          canSubmit={canSubmit && !createMutation.isPending}
           form={passForm}
           onChange={updatePassForm}
           onSubmit={submitPassForm}
@@ -109,38 +124,11 @@ export function PassManagePage() {
         </thead>
         <tbody>
           {passes.map((pass) => (
-            <tr className="border-[var(--border)] border-t" key={pass.id}>
-              <td className="whitespace-nowrap px-5 py-[13px] font-semibold text-[14px] text-[var(--ink)]">
-                {pass.name}
-              </td>
-              <td className="px-5 py-[13px] text-[14px] text-[var(--ink-muted)]">{pass.benefit}</td>
-              <td className="whitespace-nowrap px-5 py-[13px]">
-                <div className="text-[12px] text-[var(--ink-faint)]">{pass.period}</div>
-                <div className="mt-0.5 font-[var(--font-mono)] text-[13px] text-[var(--ink)]">
-                  가격 명세 대기
-                </div>
-              </td>
-              <td className="px-5 py-[13px] font-[var(--font-mono)] text-[13px] text-[var(--ink)]">
-                {formatNumber(pass.issued)}
-              </td>
-              <td className="px-5 py-[13px] font-[var(--font-mono)] text-[13px] text-[var(--ink)]">
-                {formatNumber(pass.used)}
-              </td>
-              <td className="px-5 py-[13px]">
-                <StatusPill tone={passStatusTone[pass.status]}>
-                  {passStatusLabel(pass.status)}
-                </StatusPill>
-              </td>
-              <td className="px-5 py-[13px]">
-                <RowActionButton
-                  disabled={pass.status === "종료"}
-                  onClick={() => closePass(pass.id)}
-                  tone="danger"
-                >
-                  판매 중단
-                </RowActionButton>
-              </td>
-            </tr>
+            <PassRow
+              key={pass.id}
+              onClose={(passId) => statusMutation.mutate({ passId, saleStatus: "discontinued" })}
+              pass={pass}
+            />
           ))}
         </tbody>
       </TableShell>
@@ -148,18 +136,100 @@ export function PassManagePage() {
   )
 }
 
-function isPassFormSubmittable(form: PassFormState): boolean {
+function PassRow({
+  onClose,
+  pass,
+}: {
+  readonly onClose: (passId: number) => void
+  readonly pass: CommercePass
+}) {
   return (
-    form.name.trim().length > 0 &&
-    form.scope.trim().length > 0 &&
-    form.discountRate.trim().length > 0 &&
-    form.price30.trim().length > 0
+    <tr className="border-[var(--border)] border-t">
+      <td className="whitespace-nowrap px-5 py-[13px] font-semibold text-[14px] text-[var(--ink)]">
+        {pass.name}
+      </td>
+      <td className="px-5 py-[13px] text-[14px] text-[var(--ink-muted)]">
+        {describePassScope(pass)} · {pass.discount_rate}% 할인
+      </td>
+      <td className="whitespace-nowrap px-5 py-[13px]">
+        <div className="font-[var(--font-mono)] text-[13px] text-[var(--ink)]">
+          {formatPriceTiers(pass)}
+        </div>
+      </td>
+      <td className="px-5 py-[13px] font-[var(--font-mono)] text-[13px] text-[var(--ink-faint)]">
+        -
+      </td>
+      <td className="px-5 py-[13px] font-[var(--font-mono)] text-[13px] text-[var(--ink-faint)]">
+        -
+      </td>
+      <td className="px-5 py-[13px]">
+        <StatusPill tone={passStatusTone[pass.sale_status]}>
+          {passStatusLabel[pass.sale_status]}
+        </StatusPill>
+      </td>
+      <td className="px-5 py-[13px]">
+        <RowActionButton
+          disabled={pass.sale_status === "discontinued"}
+          onClick={() => onClose(pass.id)}
+          tone="danger"
+        >
+          판매 중단
+        </RowActionButton>
+      </td>
+    </tr>
   )
 }
 
-function passStatusLabel(status: PassStatus): string {
-  if (status === "종료") {
-    return "판매 중단"
+function isPassFormSubmittable(form: PassFormState): boolean {
+  const discountRate = Number(form.discountRate)
+  const price30 = Number(form.price30)
+
+  return (
+    form.name.trim().length > 0 &&
+    form.scope.trim().length > 0 &&
+    Number.isFinite(discountRate) &&
+    discountRate > 0 &&
+    Number.isFinite(price30) &&
+    price30 > 0
+  )
+}
+
+function toPassPayload(form: PassFormState): PassPayload {
+  const scopeCategory = form.scope.trim()
+  const discountRate = Number(form.discountRate)
+
+  return {
+    discount_rate: discountRate,
+    name: form.name.trim(),
+    price_tiers: buildPriceTiers(form),
+    sale_status: "on_sale",
+    scope: "category",
+    scope_category: scopeCategory,
+    scope_store_id: null,
+    target_desc: `유성구 ${scopeCategory} ${discountRate}% 할인`,
   }
-  return "판매중"
+}
+
+function buildPriceTiers(form: PassFormState) {
+  return [
+    { duration_days: 30, price: Number(form.price30) },
+    { duration_days: 60, price: Number(form.price60) },
+    { duration_days: 90, price: Number(form.price90) },
+  ].filter((tier) => Number.isFinite(tier.price) && tier.price > 0)
+}
+
+function describePassScope(pass: CommercePass): string {
+  if (pass.scope === "all") {
+    return "전체"
+  }
+  return pass.scope_category ?? "대상 미지정"
+}
+
+function formatPriceTiers(pass: CommercePass): string {
+  if (pass.price_tiers.length === 0) {
+    return "가격 명세 없음"
+  }
+  return pass.price_tiers
+    .map((tier) => `${tier.duration_days}일 ${formatWon(tier.price)}`)
+    .join(" · ")
 }
