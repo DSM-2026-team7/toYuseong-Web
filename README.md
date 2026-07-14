@@ -39,7 +39,7 @@ pnpm build
 ## Environment
 
 `src/lib/apiClient.ts` reads `VITE_API_BASE_URL`. If the variable is not set, API calls default to
-`/api`.
+`https://toyuseong-be.onrender.com`.
 
 ```bash
 VITE_API_BASE_URL=https://example.com/api pnpm dev

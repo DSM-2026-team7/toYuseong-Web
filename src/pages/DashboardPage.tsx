@@ -108,7 +108,7 @@ function ActivityRow({ activity }: { readonly activity: RecentActivity }) {
         </span>
       </td>
       <td className="whitespace-nowrap px-5 py-[13px] font-semibold text-[14px] text-[var(--ink)]">
-        {activity.store_name}
+        {activity.store_name ?? "-"}
       </td>
       <td className="px-5 py-[13px] text-[14px] text-[var(--ink-muted)]">{activity.content}</td>
       <td className="px-5 py-[13px]">

@@ -1,19 +1,35 @@
 import { HTTPError } from "ky"
 import type {
   ApiErrorResponse,
+  ApplicationActionResponse,
+  ApplicationCreatePayload,
   ApplicationDetail,
   ApplicationFilter,
   ApplicationsResponse,
   ChangePasswordResponse,
   DashboardResponse,
   LoginResponse,
+  PassActionResponse,
+  PassDetail,
   PassesResponse,
   PassPayload,
   PassSaleStatus,
   SettlementDetail,
+  SettlementProcessResponse,
   SettlementsResponse,
 } from "../types/admin"
 import { apiClient } from "./apiClient"
+
+export type ApplicationListParams = {
+  readonly search?: string
+  readonly status?: ApplicationFilter
+}
+
+export type SettlementListParams = {
+  readonly month: number
+  readonly storeId?: number
+  readonly year: number
+}
 
 export async function loginAdmin(username: string, password: string): Promise<LoginResponse> {
   return apiClient
@@ -31,36 +47,73 @@ export async function changeAdminPassword(newPassword: string): Promise<ChangePa
     .json<ChangePasswordResponse>()
 }
 
+export async function logoutAdmin(): Promise<void> {
+  await apiClient.post("admin/auth/logout")
+}
+
 export async function getDashboard(): Promise<DashboardResponse> {
   return apiClient.get("admin/dashboard").json<DashboardResponse>()
 }
 
-export async function getApplications(status: ApplicationFilter): Promise<ApplicationsResponse> {
+export async function getApplications(
+  params: ApplicationFilter | ApplicationListParams = "pending",
+): Promise<ApplicationsResponse> {
+  const searchParams =
+    typeof params === "string"
+      ? { status: params }
+      : {
+          ...(params.status === undefined ? {} : { status: params.status }),
+          ...(params.search === undefined || params.search.trim() === ""
+            ? {}
+            : { search: params.search.trim() }),
+        }
+
   return apiClient
     .get("admin/applications", {
-      searchParams: { status },
+      searchParams,
     })
     .json<ApplicationsResponse>()
+}
+
+export async function createApplication(
+  payload: ApplicationCreatePayload,
+): Promise<ApplicationActionResponse> {
+  return apiClient.post("admin/applications", { json: payload }).json<ApplicationActionResponse>()
 }
 
 export async function getApplicationDetail(applicationId: number): Promise<ApplicationDetail> {
   return apiClient.get(`admin/applications/${applicationId}`).json<ApplicationDetail>()
 }
 
-export async function approveApplication(applicationId: number): Promise<void> {
-  await apiClient.post(`admin/applications/${applicationId}/approve`)
+export async function approveApplication(
+  applicationId: number,
+): Promise<ApplicationActionResponse> {
+  return apiClient
+    .post(`admin/applications/${applicationId}/approve`)
+    .json<ApplicationActionResponse>()
 }
 
-export async function rejectApplication(applicationId: number, reason: string): Promise<void> {
-  await apiClient.post(`admin/applications/${applicationId}/reject`, {
-    json: { reason },
-  })
+export async function rejectApplication(
+  applicationId: number,
+  reason: string,
+): Promise<ApplicationActionResponse> {
+  return apiClient
+    .post(`admin/applications/${applicationId}/reject`, {
+      json: { reason },
+    })
+    .json<ApplicationActionResponse>()
 }
 
-export async function getSettlements(year: number, month: number): Promise<SettlementsResponse> {
+export async function getSettlements(params: SettlementListParams): Promise<SettlementsResponse> {
+  const searchParams = {
+    month: params.month,
+    ...(params.storeId === undefined ? {} : { store_id: params.storeId }),
+    year: params.year,
+  }
+
   return apiClient
     .get("admin/settlements", {
-      searchParams: { month, year },
+      searchParams,
     })
     .json<SettlementsResponse>()
 }
@@ -81,24 +134,42 @@ export async function processSettlement(
   storeId: number,
   year: number,
   month: number,
-): Promise<void> {
-  await apiClient.post(`admin/settlements/${storeId}/process`, {
-    searchParams: { month, year },
-  })
+): Promise<SettlementProcessResponse> {
+  return apiClient
+    .post(`admin/settlements/${storeId}/process`, {
+      searchParams: { month, year },
+    })
+    .json<SettlementProcessResponse>()
 }
 
 export async function getPasses(): Promise<PassesResponse> {
   return apiClient.get("admin/passes").json<PassesResponse>()
 }
 
-export async function createPass(payload: PassPayload): Promise<void> {
-  await apiClient.post("admin/passes", { json: payload })
+export async function getPassDetail(passId: number): Promise<PassDetail> {
+  return apiClient.get(`admin/passes/${passId}`).json<PassDetail>()
 }
 
-export async function updatePassStatus(passId: number, saleStatus: PassSaleStatus): Promise<void> {
-  await apiClient.patch(`admin/passes/${passId}/status`, {
-    json: { sale_status: saleStatus },
-  })
+export async function createPass(payload: PassPayload): Promise<PassActionResponse> {
+  return apiClient.post("admin/passes", { json: payload }).json<PassActionResponse>()
+}
+
+export async function updatePass(
+  passId: number,
+  payload: PassPayload,
+): Promise<PassActionResponse> {
+  return apiClient.put(`admin/passes/${passId}`, { json: payload }).json<PassActionResponse>()
+}
+
+export async function updatePassStatus(
+  passId: number,
+  saleStatus: PassSaleStatus,
+): Promise<PassActionResponse> {
+  return apiClient
+    .patch(`admin/passes/${passId}/status`, {
+      json: { sale_status: saleStatus },
+    })
+    .json<PassActionResponse>()
 }
 
 export async function getApiErrorMessage(error: unknown): Promise<string> {

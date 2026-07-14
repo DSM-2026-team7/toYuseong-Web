@@ -1,16 +1,17 @@
 import type { ReactNode } from "react"
 import { NavLink } from "react-router-dom"
 import { useSessionStore } from "../stores/sessionStore"
+import { BrandMarkIcon } from "./AuthIcons"
 
 type AppShellProps = {
   readonly children: ReactNode
 }
 
 const navigationItems = [
-  { icon: "dashboard", label: "대시보드", badge: null, path: "/" },
-  { icon: "receipt", label: "정산", badge: "3", path: "/settlements" },
-  { icon: "store", label: "가맹점", badge: "5", path: "/merchants" },
-  { icon: "pass", label: "패스 관리", badge: null, path: "/passes" },
+  { icon: "dashboard", label: "대시보드", path: "/" },
+  { icon: "receipt", label: "정산", path: "/settlements" },
+  { icon: "store", label: "가맹점", path: "/merchants" },
+  { icon: "pass", label: "패스 관리", path: "/passes" },
 ] as const
 
 export function AppShell({ children }: AppShellProps) {
@@ -23,7 +24,7 @@ export function AppShell({ children }: AppShellProps) {
         <aside className="hidden w-[248px] flex-none flex-col border-[var(--border)] border-r bg-[var(--surface)] lg:flex">
           <div className="flex items-center gap-3 border-[var(--border)] border-b px-5 pt-[22px] pb-[18px]">
             <div className="flex size-[34px] flex-none items-center justify-center rounded-[9px] bg-[var(--primary)] font-bold text-[var(--primary-fg)]">
-              <TicketIcon />
+              <BrandMarkIcon className="size-[19px]" />
             </div>
             <div className="min-w-0">
               <div className="font-semibold font-[var(--font-cond)] text-[10px] text-[var(--ink-faint)] uppercase tracking-[.08em]">
@@ -49,11 +50,6 @@ export function AppShell({ children }: AppShellProps) {
               >
                 <NavigationIcon name={item.icon} />
                 <span className="font-medium text-[15px]">{item.label}</span>
-                {item.badge === null ? null : (
-                  <span className="ml-auto rounded-full bg-[var(--coupon-time-bg)] px-[7px] py-0.5 font-[var(--font-mono)] font-semibold text-[11px] text-[var(--warning)]">
-                    {item.badge}
-                  </span>
-                )}
               </NavLink>
             ))}
           </nav>
@@ -175,26 +171,6 @@ function NavigationIcon({ name }: { readonly name: NavigationIconName }) {
     >
       <rect height="14" rx="2" width="20" x="2" y="5" />
       <line x1="2" x2="22" y1="10" y2="10" />
-    </svg>
-  )
-}
-
-function TicketIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="size-[19px]"
-      fill="none"
-      stroke="currentColor"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth="2"
-      viewBox="0 0 24 24"
-    >
-      <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
-      <path d="M13 5v2" />
-      <path d="M13 11v2" />
-      <path d="M13 17v2" />
     </svg>
   )
 }

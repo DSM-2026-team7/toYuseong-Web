@@ -33,7 +33,7 @@ export type RecentActivity = {
   readonly timestamp: string
   readonly type: string
   readonly type_label: string
-  readonly store_name: string
+  readonly store_name: string | null
   readonly content: string
   readonly status: string
   readonly note: string | null
@@ -50,6 +50,22 @@ export type ApplicationListItem = {
   readonly applicant_name: string
   readonly applied_at: string
   readonly status: ApplicationStatus
+}
+
+export type ApplicationCreatePayload = {
+  readonly name: string
+  readonly category: string
+  readonly region: string
+  readonly business_number: string
+  readonly business_hours: string
+  readonly phone: string
+  readonly applicant_name: string
+}
+
+export type ApplicationActionResponse = {
+  readonly id: number
+  readonly status: ApplicationStatus
+  readonly message: string
 }
 
 export type ApplicationsResponse = {
@@ -109,6 +125,14 @@ export type SettlementTransaction = {
   readonly note: string | null
 }
 
+export type SettlementProcessResponse = {
+  readonly store_id: number
+  readonly store_name: string
+  readonly amount: number
+  readonly status: SettlementStatus
+  readonly message: string
+}
+
 export type PassScope = "all" | "category" | "store"
 export type PassSaleStatus = "on_sale" | "discontinued"
 
@@ -129,6 +153,16 @@ export type PassPriceTier = {
 
 export type PassesResponse = {
   readonly passes: readonly CommercePass[]
+}
+
+export type PassDetail = CommercePass & {
+  readonly scope_store_id: number | null
+  readonly target_desc: string
+}
+
+export type PassActionResponse = {
+  readonly id: number
+  readonly message: string
 }
 
 export type PassPayload = {

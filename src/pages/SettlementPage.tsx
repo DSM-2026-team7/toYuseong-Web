@@ -33,7 +33,7 @@ export function SettlementPage() {
   const month = today.getMonth() + 1
   const [selectedStoreId, setSelectedStoreId] = useState<number | null>(null)
   const settlementsQuery = useQuery({
-    queryFn: () => getSettlements(year, month),
+    queryFn: () => getSettlements({ month, year }),
     queryKey: ["admin", "settlements", year, month],
   })
   const stores = settlementsQuery.data?.stores ?? []

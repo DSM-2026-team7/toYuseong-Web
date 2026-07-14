@@ -1,5 +1,5 @@
 import type { ReactNode } from "react"
-import { AlertIcon, CheckIcon, InfoIcon, LockIcon, TicketIcon, XIcon } from "./AuthIcons"
+import { AlertIcon, BrandMarkIcon, CheckIcon, InfoIcon, LockIcon, XIcon } from "./AuthIcons"
 
 type AuthFrameProps = {
   readonly children: ReactNode
@@ -72,7 +72,7 @@ export function AuthBrandHeader({
             : "bg-[var(--surface-sunken)] text-[var(--primary)]"
         }`}
       >
-        {icon === "ticket" ? <TicketIcon /> : <LockIcon />}
+        {icon === "ticket" ? <BrandMarkIcon /> : <LockIcon />}
       </div>
       <h1 className="m-0 font-bold text-[19px] text-[var(--ink)] leading-[var(--leading-heading)] tracking-[var(--tracking-heading)]">
         {title}
