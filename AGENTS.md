@@ -1,52 +1,154 @@
-# toYuseong-Web — Agent Handoff
+# 프로젝트 지침 (해커톤용 — 유지보수/코드 품질 신경 안 씀, 동작 + 디자인 일치가 최우선)
 
-## What this project is
+## 0. 이 문서의 두 파트
+- **1~3번 (디자인 고정 원칙 / 작업 순서 / 기능 명세)**: 사람이 확정한 내용. 절대 재해석하거나 임의로 바꾸지 말 것.
+- **4번 (API 현황)**: 기존 코드 스캔해서 채울 것. 아래 [TODO: Codex가 채움] 부분을 실제 코드 기준으로 작성.
 
-`toYuseong-Web` is the **admin web app for 유성구청 (Yuseong-gu district office) staff**, part of the
-`toYuseong` hackathon project by team `DSM-2026-team7`. It manages the local commerce coupon system
-that the sibling mobile app serves to merchants.
+---
 
-- Sibling repo: `../toYuseong-FE` — React Native/Expo app used by **사장님 (merchants)**.
-  Merchant-facing features live there, not here.
-- This repo is **government-staff-facing only** (admin dashboard: managing merchants/coupons/etc.
-  — exact feature set TBD, confirm with user before building screens).
-- GitHub: https://github.com/DSM-2026-team7/toYuseong-Web.git (was empty when cloned).
-- Context: this is a **hackathon** — keep the stack and scope lean, don't over-engineer.
+## 1. 디자인 고정 원칙 (제일 중요, 최우선 규칙)
 
-## Decisions already made (with the user)
+- `로컬 상권 쿠폰 디자인 시스템 (2)` 폴더에 있는 클로드 디자인 산출물이 **비주얼의 유일한 정답(source of truth)**임.
+- 마크업 구조, 스타일(색상/타이포/스페이싱), 애니메이션/모션은 **그대로 퍼블리싱**한다. "더 낫다고 판단"해서 임의로 바꾸거나 재해석하지 않는다.
+- 디자인 산출물에 없는 상태(로딩/에러/빈 상태 등)나 분기가 필요하면, 기존 컴포넌트의 톤·스타일 언어를 그대로 따라서 확장한다 (새로운 스타일 언어를 만들지 않는다).
+- ⚠️ 기능 명세서 원문에 "라이트 모드 온리", "귀엽고 캐주얼함", "dev-handoff-pack.md 참고" 같은 문구가 남아있는 경우 **전부 옛날 버전 흔적이며 무효**. 최종 디자인은 다크모드 지원 + 시빅 뉴트럴/퍼시먼 시그널 컬러 체계로 완전히 재설계됨. 디자인 관련해서는 명세서 텍스트보다 `로컬 상권 쿠폰 디자인 시스템 (2)` 폴더가 항상 우선한다.
 
-- Purpose confirmed as above (admin web, separate from the merchant mobile app).
-- Stack: **Vite + React + TypeScript + Tailwind CSS**, chosen for hackathon speed as a plain SPA
-  (no SSR/Next.js needed).
-- Should stay loosely consistent with `toYuseong-FE`'s conventions where sensible: pnpm as package
-  manager, TanStack Query for server state, Zustand for client state, Biome for lint/format.
-  Not a hard requirement — just avoid needless divergence between the two codebases.
-- `toYuseong-FE/DESIGN.md` has the visual design system (colors, type scale, spacing) for the
-  mobile app. Worth checking before building admin UI, in case the user wants visual consistency —
-  but confirm, since an internal admin tool may reasonably look different.
+### 디자인 폴더 매핑 (읽는 순서)
+`로컬 상권 쿠폰 디자인 시스템 (2)` 폴더 구성:
+- `readme.md` — **가장 먼저 읽을 것**. 폴더 전체 인덱스/개요일 가능성 높음
+- `tokens/` — 색상·타이포·스페이싱 등 디자인 토큰 원본. 웹 트랙은 그대로 import, 앱(RN) 트랙은 여기서 값만 추출해서 재적용
+- `components/` — 컴포넌트 단위 코드/스펙. 웹 트랙은 마크업까지 최대한 그대로 재사용, 앱 트랙은 시각적 스펙만 참고해 RN으로 재구현
+- `guidelines/` — 사용 규칙, 상태(state) 정의, 모션 스펙 등 텍스트 문서로 추정 — 화면별 상태·인터랙션 구현 시 반드시 대조
+- `screenshots/` — 완성 화면 레퍼런스 이미지. **최종 검증 기준**으로 사용 (구현 후 이 이미지와 비교해서 일치 여부 확인)
+- `styles.css` — 전역 스타일/CSS 변수. 웹 트랙에서 직접 활용
+- `uploads/` — 디자인 작업 중 참고용으로 업로드했던 원본 자산일 가능성 있음, 최종 디자인이 아닐 수 있으니 `screenshots/`·`components/`와 내용이 다르면 후자를 우선한다
+- 폴더 최상위엔 화면별/역할별(소비자·사장님·구청) 구분이 안 보이므로, `components/`와 `screenshots/` 하위를 직접 탐색해서 화면 단위 매핑을 먼저 파악한 뒤 작업 시작할 것
+- 디자인 시스템 핵심 값 (참고용, `로컬 상권 쿠폰 디자인 시스템 (2)` 파일이 우선):
+  - Primary/Signal 컬러: 퍼시먼(오렌지-코랄) `#F2622E` (라이트), `#FF7A4D`류 (다크)
+  - 뉴트럴: 라이트 웜 near-white surface `#F5F3EE` / 다크 쿨 차콜 `#15171C`
+  - Error: `#D92D20` (라이트) / `#FF5D57` (다크)
+  - Info(링크/정보 전용, 지도 마커 금지): `#2F6FE0`
+  - 타이포: Pretendard
+  - 지도: 네이버 지도 실제 인터랙티브 연동 (라이트/다크 테마 연동)
+  - 모션: 화면 전환 안무(page transition/shared element)까지 포함해서 적극 사용
 
-## Current state (as of handoff)
+---
 
-- Repo cloned locally, was empty on GitHub — no prior commits.
-- Ran `pnpm create vite@latest . --template react-ts` — scaffold exists (`package.json`,
-  `index.html`, `src/`, `vite.config.ts`, default `.oxlintrc.json`).
-- **`pnpm install` has NOT been run yet** — `node_modules` doesn't exist.
-- No Tailwind, router, TanStack Query, Zustand, or Biome added yet.
-- Nothing committed to git yet.
+## 2. 작업 순서 (화면 단위로 끊어서 순차 진행, 한 번에 다 시키지 말 것)
 
-## Next steps
+1. 디자인 토큰 + 공통 컴포넌트 이식 (Ticket 프리미티브, 버튼, 하단 네비 등)
+2. 소비자 화면: 홈 → 쿠폰함 → QR → 패스 → 마이
+3. 사장님 화면: 홈(대시보드) → 쿠폰 → QR → 메뉴 → 마이
+4. 유성구청 관리자 웹: 로그인/비번재설정 → 매장 승인 → 정산 → 패스 관리 → 홈 대시보드
+5. 로그인/회원가입 (구글 OAuth, 역할 선택·전환)
 
-1. `pnpm install` to pull the Vite scaffold deps.
-2. Add Tailwind CSS (Vite has no NativeWind-style version constraint here, so Tailwind 4 is fine
-   unless there's a reason to match FE's Tailwind 3.4).
-3. Add core libs: `react-router-dom`, `@tanstack/react-query`, `zustand`, and a small API client
-   (`ky` or `axios` — pick one, don't add both).
-4. Decide on lint/format: Vite scaffolded `oxlint` by default — either keep it or swap to Biome to
-   match `toYuseong-FE`'s tooling. Don't run both.
-5. Create `src/` structure mirroring FE for familiarity: `pages/`, `components/`, `hooks/`, `lib/`,
-   `stores/`, `queries/`, `types/`.
-6. Write a README documenting stack, scripts, and structure (see `toYuseong-FE/README.md` for the
-   sibling project's format/tone).
-7. Verify `pnpm dev` boots cleanly before building features.
-8. First commit — nothing has been committed yet, confirm with user before pushing to the
-   `DSM-2026-team7/toYuseong-Web` remote.
+각 화면 작업 완료 후 다음 화면으로 넘어갈 것. 공통 컴포넌트(1번)가 틀어지면 이후 전부 틀어지므로 여기서 디자인 일치 여부를 반드시 먼저 맞출 것.
+
+---
+
+## 3. 기능 명세서
+
+### 3.1 공통
+- 로그인: 구글 OAuth로 회원가입+로그인 통합. 최초 활동지역은 위치권한 허용받아 결정(닉네임/프로필사진 수집 안 함).
+- 역할전환(소비자↔사장님)은 마이 스크린에서 가능. 사장님 전환 시 매장인증 안 돼있으면 인증부터 진행.
+- 라이트/다크 모드 설정 토글 (소비자·사장님 마이 스크린 둘 다)
+
+### 3.2 소비자 — 하단 네비 5개: 홈 / 쿠폰함 / QR / 패스 / 마이
+
+**홈**
+- 지도: GPS 내 위치 중심으로 네이버 지도에 주변 매장 표시 (실제 인터랙티브)
+- 상단 탭: "지역"(내가 위치한 동 기준 GPS로 받는 쿠폰) / "전체"(유성구 전체 쿠폰)
+- 검색바 아래 매장 리스트 노출, 매장 클릭 → 매장상세(사진/정보/제공 혜택-쿠폰들, 스탬프 진행상황 있으면 노출 예: 3/5)
+- 쿠폰 카드에 "받기" 버튼 → 누르면 "보유중"으로 색 변경, 이미 보유중이면 중복 수령 불가
+- GPS 권한 거부 시: "권한 거부로 인해 확인할 수 없어요" 안내(아이콘/일러스트)
+
+**쿠폰함**
+- 완전분리 탭 아님 — 한 리스트 안에서 스탬프 섹션 → 쿠폰 섹션 순서로 구분 표시
+- 상단 탭: 보유쿠폰 / 사용기록(쿠폰 사용기록 + 패스 사용기록 통합)
+- 만료 쿠폰은 회색 처리 후 사용자가 직접 삭제 가능 (삭제해도 사용기록은 별도로 계속 남음)
+- 쿠폰 상세: 할인율/금액, 최소결제금액(없으면 "제한없음"), 최대할인금액(없으면 제한없음), 유효기간(없으면 발행시점부터 무제한, 있으면 발행시점부터 카운트), 발행매장명/위치/전화번호, 사용방법안내
+
+**QR**
+- 카메라로 사장님이 띄운 QR 스캔
+- 스탬프 QR: 오프라인 카드결제 시 사용(쿠폰/패스 미적용), 사장님이 정한 기준금액 이상이면 자동 스탬프 1개 적립. 하루 총 1개 제한(스탬프QR+결제QR 자동적립 합산, 자정 리셋)
+- 결제 QR: 금액 표시 + 상단 패스탭/쿠폰탭에서 혜택 적용 후 결제. 쿠폰은 1회용·동시 1개만, 패스는 동시적용 가능, 패스+쿠폰 동시적용 가능. 결제금액이 쿠폰 최소결제금액 미달이면 해당 쿠폰 비활성화. 결제는 토스페이먼츠 유사 결제창으로 이동 → 완료 시 "결제가 완료되었습니다" + 원래 화면 복귀 버튼. 결제QR도 스탬프 운영 매장+기준충족이면 자동 스탬프 적립됨
+- QR 스캔 실패/잘못된 QR 에러 화면 필요
+
+**패스**
+- 상단 탭: 내 패스 / 패스구매
+- 패스 카드 표시정보: 패스명, 남은기간, 누적할인 남은금액
+- 패스 사용 범위: 패스가 커버하는 카테고리(예: 카페, 음식점 등) 전체 매장에서 사용 가능 (쿠폰은 발급 매장 한정과 대비됨)
+- 구매탭: 보유 패스는 중복구매 불가. 미보유 패스 클릭 → 구매상세(패스+혜택+사용법+구매버튼) → 구매버튼 → 결제창
+- 패스 사용기록은 쿠폰함 사용기록 탭에 통합
+
+**마이**
+- 프로필(이름) / 로그아웃 / 역할전환 / 다크모드 토글만. 사용기록류 없음.
+
+### 3.3 사장님 — 하단 네비 5개: 홈 / 쿠폰 / QR / 메뉴 / 마이
+
+**홈(대시보드)**
+- 정산 예정 금액(패스 보전분, 이번 달 정산액 요약) + 쿠폰 사용/잔여 현황 우선 노출
+- 쿠폰 생성 + 스탬프 설정 화면 진입 위젯/버튼 배치
+
+**쿠폰**
+- 발급한 쿠폰 목록 열람 + 발급 중단 가능(중단해도 이미 받은 사용자는 계속 사용 가능)
+- 생성 폼 필드: 쿠폰명 / 유형(정률할인·정액할인) / 할인율또는금액 / 최소결제금액(선택) / 최대할인금액(선택) / 발급수량 / 유효기간(선택, 기준점=쿠폰 발행 시점)
+- 스탬프 설정 항목: 목표 도장개수 / 기준금액 / 완성보상쿠폰 / 스탬프 완성 반복가능 횟수(완성 시 쿠폰 전환). 매장당 스탬프는 1개만 운영
+- 스탬프 미운영 매장은 QR화면 스탬프탭 비활성화, 클릭 시 토스트 "매장에서 스탬프 설정을 완료해주세요"
+
+**QR**
+- 상단 탭: 스탬프 / 결제
+- 둘 다 금액 직접입력 또는 등록된 메뉴 선택으로 금액 산정 가능
+- 스탬프탭: QR생성 누르면 기준금액 충족 시 QR 노출, 미충족 시 토스트 경고
+- 결제탭: 입력 완료 후 QR생성 누르면 바로 QR 노출
+- QR 유효시간 5분
+- 손님이 스캔 후 결제 완료하면 사장님 화면에도 "결제 완료!" 화면(+원래 화면 복귀 버튼) 노출
+
+**메뉴**
+- 메뉴(이름+가격) 추가/삭제/수정. 금액 입력 시 QR 화면에서 선택용으로 사용됨
+
+**마이**
+- 매장정보(매장명/위치 등) 수정 가능하나 수정 시 재인증 필요
+- 다크모드 토글
+
+**매장 등록** (별도 플로우)
+- 필드: 매장명, 매장위치(주소), 사업자등록번호, 지역(자동 동 분류용), 연락처. 서류 첨부 없이 번호 입력만(데모용)
+- 등록 후 데모상 "심사중" 상태 → 유성구청 관리자 웹에서 승인 처리
+
+### 3.4 유성구청 관리자 웹 (데스크톱, 좌측 사이드바 + 테이블 밀도)
+
+**사이드바 네비 4개 확정: 홈 / 매장 / 패스 / 정산**
+
+- 로그인: 회원가입 없음, 미리 생성된 공용 계정 1개로 로그인, 최초 로그인 시 비밀번호 재설정 페이지로 강제 이동
+- **홈 대시보드**: 심사 대기 중인 매장 수, 이번 달 정산 예정 총액
+- **매장 승인**: 사장님이 등록한 매장정보 노출, 승인/반려 결정(반려 시 사유 필수 입력), 대기/승인/반려 상태별 필터. 반려된 매장은 사장님이 정보 수정 후 재신청 가능
+- **정산**: 월 단위 + 수동 승인(직원이 확인 후 지급 처리). 상단에 정산 대상 월 선택 + 총액 요약, 하단에 매장별 상세 리스트(테이블: 매장명/패스사용건수/할인차액합계/정산상태). 지급 처리는 매장별 또는 전체 일괄 가능, 처리 완료 시 사장님 쪽에서도 "정산 받았음" 표시로 전환. **지급완료 처리된 내역은 잠김(수정 불가) — 월별로 마감되는 구조**. 쿠폰은 매장 부담이라 정산 대상 아님(패스 할인 차액 보전만 대상)
+- **패스 관리**: 패스 목록 조회/수정/삭제, 신규 생성 가능. 패스 정보 = 패스명/기간/가격/최대누적할인금액. 수정·삭제해도 이전 구매자는 구매 당시 기준 그대로 적용
+
+---
+
+## 4. API 현황 [TODO: Codex가 기존 코드 스캔해서 채울 것]
+
+원칙: 원칙/순서/명세(1~3번)는 절대 수정하지 말고, 아래 표만 실제 코드 기준으로 작성할 것.
+
+| 엔드포인트 | 메서드 | 상태(기존유지/수정필요/신규) | 비고 |
+|---|---|---|---|
+| `/admin/auth/login` | POST | 기존유지 | `web/routers/auth.py`. JWT 발급, 응답 `token/admin_id/name/must_change_password`. 프론트 로그인 화면 연동 |
+| `/admin/auth/change-password` | POST | 기존유지 | `web/routers/auth.py`. `Authorization: Bearer <token>` 필요, `must_change_password=true` 토큰도 호출 가능. 새 토큰 발급 |
+| `/admin/auth/logout` | POST | 기존유지 | `web/routers/auth.py`. 현재 토큰 블랙리스트 처리. 프론트 API 클라이언트 준비 완료 |
+| `/admin/dashboard` | GET | 기존유지 | `web/routers/dashboard.py`. 홈 위젯의 심사 대기 수/이번 달 패스 보전 예상액 및 최근 활동 연동 |
+| `/admin/applications` | GET | 기존유지 | `web/routers/applications.py`. 매장 심사 목록. `status`, `search` 쿼리. list item은 주소 없이 `application_type` 포함 |
+| `/admin/applications` | POST | 기존유지 | `web/routers/applications.py`. 데모용 매장 신청 생성 API. 구청 관리자 화면의 직접 조작 기능은 아님 |
+| `/admin/applications/:applicationId` | GET | 기존유지 | `web/routers/applications.py`. 매장 상세. 주소/사업자등록번호/연락처/반려사유/재신청용 `store_id` 포함 |
+| `/admin/applications/:applicationId/approve` | POST | 기존유지 | `web/routers/applications.py`. 매장 승인 및 사장님 매장 `verification_status=approved` 연동 |
+| `/admin/applications/:applicationId/reject` | POST | 기존유지 | `web/routers/applications.py`. `reason` 필수. 반려 사유 저장, 재신청 가능 흐름과 연동 |
+| `/admin/settlements` | GET | 기존유지 | `web/routers/settlements.py`. 월별 정산 목록. `year`, `month`, 선택 `store_id` 쿼리 |
+| `/admin/settlements/:storeId` | GET | 기존유지 | `web/routers/settlements.py`. 매장별 패스 사용 정산 상세. 완료 건은 `processed_at` 기준 잠금 내역 조회 |
+| `/admin/settlements/:storeId/process` | POST | 기존유지 | `web/routers/settlements.py`. 매장별 지급 처리. 완료 후 `status=completed`, `processed_at` 반환 |
+| `/admin/settlements/process-all` | POST | 기존유지 | `web/routers/settlements.py`. 전체 일괄 지급 처리. 프론트 전체 지급 버튼 연동 |
+| `/admin/passes` | GET | 기존유지 | `web/routers/passes.py`. 패스 목록 조회. 실제 응답은 `duration_days/price`, `sale_status=on_sale/stopped` 사용 |
+| `/admin/passes/:passId` | GET | 기존유지 | `web/routers/passes.py`. 패스 상세 조회 |
+| `/admin/passes` | POST | 기존유지 | `web/routers/passes.py`. 패스 생성. `price_tiers`, 선택 `max_discount_amount`, `sale_status=on_sale/stopped` |
+| `/admin/passes/:passId` | PUT | 기존유지 | `web/routers/passes.py`. 패스 수정. 기존 구매자는 백엔드 스냅샷 정책으로 구매 당시 기준 유지 |
+| `/admin/passes/:passId/status` | PATCH | 기존유지 | `web/routers/passes.py`. 판매 상태 변경. 중단 값은 mock의 `discontinued`가 아니라 실제 `stopped` |
+| `/admin/passes/:passId` | DELETE | 기존유지 | `web/routers/passes.py`. 소프트 삭제(`sale_status=deleted`). 기존 구매자는 구매 당시 기준 유지 |

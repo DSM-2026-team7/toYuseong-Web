@@ -1,0 +1,43 @@
+/* ─────────────────────────────────────────────────────────────
+   COLOR TOKENS — 유성으로
+   대원칙: 쿨 중립 베이스 + 웜은 포인트로만.
+   화면 면적의 대부분은 쿨 뉴트럴. warm(테라코타)은 주요 버튼,
+   앰버는 시간제한 신호에만.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  color-scheme: light;
+
+  /* Neutral (cool) — 시스템의 90% */
+  --bg: #F2F4F3;              /* 앱 배경 (쿨 페이퍼, 크림 아님) */
+  --surface: #FBFCFB;         /* 카드 / 시트 */
+  --surface-sunken: #E9ECEA;  /* 눌린 영역, 인풋 배경 */
+  --border: #D8DDDA;          /* 헤어라인, 점선 구분선 */
+  --ink: #23292B;             /* 본문 텍스트 (쿨 근-블랙) */
+  --ink-muted: #5F6764;       /* 보조 텍스트 */
+  --ink-faint: #9AA19E;       /* 3차 텍스트, placeholder */
+
+  /* Primary — 딥 파인 그린 (주요 액션 전용: 적립/받기/결제/구매/발급) */
+  --primary: #2C5F54;
+  --primary-hover: #234A41;   /* hover / press */
+  --primary-fg: #FBFCFB;      /* 프라이머리 위 텍스트 */
+
+  /* Accent — 테라코타 (소면적 강조 전용: 결제 유형 신호, 알림 뱃지 등) */
+  --accent: #C0533C;
+  --accent-tint: #F3E2DD;
+
+  /* Coupon types — 대부분 쿨, 앰버(time)만 의미 있는 웜 */
+  --coupon-stamp: #3F8579;    --coupon-stamp-bg: #E3EEEB;   /* 스탬프 · 틸그린 */
+  --coupon-percent: #8A5570;  --coupon-percent-bg: #EFE7EC; /* 정률% · 플럼 */
+  --coupon-fixed: #4E749C;    --coupon-fixed-bg: #E6EDF3;   /* 정액원 · 더스티블루 */
+  --coupon-time: #B67E2A;     --coupon-time-bg: #F2E9D6;    /* 시간제한 · 앰버(급함) */
+  --coupon-pass: #33434A;     --coupon-pass-bg: #E5E9EB;    /* 패스 · 그래파이트(프리미엄) */
+
+  /* Semantic */
+  --success: #3F8579;         /* 적립 / 사용 완료 (스탬프 틸 재사용) */
+  --warning: #B67E2A;         /* 만료 임박 (= time 앰버) */
+  --error: #B3261E;           /* 인라인 유효성 에러 전용 (소면적 한정) */
+  --error-bg: #F7E4E2;        /* error tint */
+  --used: #98A09C;            /* '사용완료' 잉크 도장 + used 카드 텍스트 */
+  --expired-bg: #ECEEED;      /* 만료 카드 전체 회색화 */
+  --expired-fg: #B4BAB7;      /* 만료 카드 텍스트 */
+}

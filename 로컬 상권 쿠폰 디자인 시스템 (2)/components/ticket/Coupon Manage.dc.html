@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="../../styles.css">
+<style>*{box-sizing:border-box;} html,body{margin:0;} a{color:var(--primary);} a:hover{color:var(--primary-hover);}</style>
+</helmet>
+<div style="min-height:100vh;background:var(--surface-sunken);padding:48px;font-family:var(--font-sans);display:flex;gap:40px;align-items:flex-start;">
+  <sc-for list="{{ frames }}" as="fr" hint-placeholder-count="7">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:16px;flex:none;">
+      <div style="text-align:center;">
+        <div style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:0.08em;font-size:12px;font-weight:600;color:var(--ink);">{{ fr.title }}</div>
+        <div style="font-size:12px;color:var(--ink-muted);margin-top:3px;">{{ fr.note }}</div>
+      </div>
+
+      <div style="width:384px;height:844px;background:var(--bg);border-radius:40px;border:1px solid var(--border);box-shadow:0 22px 48px rgba(35,41,43,.13);overflow:hidden;display:flex;flex-direction:column;position:relative;" data-screen-label="{{ fr.title }}">
+
+        <div style="flex:none;height:44px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;background:var(--bg);">
+          <span style="font-family:var(--font-mono);font-size:14px;font-weight:500;color:var(--ink);">9:41</span>
+          <div style="display:flex;align-items:center;gap:6px;color:var(--ink);">
+            <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"></rect><rect x="5" y="5" width="3" height="7" rx="1"></rect><rect x="10" y="2.5" width="3" height="9.5" rx="1"></rect><rect x="15" y="0" width="3" height="12" rx="1"></rect></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01"></path><path d="M2 8.82a15 15 0 0 1 20 0"></path><path d="M5 12.86a10 10 0 0 1 14 0"></path><path d="M8.5 16.43a5 5 0 0 1 7 0"></path></svg>
+            <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="1" y="1" width="18" height="10" rx="2.5" stroke="currentColor" stroke-width="1.2"></rect><rect x="3" y="3" width="12" height="6" rx="1" fill="currentColor"></rect><rect x="20.5" y="4" width="2" height="4" rx="1" fill="currentColor"></rect></svg>
+          </div>
+        </div>
+
+        <!-- header: store + approval badge -->
+        <div style="flex:none;padding:6px 20px 12px;display:flex;align-items:center;gap:10px;background:var(--bg);border-bottom:1px solid var(--border);">
+          <div style="width:36px;height:36px;border-radius:10px;background:var(--surface-sunken);display:flex;align-items:center;justify-content:center;color:var(--ink-muted);flex:none;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"></path><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><path d="M2 7h20"></path></svg></div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:16px;font-weight:700;color:var(--ink);">동네커피 유성점</div>
+            <div style="font-size:11px;color:var(--ink-faint);">사장님 · 유성구 온천2동</div>
+          </div>
+          <span style="font-size:12px;font-weight:600;color:var(--success);background:var(--coupon-stamp-bg);border-radius:9999px;padding:4px 11px;flex:none;">승인됨</span>
+        </div>
+
+        <!-- body: issued coupon list -->
+        <div style="flex:1;min-height:0;overflow:auto;background:var(--bg);">
+          <div style="padding:20px;display:flex;flex-direction:column;gap:12px;">
+            <div style="font-size:14px;font-weight:700;color:var(--ink);">발급 중인 쿠폰</div>
+            <div style="display:flex;gap:8px;align-items:flex-start;background:var(--surface-sunken);border-radius:10px;padding:11px 12px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+              <div style="font-size:12px;line-height:18px;color:var(--ink-muted);">받은 사람이 <strong style="font-weight:600;color:var(--ink);">없으면 삭제</strong>, <strong style="font-weight:600;color:var(--ink);">있으면 발급 중단</strong>만 할 수 있어요. 발급 중단·삭제는 되돌릴 수 없어 다시 생성해야 해요.</div>
+            </div>
+            <sc-for list="{{ fr.coupons }}" as="c" hint-placeholder-count="3">
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div style="{{ c.tWrap }}">
+                  <dc-import name="Ticket" variant="{{ c.variant }}" state="normal" store-name="{{ c.store }}" subtitle="{{ c.sub }}" value-main="{{ c.main }}" value-unit="{{ c.unit }}" value-meta="{{ c.meta }}" stamp-current="{{ c.sc }}" stamp-total="{{ c.st }}" hint-size="100%,134px"></dc-import>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px;min-height:28px;">
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;">
+                    <sc-if value="{{ c.stopped }}" hint-placeholder-val="{{ false }}">
+                      <span style="display:inline-flex;align-items:center;gap:4px;background:var(--surface-sunken);color:var(--ink-muted);font-size:11px;font-weight:600;border-radius:9999px;padding:3px 9px;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="10" x2="10" y1="9" y2="15"></line><line x1="14" x2="14" y1="9" y2="15"></line></svg>발급 중단됨</span>
+                      <span style="font-size:12px;color:var(--ink-faint);">신규 노출 제외</span>
+                    </sc-if>
+                    <sc-if value="{{ c.active }}" hint-placeholder-val="{{ true }}">
+                      <span style="font-size:12px;color:var(--ink-muted);">잔여 <span style="font-family:var(--font-mono);">{{ c.remain }}</span> · 보유 <span style="font-family:var(--font-mono);">{{ c.holders }}</span></span>
+                    </sc-if>
+                  </div>
+                  <div style="width:40px;height:40px;flex:none;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink-muted);" data-screen-label="더보기 ⋯ → 발급중단/삭제">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+                  </div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <!-- merchant tab bar (쿠폰 active) -->
+        <div style="flex:none;height:74px;background:var(--surface);border-top:1px solid var(--border);display:flex;align-items:flex-start;padding:9px 6px 0;">
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink-faint);cursor:pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span style="font-size:11px;line-height:14px;font-weight:500;">홈</span></div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink);cursor:pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2"></path><path d="M13 11v2"></path><path d="M13 17v2"></path></svg><span style="font-size:11px;line-height:14px;font-weight:600;">쿠폰</span></div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;"><div style="width:56px;height:56px;border-radius:9999px;background:var(--primary);color:var(--primary-fg);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(44,95,84,.35);transform:translateY(-16px);"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><path d="M7 12h10"></path></svg></div><span style="font-size:11px;line-height:14px;font-weight:500;color:var(--ink-faint);margin-top:-10px;">QR</span></div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink-faint);cursor:pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" x2="21" y1="6" y2="6"></line><line x1="8" x2="21" y1="12" y2="12"></line><line x1="8" x2="21" y1="18" y2="18"></line><line x1="3" x2="3.01" y1="6" y2="6"></line><line x1="3" x2="3.01" y1="12" y2="12"></line><line x1="3" x2="3.01" y1="18" y2="18"></line></svg><span style="font-size:11px;line-height:14px;font-weight:500;">메뉴</span></div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink-faint);cursor:pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg><span style="font-size:11px;line-height:14px;font-weight:500;">마이</span></div>
+        </div>
+
+        <!-- ⋯ action sheet -->
+        <sc-if value="{{ fr.showSheet }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;inset:0;background:rgba(35,41,43,.45);display:flex;flex-direction:column;justify-content:flex-end;z-index:10;">
+            <div style="background:var(--surface);border-radius:20px 20px 0 0;padding:10px 16px 20px;">
+              <div style="width:36px;height:4px;border-radius:9999px;background:var(--border);margin:0 auto 14px;"></div>
+              <div style="font-size:15px;font-weight:700;color:var(--ink);text-align:center;">{{ fr.sheetName }}</div>
+              <div style="font-size:12px;line-height:18px;color:var(--ink-muted);text-align:center;margin:4px 0 12px;">{{ fr.sheetRule }}</div>
+              <sc-if value="{{ fr.sheetStop }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;align-items:center;gap:12px;padding:14px 8px;border-radius:12px;cursor:pointer;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><circle cx="12" cy="12" r="10"></circle><line x1="10" x2="10" y1="9" y2="15"></line><line x1="14" x2="14" y1="9" y2="15"></line></svg>
+                  <div style="flex:1;min-width:0;"><div style="font-size:15px;font-weight:600;color:var(--ink);">발급 중단</div><div style="font-size:12px;color:var(--ink-faint);margin-top:1px;">신규 받기만 막고 기존 보유분은 유지</div></div>
+                </div>
+              </sc-if>
+              <sc-if value="{{ fr.sheetDelete }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;align-items:center;gap:12px;padding:14px 8px;border-radius:12px;cursor:pointer;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--error)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="M3 6h18"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" x2="10" y1="11" y2="17"></line><line x1="14" x2="14" y1="11" y2="17"></line></svg>
+                  <div style="flex:1;min-width:0;"><div style="font-size:15px;font-weight:600;color:var(--error);">삭제</div><div style="font-size:12px;color:var(--ink-faint);margin-top:1px;">쿠폰을 완전히 제거해요</div></div>
+                </div>
+              </sc-if>
+              <div style="display:flex;gap:7px;align-items:flex-start;padding:10px 8px 2px;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--ink-faint)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px;"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+                <div style="font-size:12px;line-height:18px;color:var(--ink-faint);">되돌릴 수 없어요. 다시 발급하려면 새로 생성해야 해요.</div>
+              </div>
+              <div style="margin-top:10px;"><button style="{{ btnSecondary }}">닫기</button></div>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- confirm dialog -->
+        <sc-if value="{{ fr.hasDialog }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;inset:0;background:rgba(35,41,43,.45);display:flex;align-items:center;justify-content:center;padding:24px;z-index:10;">
+            <div style="background:var(--surface);border-radius:16px;padding:24px;width:100%;max-width:320px;text-align:center;">
+
+              <sc-if value="{{ fr.isDelete }}" hint-placeholder-val="{{ false }}">
+                <div style="width:56px;height:56px;border-radius:9999px;background:var(--error-bg);color:var(--error);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" x2="10" y1="11" y2="17"></line><line x1="14" x2="14" y1="11" y2="17"></line></svg></div>
+                <div style="font-size:18px;font-weight:700;color:var(--ink);margin-bottom:8px;">이 쿠폰을 삭제할까요?</div>
+                <div style="font-size:14px;line-height:20px;color:var(--ink-muted);margin-bottom:20px;">받은 사람이 없어 바로 삭제할 수 있어요. 삭제하면 되돌릴 수 없고, 다시 만들려면 새로 생성해야 해요.</div>
+                <div style="display:flex;gap:8px;">
+                  <button style="{{ btnSecondary }}">취소</button>
+                  <button style="{{ btnError }}">삭제</button>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ fr.isHolders }}" hint-placeholder-val="{{ false }}">
+                <div style="width:56px;height:56px;border-radius:9999px;background:var(--coupon-time-bg);color:var(--warning);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg></div>
+                <div style="font-size:18px;font-weight:700;color:var(--ink);margin-bottom:8px;">이미 {{ fr.n }}이 보유 중이에요</div>
+                <div style="font-size:14px;line-height:20px;color:var(--ink-muted);margin-bottom:20px;">받은 사람이 있는 쿠폰은 삭제할 수 없어요. 신규 발급만 멈추려면 <strong style="font-weight:600;color:var(--ink);">발급 중단</strong>을 사용하세요. 발급 중단은 되돌릴 수 없어 다시 생성해야 해요.</div>
+                <div style="display:flex;gap:8px;">
+                  <button style="{{ btnSecondary }}">취소</button>
+                  <button style="{{ btnPrimary }}">발급 중단</button>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ fr.isUsage }}" hint-placeholder-val="{{ false }}">
+                <div style="width:56px;height:56px;border-radius:9999px;background:var(--surface-sunken);color:var(--ink-muted);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg></div>
+                <div style="font-size:18px;font-weight:700;color:var(--ink);margin-bottom:8px;">사용 이력이 있어 삭제할 수 없어요</div>
+                <div style="font-size:14px;line-height:20px;color:var(--ink-muted);margin-bottom:20px;">이미 사용된 쿠폰이 있어 기록 보존을 위해 삭제할 수 없어요. 발급 중단만 가능하며, 되돌릴 수 없어 다시 생성해야 해요.</div>
+                <div style="display:flex;gap:8px;">
+                  <button style="{{ btnSecondary }}">취소</button>
+                  <button style="{{ btnPrimary }}">발급 중단</button>
+                </div>
+              </sc-if>
+
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- deleted toast -->
+        <sc-if value="{{ fr.showToast }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;bottom:90px;left:50%;transform:translate(-50%,0);display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--surface);padding:11px 16px;border-radius:12px;box-shadow:var(--elevation-float);white-space:nowrap;z-index:11;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="M3 6h18"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            <span style="font-size:14px;font-weight:600;">쿠폰을 삭제했어요</span>
+          </div>
+        </sc-if>
+
+      </div>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const cafe10   = { key: 'c1', variant: 'percent', store: '동네커피 유성점', sub: '전 메뉴 10% 할인', main: '10%',   unit: 'OFF', meta: 'D-12', sc: 0, st: 5, remain: '84 / 100장', holders: '12명' };
+    const cafe1000 = { key: 'c2', variant: 'fixed',   store: '동네커피 유성점', sub: '1,000원 할인',    main: '1,000', unit: '원',  meta: 'D-7',  sc: 0, st: 5, remain: '40 / 50장',  holders: '0명' };
+    const stampC   = { key: 'c3', variant: 'stamp',   store: '동네커피 유성점', sub: '아메리카노 1잔 무료', main: '',    unit: '',    meta: '',     sc: 0, st: 5, remain: '—',        holders: '8명' };
+
+    const dlgBtn = { width: '100%', borderRadius: 'var(--radius-btn)', padding: '13px', fontFamily: 'var(--font-sans)', fontSize: '15px', fontWeight: 600, lineHeight: '20px', border: 'none', cursor: 'pointer' };
+
+    const prep = (list) => list.map(c => ({ ...c, stopped: !!c.stopped, active: !c.stopped, tWrap: c.stopped ? { opacity: 0.72 } : { opacity: 1 } }));
+
+    const raw = [
+      { key: 'list',    title: '쿠폰 관리 · 목록',      note: '발급 목록 + ⋯ 더보기',      coupons: [cafe10, cafe1000, stampC] },
+      { key: 'sheetDelete', title: '더보기 ⋯ · 받은 사람 없음', note: '삭제만 노출',   coupons: [cafe10, cafe1000, stampC], sheet: '1,000원 할인',   sheetMode: 'delete', sheetRule: '받은 사람이 없어 바로 삭제할 수 있어요.' },
+      { key: 'sheetStop',   title: '더보기 ⋯ · 받은 사람 있음', note: '발급 중단만 노출', coupons: [cafe10, cafe1000, stampC], sheet: '전 메뉴 10% 할인', sheetMode: 'stop',   sheetRule: '받은 사람이 12명 있어 삭제할 수 없어요. 발급 중단만 가능해요.' },
+      { key: 'delete',  title: '삭제 확인 · 보유자 없음', note: '즉시 삭제 (error)',         coupons: [cafe1000, stampC],          dialog: 'delete' },
+      { key: 'holders', title: '보유자 있음 · 삭제 불가',  note: '보유자 있으면 중단만 가능',   coupons: [cafe10, cafe1000, stampC],  dialog: 'holders', n: '12명' },
+      { key: 'stopped', title: '발급 중단됨',           note: '중단 뱃지 · 신규 제외',      coupons: [{ ...cafe10, stopped: true }, cafe1000, stampC] },
+      { key: 'deleted', title: '삭제 완료',             note: '토스트 + 목록에서 제거',      coupons: [cafe10, stampC],            toast: true },
+      { key: 'usage',   title: '사용 이력 · 삭제 주의',  note: '삭제 불가 · 중단만 가능',    coupons: [cafe10, cafe1000, stampC],  dialog: 'usage' },
+    ];
+
+    const frames = raw.map(f => ({
+      ...f,
+      coupons: prep(f.coupons),
+      showSheet: !!f.sheet,
+      sheetName: f.sheet || '',
+      sheetRule: f.sheetRule || '',
+      sheetStop: f.sheetMode === 'stop',
+      sheetDelete: f.sheetMode === 'delete',
+      showToast: !!f.toast,
+      hasDialog: !!f.dialog,
+      isDelete: f.dialog === 'delete',
+      isHolders: f.dialog === 'holders',
+      isUsage: f.dialog === 'usage',
+      n: f.n || '',
+    }));
+
+    return {
+      frames,
+      btnPrimary: { ...dlgBtn, background: 'var(--primary)', color: 'var(--primary-fg)' },
+      btnSecondary: { ...dlgBtn, background: 'var(--surface)', color: 'var(--ink)', border: '1px solid var(--border)' },
+      btnError: { ...dlgBtn, background: 'var(--error)', color: 'var(--primary-fg)' },
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="../../styles.css">
+<style>*{box-sizing:border-box;} html,body{margin:0;} a{color:var(--primary);text-decoration:none;} a:hover{color:var(--primary-hover);}</style>
+</helmet>
+<div style="min-height:100vh;background:var(--surface-sunken);padding:40px;font-family:var(--font-sans);display:inline-flex;flex-direction:column;gap:16px;">
+  <div>
+    <div style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:0.1em;font-size:12px;font-weight:600;color:var(--primary);margin-bottom:6px;">Admin · 유성구청</div>
+    <div style="font-size:13px;color:var(--ink-muted);">데스크톱 관리자 웹 · 기존 토큰 재사용 · 라이트 온리</div>
+  </div>
+
+  <div style="width:1440px;height:900px;background:var(--bg);border-radius:16px;border:1px solid var(--border);box-shadow:0 22px 48px rgba(35,41,43,.13);overflow:hidden;display:flex;" data-screen-label="관리자 콘솔 · 대시보드">
+
+    <!-- sidebar -->
+    <aside style="width:248px;flex:none;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;">
+      <div style="padding:22px 20px 18px;display:flex;align-items:center;gap:11px;border-bottom:1px solid var(--border);">
+        <div style="width:34px;height:34px;border-radius:9px;background:var(--primary);color:var(--primary-fg);display:flex;align-items:center;justify-content:center;flex:none;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M10.5 5.2 A7.4 7.4 0 1 0 14.75 18.66" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path><rect x="15" y="3.4" width="6.4" height="6.4" rx="1.9" fill="currentColor"></rect></svg></div>
+        <div style="min-width:0;">
+          <div style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:0.08em;font-size:10px;font-weight:600;color:var(--ink-faint);">유성으로</div>
+          <div style="font-size:15px;font-weight:700;color:var(--ink);">관리자 콘솔</div>
+        </div>
+      </div>
+      <nav style="flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:4px;">
+        <div style="display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:10px;background:color-mix(in srgb, var(--primary) 10%, transparent);color:var(--primary);cursor:pointer;">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></svg>
+          <span style="font-size:15px;font-weight:600;">홈</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:10px;color:var(--ink-muted);cursor:pointer;">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"></path><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><path d="M2 7h20"></path></svg>
+          <span style="font-size:15px;font-weight:500;">매장</span>
+          <span style="margin-left:auto;font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--warning);background:var(--coupon-time-bg);border-radius:9999px;padding:2px 7px;">5</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:10px;color:var(--ink-muted);cursor:pointer;">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><rect width="20" height="14" x="2" y="5" rx="2"></rect><line x1="2" x2="22" y1="10" y2="10"></line></svg>
+          <span style="font-size:15px;font-weight:500;">패스</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:10px;color:var(--ink-muted);cursor:pointer;">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path><path d="M16 8H8"></path><path d="M16 12H8"></path></svg>
+          <span style="font-size:15px;font-weight:500;">정산</span>
+          <span style="margin-left:auto;font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--warning);background:var(--coupon-time-bg);border-radius:9999px;padding:2px 7px;">3</span>
+        </div>
+      </nav>
+      <div style="padding:16px 20px;border-top:1px solid var(--border);">
+        <div style="font-size:12px;color:var(--ink-muted);">유성구 · 온천2동 외 <span style="font-family:var(--font-mono);">11</span>개 동</div>
+        <div style="font-size:11px;color:var(--ink-faint);margin-top:3px;">2026 상반기 상권 활성화 사업</div>
+      </div>
+    </aside>
+
+    <!-- main -->
+    <div style="flex:1;min-width:0;display:flex;flex-direction:column;">
+      <!-- top bar -->
+      <header style="flex:none;height:64px;background:var(--surface);border-bottom:1px solid var(--border);padding:0 32px;display:flex;align-items:center;justify-content:space-between;">
+        <div style="display:flex;align-items:baseline;gap:10px;">
+          <span style="font-size:15px;font-weight:700;color:var(--ink);">유성으로 관리자</span>
+          <span style="font-size:13px;color:var(--ink-faint);">유성구 지역경제과</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;">
+          <div style="width:36px;height:36px;border-radius:9999px;background:var(--surface-sunken);display:flex;align-items:center;justify-content:center;color:var(--ink-muted);cursor:pointer;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg></div>
+          <div style="width:1px;height:24px;background:var(--border);"></div>
+          <div style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+            <div style="width:34px;height:34px;border-radius:9999px;background:var(--primary);color:var(--primary-fg);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex:none;">김</div>
+            <div style="line-height:1.3;">
+              <div style="font-size:14px;font-weight:600;color:var(--ink);">김주무관</div>
+              <div style="font-size:12px;color:var(--ink-faint);">유성구청 직원</div>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ink-faint)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
+          </div>
+        </div>
+      </header>
+
+      <!-- content -->
+      <div style="flex:1;min-height:0;overflow:auto;background:var(--bg);padding:32px;">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:24px;">
+          <div>
+            <h1 style="font-size:24px;line-height:1.3;letter-spacing:-0.01em;font-weight:700;color:var(--ink);margin:0 0 4px;">대시보드</h1>
+            <div style="font-size:14px;color:var(--ink-muted);">유성구 전체 상권 쿠폰 운영 현황</div>
+          </div>
+          <span style="font-family:var(--font-mono);font-size:12px;color:var(--ink-muted);border:1px solid var(--border);border-radius:9999px;padding:6px 13px;">2026.07.14 09:41 기준</span>
+        </div>
+
+        <!-- summary widgets (명세 2개 · 클릭 → 해당 페이지) -->
+        <div style="display:flex;gap:16px;margin-bottom:28px;">
+          <div style="flex:1;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 24px;display:flex;align-items:center;gap:18px;cursor:pointer;" data-screen-label="심사 대기 매장 → 매장 페이지">
+            <div style="width:52px;height:52px;border-radius:14px;background:var(--coupon-pass-bg);color:var(--coupon-pass);display:flex;align-items:center;justify-content:center;flex:none;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"></path><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><path d="M2 7h20"></path></svg></div>
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:13px;font-weight:500;color:var(--ink-muted);margin-bottom:4px;">심사 대기 중인 매장</div>
+              <div style="font-family:var(--font-mono);font-size:32px;font-weight:500;color:var(--ink);letter-spacing:-0.01em;">5<span style="font-size:16px;color:var(--ink-faint);font-weight:400;margin-left:3px;">곳</span></div>
+            </div>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ink-faint)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="m9 18 6-6-6-6"></path></svg>
+          </div>
+          <div style="flex:1;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 24px;display:flex;align-items:center;gap:18px;cursor:pointer;" data-screen-label="정산 예정 총액 → 정산 페이지">
+            <div style="width:52px;height:52px;border-radius:14px;background:var(--accent-tint);color:var(--accent);display:flex;align-items:center;justify-content:center;flex:none;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path><path d="M16 8H8"></path><path d="M16 12H8"></path></svg></div>
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:13px;font-weight:500;color:var(--ink-muted);margin-bottom:4px;">이번 달 정산 예정 총액</div>
+              <div style="font-family:var(--font-mono);font-size:32px;font-weight:500;color:var(--accent);letter-spacing:-0.01em;">4,820,000<span style="font-size:16px;color:var(--ink-faint);font-weight:400;margin-left:3px;">원</span></div>
+            </div>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ink-faint)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="m9 18 6-6-6-6"></path></svg>
+          </div>
+        </div>
+
+        <!-- recent activity -->
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <h2 style="font-size:16px;font-weight:700;color:var(--ink);margin:0;">최근 활동</h2>
+          <div style="display:flex;align-items:center;gap:16px;font-size:13px;font-weight:600;">
+            <a href="#" style="display:inline-flex;align-items:center;gap:5px;">정산 승인 대기 <span style="font-family:var(--font-mono);">3</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+            <a href="#" style="display:inline-flex;align-items:center;gap:5px;">가맹점 심사 대기 <span style="font-family:var(--font-mono);">5</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+          </div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;">
+          <table style="width:100%;border-collapse:collapse;">
+            <thead>
+              <tr style="background:var(--surface-sunken);">
+                <th style="{{ thTime }}">시각</th>
+                <th style="{{ th }}">유형</th>
+                <th style="{{ th }}">가맹점</th>
+                <th style="{{ th }}">내용</th>
+                <th style="{{ th }}">상태</th>
+                <th style="{{ thRight }}">액션</th>
+              </tr>
+            </thead>
+            <tbody>
+              <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+                <tr style="{{ r.rowStyle }}">
+                  <td style="{{ tdTime }}">{{ r.time }}</td>
+                  <td style="{{ td }}"><span style="{{ r.typeStyle }}">{{ r.type }}</span></td>
+                  <td style="{{ tdStore }}">{{ r.store }}</td>
+                  <td style="{{ tdDesc }}">{{ r.desc }}</td>
+                  <td style="{{ td }}"><span style="{{ r.statusStyle }}">{{ r.status }}</span></td>
+                  <td style="{{ tdRight }}"><a href="#" style="font-weight:600;">{{ r.action }}</a></td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const th = { textAlign: 'left', fontFamily: 'var(--font-cond)', textTransform: 'uppercase', letterSpacing: '0.06em', fontSize: '11px', fontWeight: 600, color: 'var(--ink-faint)', padding: '12px 20px' };
+    const cat = (color, tint) => ({ fontFamily: 'var(--font-cond)', textTransform: 'uppercase', letterSpacing: '0.06em', fontSize: '11px', fontWeight: 600, color: `var(${color})`, background: `var(${tint})`, borderRadius: '6px', padding: '3px 8px', whiteSpace: 'nowrap' });
+    const stat = (color, tint) => ({ fontSize: '12px', fontWeight: 600, color: `var(${color})`, background: `var(${tint})`, borderRadius: '9999px', padding: '3px 10px', whiteSpace: 'nowrap' });
+
+    const CAT = {
+      settle: cat('--coupon-fixed', '--coupon-fixed-bg'),
+      review: cat('--coupon-pass', '--coupon-pass-bg'),
+      issue: cat('--coupon-percent', '--coupon-percent-bg'),
+      use: cat('--coupon-stamp', '--coupon-stamp-bg'),
+    };
+    const ST = {
+      wait: stat('--warning', '--coupon-time-bg'),
+      done: stat('--success', '--coupon-stamp-bg'),
+      reject: stat('--error', '--error-bg'),
+    };
+
+    const raw = [
+      { time: '07/14 14:02', type: '정산', c: 'settle', store: '동네커피 유성점', desc: '7월 1주차 정산 요청', status: '승인 대기', s: 'wait',   action: '검토' },
+      { time: '07/14 11:20', type: '심사', c: 'review', store: '노은 손칼국수', desc: '신규 가맹점 등록',    status: '심사 대기', s: 'wait',   action: '검토' },
+      { time: '07/14 09:41', type: '발급', c: 'issue',  store: '우리분식',        desc: '10% 할인 쿠폰 100장 발급', status: '완료', s: 'done',   action: '보기' },
+      { time: '07/13 18:30', type: '사용', c: 'use',    store: '아삭샐러드',      desc: '정액 쿠폰 사용 급증 감지', status: '정상', s: 'done',   action: '보기' },
+      { time: '07/13 16:05', type: '정산', c: 'settle', store: '유성 헤어살롱',   desc: '6월 정산 지급 완료',  status: '지급 완료', s: 'done', action: '보기' },
+      { time: '07/13 10:12', type: '심사', c: 'review', store: '어은 문구',       desc: '서류 보완 필요',      status: '반려',    s: 'reject', action: '보기' },
+    ];
+    const rows = raw.map((r, i) => ({
+      ...r,
+      typeStyle: CAT[r.c],
+      statusStyle: ST[r.s],
+      rowStyle: { borderBottom: i === raw.length - 1 ? 'none' : '1px solid var(--border)' },
+    }));
+
+    return {
+      rows, th,
+      thTime: { ...th, width: '116px' },
+      thRight: { ...th, textAlign: 'right', width: '96px' },
+      td: { fontSize: '14px', color: 'var(--ink)', padding: '13px 20px', verticalAlign: 'middle' },
+      tdTime: { fontFamily: 'var(--font-mono)', fontSize: '13px', color: 'var(--ink-muted)', padding: '13px 20px', verticalAlign: 'middle', whiteSpace: 'nowrap' },
+      tdStore: { fontSize: '14px', fontWeight: 600, color: 'var(--ink)', padding: '13px 20px', verticalAlign: 'middle', whiteSpace: 'nowrap' },
+      tdDesc: { fontSize: '14px', color: 'var(--ink-muted)', padding: '13px 20px', verticalAlign: 'middle' },
+      tdRight: { fontSize: '14px', padding: '13px 20px', verticalAlign: 'middle', textAlign: 'right', whiteSpace: 'nowrap' },
+    };
+  }
+}
+</script>
+</body>
+</html>

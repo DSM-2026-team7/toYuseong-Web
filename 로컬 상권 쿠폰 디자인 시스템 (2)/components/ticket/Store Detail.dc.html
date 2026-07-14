@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="../../styles.css">
+<style>*{box-sizing:border-box;} html,body{margin:0;} a{color:var(--primary);} a:hover{color:var(--primary-hover);}
+  .no-sb::-webkit-scrollbar{display:none;}
+</style>
+</helmet>
+<div style="min-height:100vh;background:var(--surface-sunken);padding:48px;font-family:var(--font-sans);display:flex;gap:40px;align-items:flex-start;">
+  <sc-for list="{{ frames }}" as="fr" hint-placeholder-count="3">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:16px;flex:none;">
+      <div style="text-align:center;">
+        <div style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:0.08em;font-size:12px;font-weight:600;color:var(--ink);">{{ fr.title }}</div>
+        <div style="font-size:12px;color:var(--ink-muted);margin-top:3px;">{{ fr.note }}</div>
+      </div>
+
+      <div style="width:384px;height:844px;background:var(--bg);border-radius:40px;border:1px solid var(--border);box-shadow:0 22px 48px rgba(35,41,43,.13);overflow:hidden;display:flex;flex-direction:column;" data-screen-label="{{ fr.title }}">
+
+        <div style="flex:none;height:44px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;background:var(--bg);">
+          <span style="font-family:var(--font-mono);font-size:14px;font-weight:500;color:var(--ink);">9:41</span>
+          <div style="display:flex;align-items:center;gap:6px;color:var(--ink);">
+            <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"></rect><rect x="5" y="5" width="3" height="7" rx="1"></rect><rect x="10" y="2.5" width="3" height="9.5" rx="1"></rect><rect x="15" y="0" width="3" height="12" rx="1"></rect></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01"></path><path d="M2 8.82a15 15 0 0 1 20 0"></path><path d="M5 12.86a10 10 0 0 1 14 0"></path><path d="M8.5 16.43a5 5 0 0 1 7 0"></path></svg>
+            <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="1" y="1" width="18" height="10" rx="2.5" stroke="currentColor" stroke-width="1.2"></rect><rect x="3" y="3" width="12" height="6" rx="1" fill="currentColor"></rect><rect x="20.5" y="4" width="2" height="4" rx="1" fill="currentColor"></rect></svg>
+          </div>
+        </div>
+
+        <div style="flex:1;min-height:0;overflow:auto;background:var(--bg);" class="no-sb">
+
+          <!-- 매장 사진 + back overlay -->
+          <div style="position:relative;height:196px;background:var(--surface-sunken);display:flex;align-items:center;justify-content:center;overflow:hidden;">
+            <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="var(--ink-faint)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path></svg>
+            <span style="position:absolute;bottom:12px;right:14px;font-size:11px;color:var(--ink-faint);background:var(--bg);border-radius:9999px;padding:3px 9px;">매장 사진 placeholder</span>
+            <div style="position:absolute;top:12px;left:16px;width:40px;height:40px;border-radius:9999px;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--ink);cursor:pointer;box-shadow:0 2px 8px rgba(35,41,43,.16);" data-screen-label="back → 홈">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+            </div>
+          </div>
+
+          <div style="padding:18px 20px 24px;display:flex;flex-direction:column;gap:18px;">
+
+            <!-- 매장 정보 -->
+            <div>
+              <div style="font-size:22px;font-weight:700;color:var(--ink);letter-spacing:-0.01em;">{{ fr.store }}</div>
+              <div style="font-size:13px;color:var(--ink-faint);margin-top:3px;">{{ fr.region }}</div>
+              <div style="margin-top:14px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:4px 16px;">
+                <div style="display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--border);">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                  <span style="flex:1;font-size:14px;line-height:20px;color:var(--ink);">{{ fr.addr }}</span>
+                </div>
+                <div style="display:flex;gap:12px;align-items:center;padding:11px 0;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                  <span style="flex:1;font-family:var(--font-mono);font-size:14px;color:var(--ink);">{{ fr.phone }}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 스탬프 -->
+            <sc-if value="{{ fr.hasStamp }}" hint-placeholder-val="{{ true }}">
+              <div>
+                <div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:10px;">스탬프</div>
+                <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;">
+                  <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+                    <span style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:0.06em;font-size:10px;font-weight:600;color:var(--coupon-stamp);background:var(--coupon-stamp-bg);border-radius:9999px;padding:3px 9px;">STAMP</span>
+                    <span style="font-size:14px;font-weight:600;color:var(--ink);">{{ fr.stampReward }}</span>
+                  </div>
+                  <sc-if value="{{ fr.stampInProgress }}" hint-placeholder-val="{{ true }}">
+                    <dc-import name="StampProgress" variant="stamp" current="{{ fr.stampCurrent }}" total="{{ fr.stampTotal }}" size="28" show-meta="{{ true }}" label="" hint-size="100%,44px"></dc-import>
+                    <div style="font-size:12px;color:var(--ink-faint);margin-top:10px;">결제 시 사장님의 스탬프 QR을 스캔하면 자동으로 적립돼요.</div>
+                  </sc-if>
+                  <sc-if value="{{ fr.stampNotStarted }}" hint-placeholder-val="{{ false }}">
+                    <div style="display:flex;gap:10px;align-items:flex-start;">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+                      <div style="font-size:13px;line-height:19px;color:var(--ink-muted);">이 매장은 스탬프를 운영해요. 첫 결제 시 QR을 스캔하면 <span style="font-weight:600;color:var(--ink);">0/{{ fr.stampTotal }}</span>로 시작돼요.</div>
+                    </div>
+                  </sc-if>
+                </div>
+              </div>
+            </sc-if>
+
+            <!-- 발급 중인 쿠폰 -->
+            <div>
+              <div style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:10px;">발급 중인 쿠폰</div>
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <sc-for list="{{ fr.coupons }}" as="c" hint-placeholder-count="2">
+                  <div style="cursor:pointer;" data-screen-label="store-coupon → 쿠폰 상세">
+                    <dc-import name="Ticket" variant="{{ c.variant }}" state="normal" action="{{ c.action }}" store-name="{{ c.store }}" subtitle="{{ c.sub }}" value-main="{{ c.main }}" value-unit="{{ c.unit }}" value-meta="{{ c.meta }}" time-limit="{{ c.timeLimit }}" stamp-current="{{ c.sc }}" stamp-total="{{ c.st }}" hint-size="100%,196px"></dc-import>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <!-- 사용 범위 안내 -->
+            <div style="display:flex;gap:11px;align-items:flex-start;background:var(--surface-sunken);border-radius:12px;padding:14px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"></path><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><path d="M2 7h20"></path></svg>
+              <div style="font-size:13px;line-height:19px;color:var(--ink-muted);">이 매장에서 받은 쿠폰은 <span style="font-weight:600;color:var(--ink);">발급 매장에서만</span> 사용할 수 있어요.</div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const cafeCoupons = [
+      { key: 'c1', variant: 'percent', store: '동네커피 유성점', sub: '전 메뉴 10% 할인', main: '10%', unit: 'OFF', meta: '', sc: 0, st: 5, owned: false },
+      { key: 'c2', variant: 'fixed',   store: '동네커피 유성점', sub: '1,000원 할인',    main: '1,000', unit: '원', meta: '', sc: 0, st: 5, owned: true },
+    ];
+    const bunsik = [
+      { key: 'b1', variant: 'percent', store: '우리분식', sub: '전 메뉴 10% 할인', main: '10%', unit: 'OFF', meta: '', sc: 0, st: 5, owned: false },
+    ];
+    const mkAction = (arr) => arr.map(c => ({ ...c, action: c.variant === 'stamp' ? 'auto' : (c.owned ? 'owned' : 'get') }));
+
+    const raw = [
+      { key: 'progress', title: '매장 상세 · 스탬프 진행 중', note: '진행 상황 3/5 노출',
+        store: '동네커피 유성점', region: '카페 · 유성구 온천2동', addr: '대전 유성구 온천로 123, 1층', phone: '042-123-4567',
+        stamp: 'progress', stampCurrent: 3, stampTotal: 5, stampReward: '5잔 모으면 아메리카노 1잔 무료', coupons: mkAction(cafeCoupons) },
+      { key: 'notStarted', title: '매장 상세 · 스탬프 미시작', note: '운영 여부만 안내',
+        store: '온천베이커리', region: '베이커리 · 유성구 온천2동', addr: '대전 유성구 온천로 88', phone: '042-234-5678',
+        stamp: 'notStarted', stampCurrent: 0, stampTotal: 8, stampReward: '8개 모으면 1개 무료', coupons: mkAction(cafeCoupons) },
+      { key: 'noStamp', title: '매장 상세 · 스탬프 미운영', note: '쿠폰만',
+        store: '우리분식', region: '분식 · 유성구 온천2동', addr: '대전 유성구 계룡로 45', phone: '042-345-6789',
+        stamp: 'none', coupons: mkAction(bunsik) },
+    ];
+    const frames = raw.map(f => ({
+      ...f,
+      hasStamp: f.stamp !== 'none',
+      stampInProgress: f.stamp === 'progress',
+      stampNotStarted: f.stamp === 'notStarted',
+    }));
+    return { frames };
+  }
+}
+</script>
+</body>
+</html>

@@ -15,6 +15,9 @@ dist-ssr
 
 # Local design reference exports
 로컬 상권 쿠폰 디자인 시스템/
+로컬 상권 쿠폰 디자인 시스템 (1)/
+로컬 상권 쿠폰 디자인 시스템*/styles.css
+로컬 상권 쿠폰 디자인 시스템*/tokens/*.css
 
 # Editor directories and files
 .vscode/*

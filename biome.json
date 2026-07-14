@@ -7,7 +7,12 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "includes": ["**", "!로컬 상권 쿠폰 디자인 시스템", "!로컬 상권 쿠폰 디자인 시스템 (1)"]
+    "includes": [
+      "**",
+      "!design-reference",
+      "!로컬 상권 쿠폰 디자인 시스템",
+      "!로컬 상권 쿠폰 디자인 시스템 (2)"
+    ]
   },
   "formatter": {
     "enabled": true,

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="../../styles.css">
+<style>*{box-sizing:border-box;} html,body{margin:0;} a{color:var(--primary);} a:hover{color:var(--primary-hover);}
+  @keyframes ssPop{0%{transform:scale(.4);opacity:0;}55%{transform:scale(1.12);opacity:1;}75%{transform:scale(.96);}100%{transform:scale(1);}}
+</style>
+</helmet>
+<div style="min-height:100vh;background:var(--surface-sunken);padding:48px;font-family:var(--font-sans);display:flex;gap:40px;align-items:flex-start;">
+  <sc-for list="{{ frames }}" as="fr" hint-placeholder-count="3">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:16px;flex:none;">
+      <div style="text-align:center;">
+        <div style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:0.08em;font-size:12px;font-weight:600;color:var(--ink);">{{ fr.title }}</div>
+        <div style="font-size:12px;color:var(--ink-muted);margin-top:3px;">{{ fr.note }}</div>
+      </div>
+
+      <div style="width:384px;height:844px;background:var(--bg);border-radius:40px;border:1px solid var(--border);box-shadow:0 22px 48px rgba(35,41,43,.13);overflow:hidden;display:flex;flex-direction:column;" data-screen-label="{{ fr.title }}">
+
+        <div style="flex:none;height:44px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;background:var(--bg);">
+          <span style="font-family:var(--font-mono);font-size:14px;font-weight:500;color:var(--ink);">9:41</span>
+          <div style="display:flex;align-items:center;gap:6px;color:var(--ink);">
+            <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"></rect><rect x="5" y="5" width="3" height="7" rx="1"></rect><rect x="10" y="2.5" width="3" height="9.5" rx="1"></rect><rect x="15" y="0" width="3" height="12" rx="1"></rect></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01"></path><path d="M2 8.82a15 15 0 0 1 20 0"></path><path d="M5 12.86a10 10 0 0 1 14 0"></path><path d="M8.5 16.43a5 5 0 0 1 7 0"></path></svg>
+            <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="1" y="1" width="18" height="10" rx="2.5" stroke="currentColor" stroke-width="1.2"></rect><rect x="3" y="3" width="12" height="6" rx="1" fill="currentColor"></rect><rect x="20.5" y="4" width="2" height="4" rx="1" fill="currentColor"></rect></svg>
+          </div>
+        </div>
+
+        <div style="flex:none;height:52px;display:flex;align-items:center;padding:0 10px;background:var(--bg);border-bottom:1px solid var(--border);">
+          <div style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);" data-screen-label="back → 대시보드"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></div>
+          <span style="font-size:16px;font-weight:700;color:var(--ink);">{{ fr.headerTitle }}</span>
+        </div>
+
+        <!-- FORM -->
+        <sc-if value="{{ fr.isForm }}" hint-placeholder-val="{{ true }}">
+          <div style="flex:1;min-height:0;overflow:auto;padding:16px 20px 20px;display:flex;flex-direction:column;gap:18px;background:var(--bg);">
+
+            <div style="display:flex;gap:8px;align-items:flex-start;background:var(--surface-sunken);border-radius:12px;padding:13px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+              <span style="font-size:12px;line-height:18px;color:var(--ink-muted);">스탬프 캠페인은 <strong style="font-weight:600;color:var(--ink);">매장당 1개</strong>만 운영해요. 하루 적립 한도는 손님당 1개예요.</span>
+            </div>
+
+            <!-- live preview -->
+            <div>
+              <div style="font-size:12px;font-weight:600;color:var(--ink-faint);font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;">Live preview</div>
+              <dc-import name="Ticket" variant="stamp" state="normal" store-name="동네커피 유성점" subtitle="{{ fr.reward }}" stamp-current="0" stamp-total="{{ fr.goalNum }}" hint-size="100%,134px"></dc-import>
+            </div>
+
+            <div>
+              <div style="{{ lbl }}">목표 도장 개수 (N) <span style="color:var(--error);">*</span></div>
+              <div style="{{ boxIdle }}"><span style="{{ monoVal }}">{{ fr.goal }}</span> <span style="{{ unit }}">개</span></div>
+            </div>
+
+            <div>
+              <div style="{{ lbl }}">적립 기준 금액 (원) <span style="color:var(--error);">*</span></div>
+              <div style="{{ fr.baseBox }}"><span style="{{ fr.baseTextStyle }}">{{ fr.baseText }}</span> <span style="{{ unit }}">원 이상 결제 시 +1</span></div>
+              <sc-if value="{{ fr.baseErr }}" hint-placeholder-val="{{ false }}"><div style="{{ errMsg }}">적립 기준 금액을 입력해주세요</div></sc-if>
+              <div style="{{ hintMsg }}">QR 생성 시 이 금액 이상일 때만 스탬프 QR이 만들어져요.</div>
+            </div>
+
+            <div>
+              <div style="{{ lbl }}">완성 시 보상 쿠폰 <span style="color:var(--error);">*</span></div>
+              <div style="display:flex;gap:8px;margin-bottom:10px;">
+                <span style="{{ fr.segFree }}">무료 증정</span><span style="{{ fr.segPercent }}">정률 할인</span><span style="{{ fr.segFixed }}">정액 할인</span>
+              </div>
+              <div style="{{ boxIdle }}"><span style="{{ txtVal }}">{{ fr.rewardText }}</span></div>
+              <div style="{{ hintMsg }}">완성하면 이 쿠폰이 손님에게 자동 지급돼요.</div>
+            </div>
+
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;">
+                <span style="{{ lbl2 }}">완성 반복 가능 횟수</span>
+                <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:12px;color:var(--ink-muted);">무제한</span><div style="{{ fr.toggleTrack }}"><div style="{{ fr.toggleKnob }}"></div></div></div>
+              </div>
+              <div style="{{ fr.repeatBox }}"><span style="{{ fr.repeatTextStyle }}">{{ fr.repeatText }}</span></div>
+              <div style="{{ hintMsg }}">한 손님이 스탬프를 몇 번까지 완성·보상받을 수 있는지예요.</div>
+            </div>
+
+          </div>
+          <div style="flex:none;padding:12px 16px 16px;background:var(--surface);border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px;">
+            <button style="{{ primaryBtn }}" style-hover="{{ primaryHover }}">{{ fr.ctaText }}</button>
+            <sc-if value="{{ fr.canDelete }}" hint-placeholder-val="{{ false }}">
+              <button style="width:100%;background:transparent;color:var(--error);border:none;border-radius:var(--radius-btn);padding:11px;font-family:var(--font-sans);font-size:14px;font-weight:600;cursor:pointer;">스탬프 캠페인 중단</button>
+            </sc-if>
+          </div>
+        </sc-if>
+
+        <!-- SAVED -->
+        <sc-if value="{{ fr.isDone }}" hint-placeholder-val="{{ false }}">
+          <div style="flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;background:var(--bg);">
+            <div style="width:84px;height:84px;border-radius:9999px;background:var(--success);color:var(--primary-fg);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(63,133,121,.3);animation:ssPop .5s ease-out both;margin-bottom:18px;"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></div>
+            <div style="font-size:24px;font-weight:700;color:var(--ink);">스탬프 설정 완료</div>
+            <div style="font-size:14px;line-height:21px;color:var(--ink-muted);max-width:28ch;margin-top:6px;">이제 QR 화면 스탬프 탭에서 적립 QR을 만들 수 있어요.</div>
+          </div>
+          <div style="flex:none;padding:12px 16px 16px;background:var(--surface);border-top:1px solid var(--border);"><button style="{{ primaryBtn }}" style-hover="{{ primaryHover }}" data-screen-label="대시보드로">대시보드로 돌아가기</button></div>
+        </sc-if>
+
+      </div>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const lbl = { fontSize: '13px', fontWeight: 600, color: 'var(--ink)', marginBottom: '7px' };
+    const lbl2 = { fontSize: '13px', fontWeight: 600, color: 'var(--ink)' };
+    const boxIdle = { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '10px', padding: '12px 14px' };
+    const monoVal = { fontFamily: 'var(--font-mono)', fontSize: '15px', color: 'var(--ink)' };
+    const txtVal = { fontSize: '15px', color: 'var(--ink)' };
+    const unit = { fontSize: '13px', color: 'var(--ink-muted)' };
+    const errMsg = { fontSize: '12px', color: 'var(--error)', marginTop: '6px', fontWeight: 500 };
+    const hintMsg = { fontSize: '12px', color: 'var(--ink-faint)', marginTop: '6px', lineHeight: '18px' };
+    const seg = (on) => ({ flex: '1', textAlign: 'center', background: on ? 'var(--ink)' : 'var(--surface)', color: on ? 'var(--surface)' : 'var(--ink-muted)', border: on ? '1px solid var(--ink)' : '1px solid var(--border)', borderRadius: '9999px', padding: '9px 8px', fontSize: '13px', fontWeight: 500, cursor: 'pointer' });
+    const box = (err) => ({ background: err ? 'var(--error-bg)' : 'var(--surface)', border: err ? '1.5px solid var(--error)' : '1px solid var(--border)', borderRadius: '10px', padding: '12px 14px' });
+    const ctaOn = { width: '100%', background: 'var(--primary)', color: 'var(--primary-fg)', border: 'none', borderRadius: 'var(--radius-btn)', padding: '13px', fontFamily: 'var(--font-sans)', fontSize: '15px', fontWeight: 600, cursor: 'pointer', transition: 'background .15s' };
+
+    const raw = [
+      { key: 'new',  title: '스탬프 설정 · 신규', note: '매장당 1개 캠페인', mode: 'form', edit: false, goal: '10', goalNum: 10, base: '5,000', reward: '무료', rewardText: '아메리카노 1잔 무료', repeat: '무제한', unlimited: true },
+      { key: 'edit', title: '스탬프 설정 · 수정', note: '운영 중 · 값 수정',  mode: 'form', edit: true,  goal: '5',  goalNum: 5,  base: '', baseErr: true, reward: '무료', rewardText: '아메리카노 1잔 무료', repeat: '3', unlimited: false },
+      { key: 'done', title: '설정 완료',          note: '저장 → 대시보드',    mode: 'done' },
+    ];
+
+    const frames = raw.map(f => {
+      const unlimited = !!f.unlimited;
+      return {
+        ...f,
+        isForm: f.mode === 'form', isDone: f.mode === 'done',
+        headerTitle: f.mode === 'done' ? '설정 완료' : (f.edit ? '스탬프 설정 수정' : '스탬프 설정'),
+        reward: f.reward === '무료' ? '스탬프 완성 시 리워드' : f.rewardText,
+        goalNum: f.goalNum || 10,
+        baseText: (f.base || '') !== '' ? f.base : '숫자 입력', baseTextStyle: { fontFamily: (f.base || '') !== '' ? 'var(--font-mono)' : 'var(--font-sans)', fontSize: '15px', color: (f.base || '') !== '' ? 'var(--ink)' : 'var(--ink-faint)' }, baseBox: box(!!f.baseErr), baseErr: !!f.baseErr,
+        segFree: seg(f.reward === '무료'), segPercent: seg(f.reward === '정률'), segFixed: seg(f.reward === '정액'),
+        repeatText: unlimited ? '무제한' : ((f.repeat || '') !== '' ? f.repeat + '회' : '숫자 입력'), repeatTextStyle: { fontFamily: 'var(--font-mono)', fontSize: '15px', color: 'var(--ink)' },
+        repeatBox: boxIdle,
+        toggleTrack: { width: '44px', height: '26px', borderRadius: '9999px', background: unlimited ? 'var(--ink)' : 'var(--surface-sunken)', position: 'relative', cursor: 'pointer', flex: 'none', transition: 'background .15s' },
+        toggleKnob: { position: 'absolute', top: '3px', left: unlimited ? '21px' : '3px', width: '20px', height: '20px', borderRadius: '9999px', background: 'var(--surface)', boxShadow: '0 1px 2px rgba(0,0,0,.2)', transition: 'left .15s' },
+        ctaText: f.edit ? '수정 저장' : '스탬프 시작하기',
+        canDelete: !!f.edit,
+      };
+    });
+
+    return { frames, lbl, lbl2, boxIdle, monoVal, txtVal, unit, errMsg, hintMsg, primaryBtn: ctaOn, primaryHover: { background: 'var(--primary-hover)' } };
+  }
+}
+</script>
+</body>
+</html>

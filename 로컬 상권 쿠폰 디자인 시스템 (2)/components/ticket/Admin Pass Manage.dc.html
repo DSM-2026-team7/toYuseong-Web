@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+*{box-sizing:border-box;} html,body{margin:0;} a{color:var(--primary);text-decoration:none;} a:hover{color:var(--primary-hover);}
+input{font-family:inherit;} input:focus{outline:none;} input::placeholder{color:var(--ink-faint);}
+</style>
+</helmet>
+<div style="min-height:100vh;background:var(--surface-sunken);padding:40px;font-family:var(--font-sans);display:inline-flex;flex-direction:column;gap:40px;">
+  <sc-for list="{{ frames }}" as="fr" hint-placeholder-count="5">
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div>
+        <div style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:0.1em;font-size:12px;font-weight:600;color:var(--primary);margin-bottom:5px;">Admin · 패스 관리</div>
+        <div style="font-size:13px;color:var(--ink-muted);">{{ fr.title }} — {{ fr.note }}</div>
+      </div>
+
+      <div style="width:1440px;height:900px;background:var(--bg);border-radius:16px;border:1px solid var(--border);box-shadow:0 22px 48px rgba(35,41,43,.13);overflow:hidden;display:flex;position:relative;" data-screen-label="패스 관리 · {{ fr.title }}">
+
+        <!-- sidebar (패스 관리 active) -->
+        <aside style="width:248px;flex:none;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;">
+          <div style="padding:22px 20px 18px;display:flex;align-items:center;gap:11px;border-bottom:1px solid var(--border);">
+            <div style="width:34px;height:34px;border-radius:9px;background:var(--primary);color:var(--primary-fg);display:flex;align-items:center;justify-content:center;flex:none;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M10.5 5.2 A7.4 7.4 0 1 0 14.75 18.66" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path><rect x="15" y="3.4" width="6.4" height="6.4" rx="1.9" fill="currentColor"></rect></svg></div>
+            <div style="min-width:0;"><div style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:0.08em;font-size:10px;font-weight:600;color:var(--ink-faint);">유성으로</div><div style="font-size:15px;font-weight:700;color:var(--ink);">관리자 콘솔</div></div>
+          </div>
+          <nav style="flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:4px;">
+            <div style="display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:10px;color:var(--ink-muted);cursor:pointer;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></svg><span style="font-size:15px;font-weight:500;">대시보드</span></div>
+            <div style="display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:10px;color:var(--ink-muted);cursor:pointer;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path><path d="M16 8H8"></path><path d="M16 12H8"></path></svg><span style="font-size:15px;font-weight:500;">정산</span><span style="margin-left:auto;font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--warning);background:var(--coupon-time-bg);border-radius:9999px;padding:2px 7px;">3</span></div>
+            <div style="display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:10px;color:var(--ink-muted);cursor:pointer;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"></path><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><path d="M2 7h20"></path></svg><span style="font-size:15px;font-weight:500;">가맹점</span><span style="margin-left:auto;font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--warning);background:var(--coupon-time-bg);border-radius:9999px;padding:2px 7px;">5</span></div>
+            <div style="display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:10px;background:color-mix(in srgb, var(--primary) 10%, transparent);color:var(--primary);cursor:pointer;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><rect width="20" height="14" x="2" y="5" rx="2"></rect><line x1="2" x2="22" y1="10" y2="10"></line></svg><span style="font-size:15px;font-weight:600;">패스 관리</span></div>
+          </nav>
+          <div style="padding:16px 20px;border-top:1px solid var(--border);"><div style="font-size:12px;color:var(--ink-muted);">유성구 · 온천2동 외 <span style="font-family:var(--font-mono);">11</span>개 동</div><div style="font-size:11px;color:var(--ink-faint);margin-top:3px;">2026 상반기 상권 활성화 사업</div></div>
+        </aside>
+
+        <!-- main -->
+        <div style="flex:1;min-width:0;display:flex;flex-direction:column;">
+          <header style="flex:none;height:64px;background:var(--surface);border-bottom:1px solid var(--border);padding:0 32px;display:flex;align-items:center;justify-content:space-between;">
+            <div style="display:flex;align-items:baseline;gap:10px;"><span style="font-size:15px;font-weight:700;color:var(--ink);">유성으로 관리자</span><span style="font-size:13px;color:var(--ink-faint);">유성구 지역경제과</span></div>
+            <div style="display:flex;align-items:center;gap:10px;cursor:pointer;"><div style="width:34px;height:34px;border-radius:9999px;background:var(--primary);color:var(--primary-fg);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex:none;">김</div><div style="line-height:1.3;"><div style="font-size:14px;font-weight:600;color:var(--ink);">김주무관</div><div style="font-size:12px;color:var(--ink-faint);">유성구청 직원</div></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ink-faint)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></div>
+          </header>
+
+          <div style="flex:1;min-height:0;display:flex;flex-direction:column;background:var(--bg);padding:32px;overflow:auto;">
+
+            <!-- LIST view -->
+            <sc-if value="{{ fr.isList }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:20px;">
+                <div><h1 style="font-size:24px;line-height:1.3;letter-spacing:-0.01em;font-weight:700;color:var(--ink);margin:0 0 4px;">패스 관리</h1><div style="font-size:14px;color:var(--ink-muted);">상권 패스 상품과 가격을 등록·관리해요</div></div>
+                <button style="{{ btnAdd }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>패스 추가</button>
+              </div>
+
+              <sc-if value="{{ fr.showTable }}" hint-placeholder-val="{{ true }}">
+                <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;">
+                  <table style="width:100%;border-collapse:collapse;">
+                    <thead><tr style="background:var(--surface-sunken);">
+                      <th style="{{ th }}">패스명</th>
+                      <th style="{{ th }}">범위</th>
+                      <th style="{{ thNum }}">할인율</th>
+                      <th style="{{ th }}">기간 · 가격</th>
+                      <th style="{{ th }}">판매상태</th>
+                      <th style="{{ thRight }}">관리</th>
+                    </tr></thead>
+                    <tbody>
+                      <sc-for list="{{ fr.products }}" as="p" hint-placeholder-count="3">
+                        <tr style="{{ p.rowStyle }}">
+                          <td style="{{ tdName }}">{{ p.name }}</td>
+                          <td style="{{ td }}">{{ p.scope }}</td>
+                          <td style="{{ tdRate }}">{{ p.rate }}</td>
+                          <td style="{{ tdCell }}"><div style="font-size:12px;color:var(--ink-faint);">{{ p.days }}</div><div style="font-family:var(--font-mono);font-size:13px;color:var(--ink);margin-top:2px;">{{ p.price }}</div></td>
+                          <td style="{{ td }}"><span style="{{ p.statusStyle }}">{{ p.statusLabel }}</span></td>
+                          <td style="{{ tdRight }}"><button style="{{ btnEdit }}">편집</button></td>
+                        </tr>
+                      </sc-for>
+                    </tbody>
+                  </table>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ fr.isEmpty }}" hint-placeholder-val="{{ false }}">
+                <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:64px 40px;">
+                  <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--ink-faint)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:16px;"><rect width="20" height="14" x="2" y="5" rx="2"></rect><line x1="2" x2="22" y1="10" y2="10"></line></svg>
+                  <div style="font-size:17px;font-weight:700;color:var(--ink);margin-bottom:6px;">등록된 패스 상품이 없어요</div>
+                  <div style="font-size:14px;line-height:1.5;color:var(--ink-muted);max-width:34ch;margin-bottom:20px;">첫 상권 패스를 만들어 소비자에게 노출해보세요.</div>
+                  <button style="{{ btnAdd }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>패스 추가</button>
+                </div>
+              </sc-if>
+            </sc-if>
+
+            <!-- FORM view -->
+            <sc-if value="{{ fr.isForm }}" hint-placeholder-val="{{ false }}">
+              <a href="#" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;margin-bottom:16px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>패스 관리</a>
+              <div style="margin-bottom:20px;"><h1 style="font-size:24px;line-height:1.3;letter-spacing:-0.01em;font-weight:700;color:var(--ink);margin:0 0 4px;">패스 편집</h1><div style="font-size:14px;color:var(--ink-muted);">상품 정보와 기간권 가격을 설정해요</div></div>
+
+              <div style="flex:1;min-height:0;display:flex;gap:20px;align-items:flex-start;">
+                <!-- form card -->
+                <div style="flex:1;min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:18px;">
+                  <div>
+                    <div style="{{ fLabel }}">패스명</div>
+                    <input type="text" value="주말 카페 패스" style="{{ nameBox }}">
+                  </div>
+                  <div style="display:flex;gap:16px;">
+                    <div style="flex:1;">
+                      <div style="{{ fLabel }}">범위 (카테고리)</div>
+                      <div style="width:100%;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;"><span style="font-size:15px;color:var(--ink);">카페</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></div>
+                    </div>
+                    <div style="width:200px;flex:none;">
+                      <div style="{{ fLabel }}">할인율</div>
+                      <div style="{{ fr.rateBox }}"><input type="text" value="{{ fr.rateVal }}" placeholder="0" style="{{ numInput }}"><span style="font-family:var(--font-mono);font-size:15px;color:var(--ink-faint);">%</span></div>
+                      <sc-if value="{{ fr.rateErr }}" hint-placeholder-val="{{ false }}"><div style="{{ errMsg }}">할인율을 입력해주세요</div></sc-if>
+                    </div>
+                  </div>
+
+                  <div style="height:1px;background:var(--border);"></div>
+
+                  <div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+                      <div style="font-size:13px;font-weight:600;color:var(--ink);">기간권 구성</div>
+                      <span style="font-size:12px;color:var(--ink-faint);">기간별 판매 가격 (원)</span>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:10px;">
+                      <sc-for list="{{ fr.periods }}" as="pd" hint-placeholder-count="3">
+                        <div style="display:flex;align-items:flex-start;gap:10px;">
+                          <div style="width:72px;flex:none;height:46px;display:flex;align-items:center;justify-content:center;background:var(--surface-sunken);border-radius:10px;font-size:14px;font-weight:600;color:var(--ink);">{{ pd.days }}</div>
+                          <div style="flex:1;min-width:0;">
+                            <div style="{{ pd.box }}"><input type="text" value="{{ pd.price }}" placeholder="0" style="{{ numInput }}"><span style="font-family:var(--font-mono);font-size:15px;color:var(--ink-faint);">원</span></div>
+                            <sc-if value="{{ pd.err }}" hint-placeholder-val="{{ false }}"><div style="{{ errMsg }}">가격을 입력해주세요</div></sc-if>
+                          </div>
+                          <button style="{{ btnDelIcon }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+                        </div>
+                      </sc-for>
+                      <button style="{{ btnAddOpt }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>기간 추가</button>
+                    </div>
+                  </div>
+
+                  <div style="height:1px;background:var(--border);"></div>
+
+                  <div style="display:flex;align-items:center;justify-content:space-between;">
+                    <div><div style="font-size:14px;font-weight:600;color:var(--ink);">판매 상태</div><div style="font-size:12px;color:var(--ink-faint);margin-top:2px;">판매중이면 소비자 패스 마켓에 노출돼요</div></div>
+                    <div style="display:flex;align-items:center;gap:10px;"><span style="font-size:13px;font-weight:600;color:var(--success);">판매중</span><div style="width:44px;height:26px;border-radius:9999px;background:var(--primary);position:relative;flex:none;"><span style="position:absolute;top:3px;left:21px;width:20px;height:20px;border-radius:9999px;background:var(--primary-fg);"></span></div></div>
+                  </div>
+
+                  <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
+                    <button style="{{ btnSecondary }}">취소</button>
+                    <button style="{{ btnPrimary }}">저장</button>
+                  </div>
+                </div>
+
+                <!-- preview -->
+                <div style="width:400px;flex:none;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;">
+                  <div style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:0.08em;font-size:11px;font-weight:600;color:var(--ink-faint);margin-bottom:14px;">소비자 노출 미리보기</div>
+                  <dc-import name="Ticket" variant="pass" state="normal" store-name="주말 카페 패스" subtitle="{{ fr.pvSub }}" value-main="{{ fr.pvMain }}" value-unit="OFF" value-meta="30일~" hint-size="100%,134px"></dc-import>
+                  <div style="display:flex;gap:7px;align-items:flex-start;margin-top:16px;padding-top:16px;border-top:1px solid var(--border);">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--ink-faint)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px;"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+                    <div style="font-size:12px;line-height:18px;color:var(--ink-faint);">저장하면 소비자 패스 마켓에 이 카드로 노출돼요. 판매 중단 시 노출이 중지돼요.</div>
+                  </div>
+                </div>
+              </div>
+            </sc-if>
+
+          </div>
+        </div>
+
+        <!-- saved toast -->
+        <sc-if value="{{ fr.showToast }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;bottom:32px;left:50%;transform:translate(-50%,0);display:inline-flex;align-items:center;gap:8px;background:var(--primary);color:var(--primary-fg);border-radius:12px;padding:12px 18px;box-shadow:var(--elevation-float);white-space:nowrap;z-index:11;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="M20 6 9 17l-5-5"></path></svg>
+            <span style="font-size:14px;font-weight:600;">주말 카페 패스를 저장했어요</span>
+          </div>
+        </sc-if>
+
+      </div>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const th = { textAlign: 'left', fontFamily: 'var(--font-cond)', textTransform: 'uppercase', letterSpacing: '0.06em', fontSize: '11px', fontWeight: 600, color: 'var(--ink-faint)', padding: '12px 20px' };
+    const onChip = { fontSize: '12px', fontWeight: 600, color: 'var(--success)', background: 'var(--coupon-stamp-bg)', borderRadius: '9999px', padding: '3px 10px', whiteSpace: 'nowrap' };
+    const offChip = { fontSize: '12px', fontWeight: 600, color: 'var(--ink-muted)', background: 'var(--surface-sunken)', borderRadius: '9999px', padding: '3px 10px', whiteSpace: 'nowrap' };
+
+    const baseProducts = [
+      { name: '주말 카페 패스', scope: '카페',   rate: '10%', days: '30 · 60 · 90일', price: '12,000 ~ 30,000원', on: true },
+      { name: '전 상권 올패스', scope: '전체',   rate: '5%',  days: '30 · 90일',      price: '20,000 ~ 50,000원', on: true },
+      { name: '점심 음식점 패스', scope: '음식점', rate: '8%', days: '30일',           price: '15,000원',          on: false },
+    ];
+    const products = baseProducts.map((p, i) => ({
+      ...p,
+      statusLabel: p.on ? '판매중' : '판매 중단',
+      statusStyle: p.on ? onChip : offChip,
+      rowStyle: { borderBottom: i === baseProducts.length - 1 ? 'none' : '1px solid var(--border)' },
+    }));
+
+    const numInput = { flex: '1', minWidth: '0', border: 'none', background: 'transparent', fontFamily: 'var(--font-mono)', fontSize: '15px', color: 'var(--ink)' };
+    const boxFlex = (err) => ({ display: 'flex', alignItems: 'center', gap: '6px', width: '100%', height: '46px', background: 'var(--surface)', border: err ? '1.5px solid var(--error)' : '1px solid var(--border)', borderRadius: '10px', padding: '0 14px' });
+
+    const raw = [
+      { key: 'list',  title: '상품 목록',      note: '판매중 · 중단 뱃지',   view: 'list' },
+      { key: 'empty', title: '목록 empty',     note: '등록 패스 0',          view: 'list', empty: true },
+      { key: 'form',  title: '등록 · 편집 폼',  note: '폼 + 소비자 프리뷰',   view: 'form', mode: 'valid' },
+      { key: 'error', title: '유효성 에러',     note: '할인율 · 가격 미입력', view: 'form', mode: 'error' },
+      { key: 'saved', title: '저장 완료',       note: '토스트',              view: 'list', toast: true },
+    ];
+
+    const frames = raw.map(f => {
+      const isForm = f.view === 'form';
+      const err = f.mode === 'error';
+      return {
+        ...f,
+        isList: f.view === 'list',
+        isForm,
+        isEmpty: !!f.empty,
+        showTable: f.view === 'list' && !f.empty,
+        products: f.empty ? [] : products,
+        showToast: !!f.toast,
+        rateVal: err ? '' : '10',
+        rateErr: err,
+        rateBox: boxFlex(err),
+        periods: [
+          { days: '30일', price: '12,000', err: false, box: boxFlex(false) },
+          { days: '60일', price: err ? '' : '22,000', err: err, box: boxFlex(err) },
+          { days: '90일', price: '30,000', err: false, box: boxFlex(false) },
+        ],
+        pvMain: err ? '—' : '10%',
+        pvSub: err ? '카페 상권 패스' : '카페 10% 상시 할인',
+      };
+    });
+
+    const btn = { borderRadius: 'var(--radius-btn)', fontFamily: 'var(--font-sans)', fontWeight: 600, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '7px' };
+    return {
+      frames, th, numInput,
+      thNum: { ...th, textAlign: 'right' },
+      thRight: { ...th, textAlign: 'right' },
+      td: { fontSize: '14px', color: 'var(--ink-muted)', padding: '14px 20px', verticalAlign: 'middle', whiteSpace: 'nowrap' },
+      tdName: { fontSize: '14px', fontWeight: 600, color: 'var(--ink)', padding: '14px 20px', verticalAlign: 'middle', whiteSpace: 'nowrap' },
+      tdRate: { fontFamily: 'var(--font-mono)', fontSize: '14px', fontWeight: 600, color: 'var(--ink)', padding: '14px 20px', verticalAlign: 'middle', textAlign: 'right', whiteSpace: 'nowrap' },
+      tdCell: { padding: '10px 20px', verticalAlign: 'middle', whiteSpace: 'nowrap' },
+      tdRight: { padding: '11px 20px', verticalAlign: 'middle', textAlign: 'right', whiteSpace: 'nowrap' },
+      fLabel: { fontSize: '13px', fontWeight: 600, color: 'var(--ink)', marginBottom: '7px' },
+      nameBox: { width: '100%', background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '10px', padding: '12px 14px', fontSize: '15px', color: 'var(--ink)' },
+      errMsg: { fontSize: '12px', fontWeight: 500, color: 'var(--error)', marginTop: '6px' },
+      btnAdd: { ...btn, background: 'var(--primary)', color: 'var(--primary-fg)', border: 'none', fontSize: '14px', padding: '10px 16px' },
+      btnEdit: { ...btn, background: 'var(--surface)', color: 'var(--ink)', border: '1px solid var(--border)', fontSize: '13px', padding: '7px 15px' },
+      btnAddOpt: { ...btn, background: 'transparent', color: 'var(--ink-muted)', border: '1px dashed var(--border)', fontSize: '14px', padding: '11px', width: '100%' },
+      btnDelIcon: { width: '46px', height: '46px', flex: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: 'transparent', color: 'var(--error)', border: '1px solid var(--border)', borderRadius: '10px', cursor: 'pointer' },
+      btnSecondary: { ...btn, background: 'var(--surface)', color: 'var(--ink)', border: '1px solid var(--border)', fontSize: '15px', padding: '12px 22px' },
+      btnPrimary: { ...btn, background: 'var(--primary)', color: 'var(--primary-fg)', border: 'none', fontSize: '15px', padding: '12px 24px' },
+    };
+  }
+}
+</script>
+</body>
+</html>

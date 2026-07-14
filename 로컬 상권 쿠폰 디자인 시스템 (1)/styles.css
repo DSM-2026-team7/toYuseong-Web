@@ -1,9 +1,0 @@
-/* 로컬 상권 쿠폰 — Design System entry point.
-   consumers link ONLY this file. @import 목록만 유지할 것. */
-@import url("tokens/fonts.css");
-@import url("tokens/colors.css");
-@import url("tokens/typography.css");
-@import url("tokens/spacing.css");
-@import url("tokens/material.css");
-@import url("tokens/motion.css");
-@import url("tokens/base.css");

@@ -1,0 +1,13 @@
+/* Base 레이어 — consumers에 함께 배포되는 전역 리셋 + 타이포 기본값.
+   typography.css의 리듬 토큰을 여기서 실제 렌더에 적용한다
+   (consumers는 styles.css만 링크 → 아래 기본값이 자동 상속). */
+html, body {
+  /* 한글은 음절이 아니라 '어절' 단위로 줄바꿈.
+     keep-all → 단어(어절) 중간에서 끊기는 어색한 줄바꿈 방지.
+     숫자·영문 mono(카운트다운 등)는 공백이 없어 영향 없음. */
+  word-break: keep-all;
+  /* 본문 기본 행간 1.5 (제목·크롬은 각 요소에서 1.3/1.2로 조임). */
+  line-height: var(--leading-body);
+  /* 숫자 자릿수 정렬 — mono는 이미 고정폭, Pretendard 숫자 흔들림까지 제거. */
+  font-variant-numeric: var(--mono-numeric);
+}
