@@ -1,5 +1,5 @@
 import type { ReactNode } from "react"
-import { NavLink } from "react-router-dom"
+import { NavLink, useNavigate } from "react-router-dom"
 import { useSessionStore } from "../stores/sessionStore"
 import { BrandMarkIcon } from "./AuthIcons"
 
@@ -8,23 +8,29 @@ type AppShellProps = {
 }
 
 const navigationItems = [
-  { icon: "dashboard", label: "대시보드", path: "/" },
+  { icon: "dashboard", label: "홈", path: "/" },
+  { icon: "store", label: "매장", path: "/merchants" },
+  { icon: "pass", label: "패스", path: "/passes" },
   { icon: "receipt", label: "정산", path: "/settlements" },
-  { icon: "store", label: "가맹점", path: "/merchants" },
-  { icon: "pass", label: "패스 관리", path: "/passes" },
 ] as const
 
 export function AppShell({ children }: AppShellProps) {
+  const navigate = useNavigate()
+  const clearSession = useSessionStore((state) => state.clearSession)
   const staffName = useSessionStore((state) => state.staffName)
   const staffInitial = staffName.trim().slice(0, 1) || "관"
+  const logout = () => {
+    clearSession()
+    navigate("/login")
+  }
 
   return (
     <div className="min-h-dvh bg-[var(--surface-sunken)] p-0 text-[var(--ink)] lg:p-10">
       <div className="mx-auto flex min-h-dvh w-full max-w-[1440px] overflow-hidden border-[var(--border)] border-y bg-[var(--bg)] lg:h-[900px] lg:min-h-0 lg:rounded-2xl lg:border lg:shadow-[0_22px_48px_rgba(35,41,43,.13)]">
         <aside className="hidden w-[248px] flex-none flex-col border-[var(--border)] border-r bg-[var(--surface)] lg:flex">
           <div className="flex items-center gap-3 border-[var(--border)] border-b px-5 pt-[22px] pb-[18px]">
-            <div className="flex size-[34px] flex-none items-center justify-center rounded-[9px] bg-[var(--primary)] font-bold text-[var(--primary-fg)]">
-              <BrandMarkIcon className="size-[19px]" />
+            <div className="flex size-[34px] flex-none items-center justify-center overflow-hidden rounded-[9px]">
+              <BrandMarkIcon className="size-full" />
             </div>
             <div className="min-w-0">
               <div className="font-semibold font-[var(--font-cond)] text-[10px] text-[var(--ink-faint)] uppercase tracking-[.08em]">
@@ -70,23 +76,25 @@ export function AppShell({ children }: AppShellProps) {
               <span className="font-bold text-[15px] text-[var(--ink)]">로컬 상권 쿠폰 관리자</span>
               <span className="text-[13px] text-[var(--ink-faint)]">유성구 지역경제과</span>
             </div>
-            <div className="flex items-center gap-4">
+            <div className="flex items-center">
               <button
-                aria-label="알림"
-                className="hidden size-9 items-center justify-center rounded-full bg-[var(--surface-sunken)] text-[var(--ink-muted)] transition-colors duration-[var(--duration-fast)] hover:text-[var(--ink)] sm:flex"
+                aria-label="로그아웃"
+                className="flex items-center gap-3 rounded-[12px] px-2 py-1.5 text-left transition-colors duration-[var(--duration-fast)] hover:bg-[var(--surface-sunken)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)] focus-visible:outline-offset-2"
+                onClick={logout}
                 type="button"
+                title="로그아웃"
               >
-                <BellIcon />
+                <span className="flex size-[34px] flex-none items-center justify-center rounded-full bg-[var(--primary)] font-bold text-[14px] text-[var(--primary-fg)]">
+                  {staffInitial}
+                </span>
+                <span className="hidden leading-[1.3] sm:block">
+                  <span className="block font-semibold text-[14px] text-[var(--ink)]">
+                    {staffName}
+                  </span>
+                  <span className="block text-[12px] text-[var(--ink-faint)]">유성구청 직원</span>
+                </span>
+                <ChevronDownIcon />
               </button>
-              <div className="hidden h-6 w-px bg-[var(--border)] sm:block" />
-              <div className="flex size-[34px] flex-none items-center justify-center rounded-full bg-[var(--primary)] font-bold text-[14px] text-[var(--primary-fg)]">
-                {staffInitial}
-              </div>
-              <div className="hidden leading-[1.3] sm:block">
-                <div className="font-semibold text-[14px] text-[var(--ink)]">{staffName}</div>
-                <div className="text-[12px] text-[var(--ink-faint)]">유성구청 직원</div>
-              </div>
-              <ChevronDownIcon />
             </div>
           </header>
 
@@ -175,24 +183,6 @@ function NavigationIcon({ name }: { readonly name: NavigationIconName }) {
   )
 }
 
-function BellIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="size-[19px]"
-      fill="none"
-      stroke="currentColor"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth="2"
-      viewBox="0 0 24 24"
-    >
-      <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
-      <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
-    </svg>
-  )
-}
-
 function ChevronDownIcon() {
   return (
     <svg
@@ -212,11 +202,11 @@ function ChevronDownIcon() {
 
 export function AdminPageHeaderAction({ label }: { readonly label: string }) {
   return (
-    <button
-      className="w-fit rounded-[10px] bg-[var(--primary)] px-4 py-2.5 font-semibold text-[13px] text-[var(--primary-fg)] transition-colors duration-[var(--duration-fast)] hover:bg-[var(--primary-hover)]"
-      type="button"
+    <span
+      className="w-fit rounded-[10px] bg-[var(--primary)] px-4 py-2.5 font-semibold text-[13px] text-[var(--primary-fg)]"
+      role="status"
     >
       {label}
-    </button>
+    </span>
   )
 }

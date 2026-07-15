@@ -3,14 +3,7 @@ type IconProps = {
 }
 
 export function BrandMarkIcon({ className = "size-6" }: IconProps) {
-  return (
-    <svg aria-hidden="true" className={className} fill="none" viewBox="0 0 48 48">
-      <path
-        fill="currentColor"
-        d="M14 15.5h20v4H23.7v13h-4.4v-13H14v-4Zm19.3 9.2c0 4.8-3.6 8.2-8.5 8.2v-4c2.6 0 4.1-1.6 4.1-4.2h4.4Z"
-      />
-    </svg>
-  )
+  return <img alt="" aria-hidden="true" className={`${className} object-cover`} src="/logo.png" />
 }
 
 export function TicketIcon() {

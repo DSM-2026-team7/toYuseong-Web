@@ -5,6 +5,7 @@ export type PassFormState = {
   readonly name: string
   readonly scope: string
   readonly discountRate: string
+  readonly maxDiscountAmount: string
   readonly price30: string
   readonly price60: string
   readonly price90: string
@@ -14,6 +15,7 @@ export const emptyPassForm: PassFormState = {
   name: "",
   scope: "",
   discountRate: "",
+  maxDiscountAmount: "",
   price30: "",
   price60: "",
   price90: "",
@@ -24,18 +26,27 @@ type PassProductFormProps = {
   readonly form: PassFormState
   readonly onChange: (event: ChangeEvent<HTMLInputElement>) => void
   readonly onSubmit: (event: FormEvent<HTMLFormElement>) => void
+  readonly submitLabel: string
+  readonly title: string
 }
 
-export function PassProductForm({ canSubmit, form, onChange, onSubmit }: PassProductFormProps) {
+export function PassProductForm({
+  canSubmit,
+  form,
+  onChange,
+  onSubmit,
+  submitLabel,
+  title,
+}: PassProductFormProps) {
   return (
     <form
       className="rounded-[var(--radius-card)] border border-[var(--border)] bg-[var(--surface)] p-6"
       onSubmit={onSubmit}
     >
       <div className="mb-5">
-        <h2 className="m-0 font-bold text-[17px] text-[var(--ink)]">패스 등록 · 편집</h2>
+        <h2 className="m-0 font-bold text-[17px] text-[var(--ink)]">{title}</h2>
         <p className="mt-1 text-[13px] text-[var(--ink-muted)]">
-          디자인 명세 기준 30/60/90일 가격 입력 구조입니다.
+          기간, 가격, 최대 누적 할인금액은 신규 구매자에게만 적용됩니다.
         </p>
       </div>
 
@@ -48,6 +59,13 @@ export function PassProductForm({ canSubmit, form, onChange, onSubmit }: PassPro
           onChange={onChange}
           suffix="%"
           value={form.discountRate}
+        />
+        <TextField
+          label="최대 누적 할인금액"
+          name="maxDiscountAmount"
+          onChange={onChange}
+          suffix="원"
+          value={form.maxDiscountAmount}
         />
       </div>
 
@@ -70,12 +88,9 @@ export function PassProductForm({ canSubmit, form, onChange, onSubmit }: PassPro
             저장 후 소비자 패스 마켓에 노출
           </div>
         </div>
-        <div className="flex items-center gap-2">
-          <span className="font-semibold text-[13px] text-[var(--success)]">판매중</span>
-          <span className="relative h-[26px] w-11 rounded-full bg-[var(--primary)]">
-            <span className="absolute top-[3px] left-[21px] size-5 rounded-full bg-[var(--primary-fg)]" />
-          </span>
-        </div>
+        <span className="rounded-full bg-[color-mix(in_srgb,var(--success)_14%,transparent)] px-3 py-1.5 font-semibold text-[13px] text-[var(--success)]">
+          판매중
+        </span>
       </div>
 
       <div className="mt-5 flex justify-end">
@@ -84,7 +99,7 @@ export function PassProductForm({ canSubmit, form, onChange, onSubmit }: PassPro
           disabled={!canSubmit}
           type="submit"
         >
-          저장
+          {submitLabel}
         </button>
       </div>
     </form>
@@ -95,6 +110,8 @@ export function PassPreview({ form }: { readonly form: PassFormState }) {
   const name = form.name.trim() === "" ? "패스 미리보기" : form.name
   const scope = form.scope.trim() === "" ? "상권" : form.scope
   const rate = form.discountRate.trim() === "" ? "—" : `${form.discountRate}%`
+  const maxDiscount =
+    form.maxDiscountAmount.trim() === "" ? "한도 미정" : `최대 ${form.maxDiscountAmount}원`
 
   return (
     <DetailCard>
@@ -116,8 +133,7 @@ export function PassPreview({ form }: { readonly form: PassFormState }) {
         </div>
       </div>
       <p className="mt-4 mb-0 text-[12px] leading-5 text-[var(--ink-faint)]">
-        디자인 자료의 Ticket 프리뷰 구조를 웹 admin 안에서 재현했습니다. 실제 소비자 앱 티켓
-        컴포넌트와의 완전 동일성은 앱 프로젝트에서 맞춰야 합니다.
+        {maxDiscount} · 수정 및 삭제는 기존 구매자의 구매 당시 조건에 영향을 주지 않습니다.
       </p>
     </DetailCard>
   )

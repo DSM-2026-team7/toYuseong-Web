@@ -67,12 +67,10 @@ export function AuthBrandHeader({
     <div className="mb-[26px] flex flex-col items-center text-center">
       <div
         className={`mb-[14px] flex size-11 items-center justify-center rounded-[11px] ${
-          icon === "ticket"
-            ? "bg-[var(--primary)] text-[var(--primary-fg)]"
-            : "bg-[var(--surface-sunken)] text-[var(--primary)]"
+          icon === "ticket" ? "overflow-hidden" : "bg-[var(--surface-sunken)] text-[var(--primary)]"
         }`}
       >
-        {icon === "ticket" ? <BrandMarkIcon /> : <LockIcon />}
+        {icon === "ticket" ? <BrandMarkIcon className="size-full" /> : <LockIcon />}
       </div>
       <h1 className="m-0 font-bold text-[19px] text-[var(--ink)] leading-[var(--leading-heading)] tracking-[var(--tracking-heading)]">
         {title}

@@ -33,6 +33,11 @@ type TabButtonProps = {
   readonly onClick: () => void
 }
 
+type PageStateProps = {
+  readonly children: ReactNode
+  readonly tone?: "neutral" | "error"
+}
+
 const statusToneClass = {
   neutral: "bg-[var(--coupon-pass-bg)] text-[var(--coupon-pass)]",
   warning: "bg-[var(--coupon-time-bg)] text-[var(--warning)]",
@@ -142,6 +147,19 @@ export function TabButton({ active, children, onClick }: TabButtonProps) {
     >
       {children}
     </button>
+  )
+}
+
+export function PageState({ children, tone = "neutral" }: PageStateProps) {
+  const toneClass =
+    tone === "error"
+      ? "border-[var(--error-bg)] bg-[var(--error-bg)] text-[var(--error)]"
+      : "border-[var(--border)] bg-[var(--surface)] text-[var(--ink-muted)]"
+
+  return (
+    <div className={`rounded-[var(--radius-card)] border p-5 text-[14px] ${toneClass}`}>
+      {children}
+    </div>
   )
 }
 

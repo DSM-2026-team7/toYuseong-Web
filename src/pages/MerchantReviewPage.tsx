@@ -1,7 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+import type { FormEvent } from "react"
 import { useEffect, useState } from "react"
 import {
   PageHeader,
+  PageState,
   RowActionButton,
   StatCard,
   StatusPill,
@@ -11,6 +13,7 @@ import {
 } from "../components/AdminUi"
 import { AdminPageHeaderAction, AppShell } from "../components/AppShell"
 import { MerchantDetail } from "../components/MerchantDetail"
+import { RejectReasonModal } from "../components/RejectReasonModal"
 import { useDocumentTitle } from "../hooks/useDocumentTitle"
 import {
   approveApplication,
@@ -45,12 +48,13 @@ const applicationFilters: readonly { readonly key: ApplicationFilter; readonly l
   { key: "rejected", label: "반려" },
 ] as const
 
-const defaultRejectReason = "사업자등록증 확인 결과와 신청 내용이 일치하지 않아요."
-
 export function MerchantReviewPage() {
   useDocumentTitle("가맹점 심사 · toYuseong 관리자")
   const queryClient = useQueryClient()
   const [filter, setFilter] = useState<ApplicationFilter>("pending")
+  const [rejectError, setRejectError] = useState("")
+  const [rejectReason, setRejectReason] = useState("")
+  const [rejectTarget, setRejectTarget] = useState<ApplicationListItem | null>(null)
   const [selectedId, setSelectedId] = useState<number | null>(null)
   const applicationsQuery = useQuery({
     queryFn: () => getApplications(filter),
@@ -70,8 +74,18 @@ export function MerchantReviewPage() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["admin", "applications"] }),
   })
   const rejectMutation = useMutation({
-    mutationFn: (applicationId: number) => rejectApplication(applicationId, defaultRejectReason),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["admin", "applications"] }),
+    mutationFn: ({
+      applicationId,
+      reason,
+    }: {
+      readonly applicationId: number
+      readonly reason: string
+    }) => rejectApplication(applicationId, reason),
+    onSuccess: () => {
+      setRejectReason("")
+      setRejectTarget(null)
+      return queryClient.invalidateQueries({ queryKey: ["admin", "applications"] })
+    },
   })
 
   useEffect(() => {
@@ -80,35 +94,67 @@ export function MerchantReviewPage() {
     }
   }, [applications, selectedId])
 
+  const requestReject = (application: ApplicationListItem) => {
+    setRejectError("")
+    setRejectReason("")
+    setRejectTarget(application)
+  }
+
+  const submitReject = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const reason = rejectReason.trim()
+    if (rejectTarget === null) {
+      return
+    }
+    if (reason === "") {
+      setRejectError("반려 사유를 입력해주세요.")
+      return
+    }
+    rejectMutation.mutate({ applicationId: rejectTarget.id, reason })
+  }
+
   return (
     <AppShell>
       <PageHeader
-        action={<AdminPageHeaderAction label={`신규 신청 ${counts?.pending ?? 0}건`} />}
+        action={
+          counts === undefined ? undefined : (
+            <AdminPageHeaderAction label={`신규 신청 ${counts.pending}건`} />
+          )
+        }
         description="유성구 지역 상권 쿠폰에 참여할 가맹점 신청을 검토합니다."
         eyebrow="Merchant Review"
         title="가맹점 심사"
       />
 
-      <section className="mb-7 grid gap-4 md:grid-cols-3">
-        <StatCard
-          caption="승인/반려 처리 가능"
-          label="심사 대기"
-          tone="warning"
-          value={`${counts?.pending ?? 0}곳`}
-        />
-        <StatCard
-          caption="현재 승인된 신청"
-          label="승인 완료"
-          tone="success"
-          value={`${counts?.approved ?? 0}곳`}
-        />
-        <StatCard
-          caption="반려 처리된 신청"
-          label="반려"
-          tone="error"
-          value={`${counts?.rejected ?? 0}곳`}
-        />
-      </section>
+      {counts === undefined ? null : (
+        <section className="mb-7 grid gap-4 md:grid-cols-3">
+          <StatCard
+            caption="승인/반려 처리 가능"
+            label="심사 대기"
+            tone="warning"
+            value={`${counts.pending}곳`}
+          />
+          <StatCard
+            caption="현재 승인된 신청"
+            label="승인 완료"
+            tone="success"
+            value={`${counts.approved}곳`}
+          />
+          <StatCard
+            caption="반려 처리된 신청"
+            label="반려"
+            tone="error"
+            value={`${counts.rejected}곳`}
+          />
+        </section>
+      )}
+
+      {applicationsQuery.isLoading ? (
+        <PageState>매장 신청 목록을 불러오는 중입니다.</PageState>
+      ) : null}
+      {applicationsQuery.error instanceof Error ? (
+        <PageState tone="error">{applicationsQuery.error.message}</PageState>
+      ) : null}
 
       <div className="mb-4 flex flex-wrap gap-2">
         {applicationFilters.map((item) => (
@@ -122,40 +168,58 @@ export function MerchantReviewPage() {
         ))}
       </div>
 
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
-        <TableShell>
-          <thead className="bg-[var(--surface-sunken)]">
-            <tr>
-              <TableHeadCell>가맹점</TableHeadCell>
-              <TableHeadCell>신청자</TableHeadCell>
-              <TableHeadCell>지역</TableHeadCell>
-              <TableHeadCell>접수</TableHeadCell>
-              <TableHeadCell>상태</TableHeadCell>
-              <TableHeadCell>처리</TableHeadCell>
-            </tr>
-          </thead>
-          <tbody>
-            {applications.map((application) => (
-              <ApplicationRow
-                application={application}
-                key={application.id}
-                onApprove={approveMutation.mutate}
-                onReject={rejectMutation.mutate}
-                onSelect={setSelectedId}
-                selected={selectedId === application.id}
-              />
-            ))}
-          </tbody>
-        </TableShell>
+      {applicationsQuery.data === undefined ? null : (
+        <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
+          <TableShell>
+            <thead className="bg-[var(--surface-sunken)]">
+              <tr>
+                <TableHeadCell>가맹점</TableHeadCell>
+                <TableHeadCell>신청자</TableHeadCell>
+                <TableHeadCell>지역</TableHeadCell>
+                <TableHeadCell>접수</TableHeadCell>
+                <TableHeadCell>상태</TableHeadCell>
+                <TableHeadCell>처리</TableHeadCell>
+              </tr>
+            </thead>
+            <tbody>
+              {applications.map((application) => (
+                <ApplicationRow
+                  application={application}
+                  key={application.id}
+                  onApprove={approveMutation.mutate}
+                  onReject={requestReject}
+                  onSelect={setSelectedId}
+                  selected={selectedId === application.id}
+                />
+              ))}
+            </tbody>
+          </TableShell>
 
-        <MerchantDetail
-          application={selectedApplication}
-          detail={detailQuery.data}
-          loading={detailQuery.isLoading}
-          onApprove={approveMutation.mutate}
-          onReject={rejectMutation.mutate}
+          <MerchantDetail
+            application={selectedApplication}
+            detail={detailQuery.data}
+            loading={detailQuery.isLoading}
+            onApprove={approveMutation.mutate}
+            onReject={() => {
+              if (selectedApplication !== null) {
+                requestReject(selectedApplication)
+              }
+            }}
+          />
+        </div>
+      )}
+
+      {rejectTarget === null ? null : (
+        <RejectReasonModal
+          error={rejectError}
+          loading={rejectMutation.isPending}
+          onClose={() => setRejectTarget(null)}
+          onReasonChange={setRejectReason}
+          onSubmit={submitReject}
+          reason={rejectReason}
+          storeName={rejectTarget.name}
         />
-      </div>
+      )}
     </AppShell>
   )
 }
@@ -169,7 +233,7 @@ function ApplicationRow({
 }: {
   readonly application: ApplicationListItem
   readonly onApprove: (applicationId: number) => void
-  readonly onReject: (applicationId: number) => void
+  readonly onReject: (application: ApplicationListItem) => void
   readonly onSelect: (applicationId: number) => void
   readonly selected: boolean
 }) {
@@ -200,11 +264,7 @@ function ApplicationRow({
           <RowActionButton disabled={reviewed} onClick={() => onApprove(application.id)}>
             승인
           </RowActionButton>
-          <RowActionButton
-            disabled={reviewed}
-            onClick={() => onReject(application.id)}
-            tone="danger"
-          >
+          <RowActionButton disabled={reviewed} onClick={() => onReject(application)} tone="danger">
             반려
           </RowActionButton>
         </div>

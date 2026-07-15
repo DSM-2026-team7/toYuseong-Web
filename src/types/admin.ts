@@ -5,6 +5,15 @@ export type ApiErrorResponse = {
   readonly message: string
 }
 
+export type FastApiErrorResponse = {
+  readonly detail:
+    | string
+    | {
+        readonly error?: string
+        readonly message?: string
+      }
+}
+
 export type LoginResponse = {
   readonly token: string
   readonly admin_id: number
@@ -50,10 +59,12 @@ export type ApplicationListItem = {
   readonly applicant_name: string
   readonly applied_at: string
   readonly status: ApplicationStatus
+  readonly application_type: string
 }
 
 export type ApplicationCreatePayload = {
   readonly name: string
+  readonly address: string
   readonly category: string
   readonly region: string
   readonly business_number: string
@@ -78,11 +89,13 @@ export type ApplicationsResponse = {
 }
 
 export type ApplicationDetail = ApplicationListItem & {
+  readonly address: string | null
   readonly business_number: string
   readonly business_hours: string
   readonly phone: string
   readonly reject_reason: string | null
   readonly reviewed_at: string | null
+  readonly store_id: number | null
 }
 
 export type SettlementStatus = "pending" | "completed"
@@ -114,6 +127,8 @@ export type SettlementDetail = {
   readonly transaction_count: number
   readonly total_subsidy: number
   readonly transactions: readonly SettlementTransaction[]
+  readonly status: SettlementStatus
+  readonly processed_at: string | null
 }
 
 export type SettlementTransaction = {
@@ -131,10 +146,21 @@ export type SettlementProcessResponse = {
   readonly amount: number
   readonly status: SettlementStatus
   readonly message: string
+  readonly transaction_count: number
+  readonly processed_at: string | null
+}
+
+export type SettlementBatchProcessResponse = {
+  readonly year: number
+  readonly month: number
+  readonly processed_store_count: number
+  readonly total_amount: number
+  readonly stores: readonly SettlementProcessResponse[]
+  readonly message: string
 }
 
 export type PassScope = "all" | "category" | "store"
-export type PassSaleStatus = "on_sale" | "discontinued"
+export type PassSaleStatus = "on_sale" | "stopped"
 
 export type CommercePass = {
   readonly id: number
@@ -142,6 +168,9 @@ export type CommercePass = {
   readonly scope: PassScope
   readonly scope_category: string | null
   readonly discount_rate: number
+  readonly duration_days: number
+  readonly price: number
+  readonly max_discount_amount: number | null
   readonly price_tiers: readonly PassPriceTier[]
   readonly sale_status: PassSaleStatus
 }
@@ -171,6 +200,7 @@ export type PassPayload = {
   readonly scope_category: string | null
   readonly scope_store_id: number | null
   readonly discount_rate: number
+  readonly max_discount_amount: number
   readonly target_desc: string
   readonly price_tiers: readonly PassPriceTier[]
   readonly sale_status: PassSaleStatus

@@ -18,6 +18,26 @@ function canReceiveAdminToken(requestUrl: string): boolean {
 export const apiClient = ky.create({
   prefix: apiBaseUrl,
   hooks: {
+    afterResponse: [
+      async ({ response }) => {
+        if (response.status !== 403) {
+          return response
+        }
+        const body: unknown = await response
+          .clone()
+          .json()
+          .catch((error: unknown) => {
+            if (error instanceof Error) {
+              return null
+            }
+            throw error
+          })
+        if (isPasswordChangeRequired(body) && window.location.pathname !== "/password-change") {
+          window.location.assign("/password-change")
+        }
+        return response
+      },
+    ],
     beforeRequest: [
       ({ request }) => {
         const token = readAuthToken()
@@ -34,3 +54,22 @@ export const apiClient = ky.create({
     statusCodes: [408, 429, 500, 502, 503, 504],
   },
 })
+
+function isPasswordChangeRequired(body: unknown): boolean {
+  if (typeof body !== "object" || body === null) {
+    return false
+  }
+  if (hasPasswordChangeError(body)) {
+    return true
+  }
+  return "detail" in body && hasPasswordChangeError(body.detail)
+}
+
+function hasPasswordChangeError(value: unknown): boolean {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "error" in value &&
+    value.error === "password_change_required"
+  )
+}

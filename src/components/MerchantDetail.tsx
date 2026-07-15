@@ -18,7 +18,7 @@ type MerchantDetailProps = {
   readonly detail: ApplicationDetail | undefined
   readonly loading: boolean
   readonly onApprove: (applicationId: number) => void
-  readonly onReject: (applicationId: number) => void
+  readonly onReject: () => void
 }
 
 export function MerchantDetail({
@@ -57,16 +57,18 @@ export function MerchantDetail({
         <div className="text-[14px] text-[var(--ink-muted)]">상세 정보를 불러오는 중입니다.</div>
       ) : null}
       <DetailField label="신청자" value={detail?.applicant_name ?? application.applicant_name} />
-      <DetailField label="업종" value={detail?.category ?? application.category} />
+      <DetailField label="주소" value={detail?.address ?? "-"} />
       <DetailField label="지역" value={detail?.region ?? application.region} />
       <DetailField label="사업자등록번호" value={detail?.business_number ?? "-"} />
-      <DetailField label="영업시간" value={detail?.business_hours ?? "-"} />
       <DetailField label="연락처" value={detail?.phone ?? "-"} />
+      {detail?.reject_reason === null || detail?.reject_reason === undefined ? null : (
+        <DetailField label="반려 사유" value={detail.reject_reason} />
+      )}
       <div className="mt-5 grid grid-cols-2 gap-2">
         <RowActionButton disabled={reviewed} onClick={() => onApprove(application.id)}>
           승인
         </RowActionButton>
-        <RowActionButton disabled={reviewed} onClick={() => onReject(application.id)} tone="danger">
+        <RowActionButton disabled={reviewed} onClick={onReject} tone="danger">
           반려
         </RowActionButton>
       </div>
